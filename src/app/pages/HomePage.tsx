@@ -143,13 +143,28 @@ function HomePage() {
           </ul>
         )}
         {/* المزيد: قائمة منسدلة كما كانت، للوحدات الأقل استخدامًا */}
+        
+        {/* المزيد: قائمة منسدلة للوحدات الأقل استخدامًا */}
         <Dropdown
           trigger={['click']}
           menu={{
             items: moreModules.map((m) => ({
               key: m.id,
               icon: moduleIcons[m.id],
-              label: t(`modules.${m.id}.title`),
+              label: (
+                <span className="home-more-menu-item">
+                  <span>{t(`modules.${m.id}.title`)}</span>
+                  {!m.implemented && (
+                    <Tag>{t('home.comingSoon')}</Tag>
+                  )}
+                  <span
+                    onClick={(event) => event.stopPropagation()}
+                    onKeyDown={(event) => event.stopPropagation()}
+                  >
+                    {favoriteStar(m)}
+                  </span>
+                </span>
+              ),
             })),
             onClick: ({ key }) => navigate(modulePath(key)),
           }}
@@ -158,6 +173,7 @@ function HomePage() {
             {t('home.more')}
           </Button>
         </Dropdown>
+
       </section>
 
       {/* الوحدات الرئيسية الست */}
