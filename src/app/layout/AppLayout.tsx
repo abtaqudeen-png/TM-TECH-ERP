@@ -1,8 +1,9 @@
 // الهيكل العام للتطبيق: قائمة جانبية وشريط علوي ومنطقة محتوى
 // جميع الشاشات المستقبلية تُعرض داخل منطقة المحتوى عبر Outlet
 import { useState } from 'react'
-import { Button, Layout, Menu } from 'antd'
+import { Badge, Button, Dropdown, Layout, Menu } from 'antd'
 import {
+  BellOutlined,
   DashboardOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
@@ -11,6 +12,7 @@ import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router'
 
 import LanguageSwitcher from '../../components/i18n/LanguageSwitcher'
+import { currentContext } from '../modules'
 
 import logo from '../../assets/logo.svg'
 import PageLoading from './PageLoading'
@@ -75,7 +77,33 @@ function AppLayout() {
             onClick={() => setCollapsed(!collapsed)}
           />
           <span className="app-header-title">{t('app.name')}</span>
+          {/* المستخدم الحالي والشركة والفرع (بيانات تجريبية حتى ربط الخادم) */}
+          <span className="app-header-context">
+            {t(currentContext.userNameKey)} · {t(currentContext.companyNameKey)}
+            {' · '}
+            {t(currentContext.branchNameKey)}
+          </span>
           <div className="app-header-language">
+            <Dropdown
+              trigger={['click']}
+              menu={{
+                items: [
+                  {
+                    key: 'empty',
+                    disabled: true,
+                    label: t('layout.noNotifications'),
+                  },
+                ],
+              }}
+            >
+              <Badge count={currentContext.notificationsCount} size="small">
+                <Button
+                  type="text"
+                  aria-label={t('layout.notifications')}
+                  icon={<BellOutlined />}
+                />
+              </Badge>
+            </Dropdown>
             <LanguageSwitcher />
           </div>
         </Header>

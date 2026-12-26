@@ -36,6 +36,14 @@ export const appRoutes: RouteObject[] = [
         },
       },
       {
+        // صفحة وحدة مؤقتة صادقة حتى تنفيذ شاشاتها
+        path: 'modules/:moduleId',
+        lazy: async () => {
+          const page = await import('./pages/ModulePage')
+          return { Component: page.default }
+        },
+      },
+      {
         path: '*',
         lazy: async () => {
           const page = await import('./pages/NotFoundPage')

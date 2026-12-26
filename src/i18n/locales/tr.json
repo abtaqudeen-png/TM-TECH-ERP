@@ -8,7 +8,9 @@
   "layout": {
     "logoAlt": "Sistem logosu",
     "expandSidebar": "Kenar çubuğunu genişlet",
-    "collapseSidebar": "Kenar çubuğunu daralt"
+    "collapseSidebar": "Kenar çubuğunu daralt",
+    "notifications": "Bildirimler",
+    "noNotifications": "Yeni bildirim yok"
   },
   "language": {
     "label": "Dil",
@@ -18,7 +20,21 @@
     "page": "Sayfa yükleniyor…"
   },
   "home": {
-    "ready": "Temel yapı ve bileşenler hazır. Sistem ekranları buraya adım adım eklenecek."
+    "ready": "Temel yapı ve bileşenler hazır. Sistem ekranları buraya adım adım eklenecek.",
+    "userName": "Sistem Yöneticisi",
+    "companyName": "TM TECH Şirketi",
+    "branchName": "Ana Şube",
+    "favorites": "Favoriler",
+    "favoritesEmpty": "Henüz favori yok. Herhangi bir ekranı yıldızla ekleyin.",
+    "modules": "Ana Modüller",
+    "more": "Daha Fazla",
+    "comingSoon": "Yakında",
+    "addFavorite": "Favorilere ekle",
+    "removeFavorite": "Favorilerden kaldır",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "moduleNotImplemented": "Bu modül henüz uygulanmadı. Ekranları burada adım adım oluşturulacak.",
+    "favoritesCount": "{{count}} favori"
   },
   "notFound": {
     "description": "İstenen sayfa mevcut değil"
@@ -56,5 +72,55 @@
     "forgotInfo": "Parola kurtarma, sistem bir sunucuya bağlandığında kullanılabilir olacaktır.",
     "submit": "Giriş yap",
     "version": "Sürüm {{version}}"
+  },
+  "modules": {
+    "accounting": {
+      "title": "Hesaplar",
+      "description": "Yevmiye, defteri kebir ve mali raporlar"
+    },
+    "sales": {
+      "title": "Satış",
+      "description": "Satış faturaları, teklifler ve tahsilat"
+    },
+    "purchases": {
+      "title": "Satın Alma",
+      "description": "Satın alma siparişleri ve tedarikçi faturaları"
+    },
+    "inventory": {
+      "title": "Stok",
+      "description": "Ürünler, depolar ve stok hareketleri"
+    },
+    "customers": {
+      "title": "Müşteriler",
+      "description": "Müşteri verileri, bakiyeler ve ekstreler"
+    },
+    "reports": {
+      "title": "Raporlar",
+      "description": "Hazır operasyonel ve mali raporlar"
+    },
+    "suppliers": {
+      "title": "Tedarikçiler",
+      "description": "Tedarikçi verileri ve bakiyeleri"
+    },
+    "cashBanks": {
+      "title": "Kasa & Bankalar",
+      "description": "Nakit, banka hesapları ve mutabakat"
+    },
+    "usersPermissions": {
+      "title": "Kullanıcılar & Yetkiler",
+      "description": "Kullanıcı hesapları ve roller"
+    },
+    "companiesBranches": {
+      "title": "Şirketler & Şubeler",
+      "description": "Şirket ve şube yapısı"
+    },
+    "settings": {
+      "title": "Ayarlar & Gelişmiş Hizmetler",
+      "description": "Sistem ayarları ve ek hizmetler"
+    },
+    "items": {
+      "title": "Ürünler",
+      "description": "Ürün tanımları, kategoriler ve fiyatlar"
+    }
   }
 }

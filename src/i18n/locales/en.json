@@ -8,7 +8,9 @@
   "layout": {
     "logoAlt": "System logo",
     "expandSidebar": "Expand sidebar",
-    "collapseSidebar": "Collapse sidebar"
+    "collapseSidebar": "Collapse sidebar",
+    "notifications": "Notifications",
+    "noNotifications": "No new notifications"
   },
   "language": {
     "label": "Language",
@@ -18,7 +20,21 @@
     "page": "Loading page…"
   },
   "home": {
-    "ready": "The foundation and components are ready. System screens will be added here step by step."
+    "ready": "The foundation and components are ready. System screens will be added here step by step.",
+    "userName": "System Administrator",
+    "companyName": "TM TECH Company",
+    "branchName": "Main Branch",
+    "favorites": "Favorites",
+    "favoritesEmpty": "No favorites yet. Add any screen with the star inside it.",
+    "modules": "Main Modules",
+    "more": "More",
+    "comingSoon": "Coming soon",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "moduleNotImplemented": "This module is not implemented yet. Its screens will be built here step by step.",
+    "favoritesCount": "{{count}} favorites"
   },
   "notFound": {
     "description": "The requested page does not exist"
@@ -56,5 +72,55 @@
     "forgotInfo": "Password recovery will be available when the system is connected to a server.",
     "submit": "Sign in",
     "version": "Version {{version}}"
+  },
+  "modules": {
+    "accounting": {
+      "title": "Accounts",
+      "description": "Journal entries, ledger and financial reports"
+    },
+    "sales": {
+      "title": "Sales",
+      "description": "Sales invoices, quotations and collection"
+    },
+    "purchases": {
+      "title": "Purchases",
+      "description": "Purchase orders and supplier invoices"
+    },
+    "inventory": {
+      "title": "Inventory",
+      "description": "Items, warehouses and stock movements"
+    },
+    "customers": {
+      "title": "Customers",
+      "description": "Customer data, balances and statements"
+    },
+    "reports": {
+      "title": "Reports",
+      "description": "Ready operational and financial reports"
+    },
+    "suppliers": {
+      "title": "Suppliers",
+      "description": "Supplier data and balances"
+    },
+    "cashBanks": {
+      "title": "Cash & Banks",
+      "description": "Cash, bank accounts and reconciliation"
+    },
+    "usersPermissions": {
+      "title": "Users & Permissions",
+      "description": "User accounts and roles"
+    },
+    "companiesBranches": {
+      "title": "Companies & Branches",
+      "description": "Company and branch structure"
+    },
+    "settings": {
+      "title": "Settings & Advanced Services",
+      "description": "System settings and extra services"
+    },
+    "items": {
+      "title": "Items",
+      "description": "Item definitions, categories and prices"
+    }
   }
 }

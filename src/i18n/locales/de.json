@@ -8,7 +8,9 @@
   "layout": {
     "logoAlt": "Systemlogo",
     "expandSidebar": "Seitenleiste erweitern",
-    "collapseSidebar": "Seitenleiste einklappen"
+    "collapseSidebar": "Seitenleiste einklappen",
+    "notifications": "Benachrichtigungen",
+    "noNotifications": "Keine neuen Benachrichtigungen"
   },
   "language": {
     "label": "Sprache",
@@ -18,7 +20,21 @@
     "page": "Seite wird geladen…"
   },
   "home": {
-    "ready": "Grundlage und Komponenten sind bereit. Die Systembildschirme werden hier Schritt für Schritt hinzugefügt."
+    "ready": "Grundlage und Komponenten sind bereit. Die Systembildschirme werden hier Schritt für Schritt hinzugefügt.",
+    "userName": "Systemadministrator",
+    "companyName": "TM TECH Firma",
+    "branchName": "Hauptfiliale",
+    "favorites": "Favoriten",
+    "favoritesEmpty": "Noch keine Favoriten. Fügen Sie einen Bildschirm mit dem Stern hinzu.",
+    "modules": "Hauptmodule",
+    "more": "Mehr",
+    "comingSoon": "Demnächst",
+    "addFavorite": "Zu Favoriten hinzufügen",
+    "removeFavorite": "Aus Favoriten entfernen",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "moduleNotImplemented": "Dieses Modul ist noch nicht umgesetzt. Seine Bildschirme werden hier schrittweise erstellt.",
+    "favoritesCount": "{{count}} Favoriten"
   },
   "notFound": {
     "description": "Die angeforderte Seite existiert nicht"
@@ -56,5 +72,55 @@
     "forgotInfo": "Die Passwortwiederherstellung ist verfügbar, sobald das System mit einem Server verbunden ist.",
     "submit": "Anmelden",
     "version": "Version {{version}}"
+  },
+  "modules": {
+    "accounting": {
+      "title": "Konten",
+      "description": "Buchungen, Hauptbuch und Finanzberichte"
+    },
+    "sales": {
+      "title": "Verkauf",
+      "description": "Verkaufsrechnungen, Angebote und Inkasso"
+    },
+    "purchases": {
+      "title": "Einkauf",
+      "description": "Bestellungen und Lieferantenrechnungen"
+    },
+    "inventory": {
+      "title": "Lager",
+      "description": "Artikel, Lagerhäuser und Lagerbewegungen"
+    },
+    "customers": {
+      "title": "Kunden",
+      "description": "Kundendaten, Salden und Auszüge"
+    },
+    "suppliers": {
+      "title": "Lieferanten",
+      "description": "Lieferantendaten und Salden"
+    },
+    "cashBanks": {
+      "title": "Kasse & Banken",
+      "description": "Bargeld, Bankkonten und Abstimmung"
+    },
+    "usersPermissions": {
+      "title": "Benutzer & Rechte",
+      "description": "Benutzerkonten und Rollen"
+    },
+    "companiesBranches": {
+      "title": "Firmen & Filialen",
+      "description": "Firmen- und Filialstruktur"
+    },
+    "settings": {
+      "title": "Einstellungen & Erweiterte Dienste",
+      "description": "Systemeinstellungen und Zusatzdienste"
+    },
+    "reports": {
+      "title": "Berichte",
+      "description": "Fertige operative und finanzielle Berichte"
+    },
+    "items": {
+      "title": "Artikel",
+      "description": "Artikeldefinitionen, Kategorien und Preise"
+    }
   }
 }

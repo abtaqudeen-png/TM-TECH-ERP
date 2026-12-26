@@ -8,7 +8,9 @@
   "layout": {
     "logoAlt": "Logotipo del sistema",
     "expandSidebar": "Expandir la barra lateral",
-    "collapseSidebar": "Contraer la barra lateral"
+    "collapseSidebar": "Contraer la barra lateral",
+    "notifications": "Notificaciones",
+    "noNotifications": "Sin notificaciones nuevas"
   },
   "language": {
     "label": "Idioma",
@@ -18,7 +20,21 @@
     "page": "Cargando la página…"
   },
   "home": {
-    "ready": "La base y los componentes están listos. Las pantallas del sistema se añadirán aquí paso a paso."
+    "ready": "La base y los componentes están listos. Las pantallas del sistema se añadirán aquí paso a paso.",
+    "userName": "Administrador del sistema",
+    "companyName": "Empresa TM TECH",
+    "branchName": "Sucursal principal",
+    "favorites": "Favoritos",
+    "favoritesEmpty": "Aún no hay favoritos. Agregue cualquier pantalla con la estrella.",
+    "modules": "Módulos principales",
+    "more": "Más",
+    "comingSoon": "Próximamente",
+    "addFavorite": "Agregar a favoritos",
+    "removeFavorite": "Quitar de favoritos",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "moduleNotImplemented": "Este módulo aún no está implementado. Sus pantallas se construirán aquí paso a paso.",
+    "favoritesCount": "{{count}} favoritos"
   },
   "notFound": {
     "description": "La página solicitada no existe"
@@ -56,5 +72,55 @@
     "forgotInfo": "La recuperación de contraseña estará disponible cuando el sistema se conecte a un servidor.",
     "submit": "Iniciar sesión",
     "version": "Versión {{version}}"
+  },
+  "modules": {
+    "accounting": {
+      "title": "Cuentas",
+      "description": "Asientos, libro mayor e informes financieros"
+    },
+    "sales": {
+      "title": "Ventas",
+      "description": "Facturas de venta, cotizaciones y cobro"
+    },
+    "purchases": {
+      "title": "Compras",
+      "description": "Órdenes de compra y facturas de proveedores"
+    },
+    "inventory": {
+      "title": "Inventario",
+      "description": "Artículos, almacenes y movimientos"
+    },
+    "customers": {
+      "title": "Clientes",
+      "description": "Datos, saldos y estados de clientes"
+    },
+    "reports": {
+      "title": "Informes",
+      "description": "Informes operativos y financieros"
+    },
+    "suppliers": {
+      "title": "Proveedores",
+      "description": "Datos y saldos de proveedores"
+    },
+    "cashBanks": {
+      "title": "Caja & Bancos",
+      "description": "Efectivo, cuentas bancarias y conciliación"
+    },
+    "usersPermissions": {
+      "title": "Usuarios & Permisos",
+      "description": "Cuentas de usuario y roles"
+    },
+    "companiesBranches": {
+      "title": "Empresas & Sucursales",
+      "description": "Estructura de empresas y sucursales"
+    },
+    "settings": {
+      "title": "Configuración & Servicios avanzados",
+      "description": "Configuración del sistema y servicios extra"
+    },
+    "items": {
+      "title": "Artículos",
+      "description": "Definiciones, categorías y precios"
+    }
   }
 }

@@ -8,7 +8,9 @@
   "layout": {
     "logoAlt": "सिस्टम लोगो",
     "expandSidebar": "साइडबार विस्तारित करें",
-    "collapseSidebar": "साइडबार समेटें"
+    "collapseSidebar": "साइडबार समेटें",
+    "notifications": "सूचनाएँ",
+    "noNotifications": "कोई नई सूचना नहीं"
   },
   "language": {
     "label": "भाषा",
@@ -18,7 +20,21 @@
     "page": "पृष्ठ लोड हो रहा है…"
   },
   "home": {
-    "ready": "आधार और घटक तैयार हैं। सिस्टम स्क्रीन यहाँ चरण-दर-चरण जोड़ी जाएंगी।"
+    "ready": "आधार और घटक तैयार हैं। सिस्टम स्क्रीन यहाँ चरण-दर-चरण जोड़ी जाएंगी।",
+    "userName": "सिस्टम प्रशासक",
+    "companyName": "TM TECH कंपनी",
+    "branchName": "मुख्य शाखा",
+    "favorites": "पसंदीदा",
+    "favoritesEmpty": "अभी कोई पसंदीदा नहीं है। किसी भी स्क्रीन को तारे से जोड़ें।",
+    "modules": "मुख्य मॉड्यूल",
+    "more": "और",
+    "comingSoon": "जल्द आ रहा है",
+    "addFavorite": "पसंदीदा में जोड़ें",
+    "removeFavorite": "पसंदीदा से हटाएँ",
+    "moveUp": "ऊपर ले जाएँ",
+    "moveDown": "नीचे ले जाएँ",
+    "moduleNotImplemented": "यह मॉड्यूल अभी लागू नहीं है। इसकी स्क्रीन यहाँ चरणबद्ध बनाई जाएँगी।",
+    "favoritesCount": "{{count}} पसंदीदा"
   },
   "notFound": {
     "description": "अनुरोधित पृष्ठ मौजूद नहीं है"
@@ -56,5 +72,55 @@
     "forgotInfo": "पासवर्ड पुनर्प्राप्ति तब उपलब्ध होगी जब प्रणाली सर्वर से जुड़ेगी।",
     "submit": "साइन इन करें",
     "version": "संस्करण {{version}}"
+  },
+  "modules": {
+    "accounting": {
+      "title": "खाते",
+      "description": "जर्नल प्रविष्टियाँ, खाता बही और वित्तीय रिपोर्ट"
+    },
+    "sales": {
+      "title": "बिक्री",
+      "description": "बिक्री चालान, उद्धरण और संग्रह"
+    },
+    "purchases": {
+      "title": "खरीद",
+      "description": "खरीद आदेश और आपूर्तिकर्ता चालान"
+    },
+    "inventory": {
+      "title": "भंडार",
+      "description": "वस्तुएँ, गोदाम और स्टॉक गतिविधियाँ"
+    },
+    "customers": {
+      "title": "ग्राहक",
+      "description": "ग्राहक डेटा, शेष और विवरण"
+    },
+    "reports": {
+      "title": "रिपोर्ट",
+      "description": "तैयार परिचालन और वित्तीय रिपोर्ट"
+    },
+    "suppliers": {
+      "title": "आपूर्तिकर्ता",
+      "description": "आपूर्तिकर्ता डेटा और शेष"
+    },
+    "cashBanks": {
+      "title": "नकद & बैंक",
+      "description": "नकद, बैंक खाते और मिलान"
+    },
+    "usersPermissions": {
+      "title": "उपयोगकर्ता & अनुमतियाँ",
+      "description": "उपयोगकर्ता खाते और भूमिकाएँ"
+    },
+    "companiesBranches": {
+      "title": "कंपनियाँ & शाखाएँ",
+      "description": "कंपनी और शाखा संरचना"
+    },
+    "settings": {
+      "title": "सेटिंग्स & उन्नत सेवाएँ",
+      "description": "सिस्टम सेटिंग्स और अतिरिक्त सेवाएँ"
+    },
+    "items": {
+      "title": "वस्तुएँ",
+      "description": "वस्तु परिभाषाएँ, श्रेणियाँ और मूल्य"
+    }
   }
 }

@@ -8,7 +8,9 @@
   "layout": {
     "logoAlt": "Logo du système",
     "expandSidebar": "Développer la barre latérale",
-    "collapseSidebar": "Réduire la barre latérale"
+    "collapseSidebar": "Réduire la barre latérale",
+    "notifications": "Notifications",
+    "noNotifications": "Aucune nouvelle notification"
   },
   "language": {
     "label": "Langue",
@@ -18,7 +20,21 @@
     "page": "Chargement de la page…"
   },
   "home": {
-    "ready": "La base et les composants sont prêts. Les écrans du système seront ajoutés ici progressivement."
+    "ready": "La base et les composants sont prêts. Les écrans du système seront ajoutés ici progressivement.",
+    "userName": "Administrateur système",
+    "companyName": "Société TM TECH",
+    "branchName": "Succursale principale",
+    "favorites": "Favoris",
+    "favoritesEmpty": "Aucun favori pour l'instant. Ajoutez un écran avec l'étoile.",
+    "modules": "Modules principaux",
+    "more": "Plus",
+    "comingSoon": "Bientôt",
+    "addFavorite": "Ajouter aux favoris",
+    "removeFavorite": "Retirer des favoris",
+    "moveUp": "Monter",
+    "moveDown": "Descendre",
+    "moduleNotImplemented": "Ce module n'est pas encore implémenté. Ses écrans seront construits ici.",
+    "favoritesCount": "{{count}} favoris"
   },
   "notFound": {
     "description": "La page demandée n'existe pas"
@@ -56,5 +72,55 @@
     "forgotInfo": "La récupération du mot de passe sera disponible lorsque le système sera connecté à un serveur.",
     "submit": "Se connecter",
     "version": "Version {{version}}"
+  },
+  "modules": {
+    "accounting": {
+      "title": "Comptes",
+      "description": "Écritures, grand livre et rapports financiers"
+    },
+    "sales": {
+      "title": "Ventes",
+      "description": "Factures de vente, devis et recouvrement"
+    },
+    "purchases": {
+      "title": "Achats",
+      "description": "Commandes et factures fournisseurs"
+    },
+    "inventory": {
+      "title": "Stock",
+      "description": "Articles, entrepôts et mouvements de stock"
+    },
+    "customers": {
+      "title": "Clients",
+      "description": "Données, soldes et relevés clients"
+    },
+    "reports": {
+      "title": "Rapports",
+      "description": "Rapports opérationnels et financiers"
+    },
+    "suppliers": {
+      "title": "Fournisseurs",
+      "description": "Données et soldes fournisseurs"
+    },
+    "cashBanks": {
+      "title": "Caisse & Banques",
+      "description": "Trésorerie, comptes bancaires et rapprochement"
+    },
+    "usersPermissions": {
+      "title": "Utilisateurs & Droits",
+      "description": "Comptes utilisateurs et rôles"
+    },
+    "companiesBranches": {
+      "title": "Sociétés & Succursales",
+      "description": "Structure des sociétés et succursales"
+    },
+    "settings": {
+      "title": "Paramètres & Services avancés",
+      "description": "Paramètres système et services supplémentaires"
+    },
+    "items": {
+      "title": "Articles",
+      "description": "Définitions, catégories et prix des articles"
+    }
   }
 }

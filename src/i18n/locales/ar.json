@@ -8,7 +8,9 @@
   "layout": {
     "logoAlt": "شعار النظام",
     "expandSidebar": "توسيع القائمة الجانبية",
-    "collapseSidebar": "طي القائمة الجانبية"
+    "collapseSidebar": "طي القائمة الجانبية",
+    "notifications": "الإشعارات",
+    "noNotifications": "لا إشعارات جديدة"
   },
   "language": {
     "label": "اللغة",
@@ -18,7 +20,21 @@
     "page": "جارٍ تحميل الصفحة…"
   },
   "home": {
-    "ready": "الأساس والمكونات جاهزة. تُضاف شاشات النظام هنا تباعًا."
+    "ready": "الأساس والمكونات جاهزة. تُضاف شاشات النظام هنا تباعًا.",
+    "userName": "مدير النظام",
+    "companyName": "شركة TM TECH",
+    "branchName": "الفرع الرئيسي",
+    "favorites": "المفضلة",
+    "favoritesEmpty": "لا عناصر في المفضلة بعد. أضف أي شاشة بالنجمة من داخلها.",
+    "modules": "الوحدات الرئيسية",
+    "more": "المزيد",
+    "comingSoon": "قريبًا",
+    "addFavorite": "إضافة إلى المفضلة",
+    "removeFavorite": "حذف من المفضلة",
+    "moveUp": "تحريك لأعلى",
+    "moveDown": "تحريك لأسفل",
+    "moduleNotImplemented": "هذه الوحدة غير منفذة بعد. ستُبنى شاشاتها هنا تباعًا.",
+    "favoritesCount": "{{count}} عنصر في المفضلة"
   },
   "notFound": {
     "description": "الصفحة المطلوبة غير موجودة"
@@ -56,5 +72,55 @@
     "forgotInfo": "استعادة كلمة المرور ستتاح عند ربط النظام بالخادم.",
     "submit": "تسجيل الدخول",
     "version": "الإصدار {{version}}"
+  },
+  "modules": {
+    "accounting": {
+      "title": "الحسابات",
+      "description": "القيود ودفتر الأستاذ والتقارير المالية"
+    },
+    "sales": {
+      "title": "المبيعات",
+      "description": "فواتير البيع وعروض الأسعار والتحصيل"
+    },
+    "purchases": {
+      "title": "المشتريات",
+      "description": "أوامر الشراء وفواتير الموردين"
+    },
+    "inventory": {
+      "title": "المخزون",
+      "description": "الأصناف والمستودعات وحركات المخزون"
+    },
+    "customers": {
+      "title": "العملاء",
+      "description": "بيانات العملاء وأرصدتهم وكشوفهم"
+    },
+    "reports": {
+      "title": "التقارير",
+      "description": "تقارير تشغيلية ومالية جاهزة"
+    },
+    "suppliers": {
+      "title": "الموردون",
+      "description": "بيانات الموردين وأرصدتهم"
+    },
+    "cashBanks": {
+      "title": "الصندوق والبنوك",
+      "description": "النقدية والحسابات البنكية والمطابقة"
+    },
+    "usersPermissions": {
+      "title": "المستخدمون والصلاحيات",
+      "description": "حسابات المستخدمين وأدوارهم"
+    },
+    "companiesBranches": {
+      "title": "الشركات والفروع",
+      "description": "هيكل الشركات والفروع"
+    },
+    "settings": {
+      "title": "الإعدادات والخدمات المتقدمة",
+      "description": "إعدادات النظام والخدمات الإضافية"
+    },
+    "items": {
+      "title": "الأصناف",
+      "description": "تعريف الأصناف وتصنيفاتها وأسعارها"
+    }
   }
 }

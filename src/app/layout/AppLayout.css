@@ -82,3 +82,24 @@
 .app-header-language {
   margin-inline-start: auto;
 }
+
+/* سياق المستخدم والشركة والفرع في الشريط العلوي */
+.app-header-context {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-header-language {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+@media (max-width: 1023px) {
+  .app-header-context {
+    display: none;
+  }
+}

@@ -1,0 +1,118 @@
+/* الشاشة الرئيسية: كل الألوان والمسافات من متغيرات هوية المشروع فقط */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.home-welcome h1 {
+  margin: 0 0 var(--spacing-1);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+.home-welcome p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.home-section-title {
+  margin: 0 0 var(--spacing-4);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+/* بطاقات الوحدات: شبكة مرنة تناسب أحجام نافذة Windows المختلفة */
+.home-modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacing-4);
+}
+
+.home-module {
+  position: relative;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.home-module-open {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-2);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: start;
+  color: var(--color-text);
+}
+
+.home-module-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+}
+
+.home-module-icon-lg {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-secondary);
+  font-size: var(--font-size-2xl);
+}
+
+.home-module-title {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.home-module-desc {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.home-module-star {
+  position: absolute;
+  inset-block-start: var(--spacing-2);
+  inset-inline-end: var(--spacing-2);
+  color: var(--color-warning);
+}
+
+/* قائمة المفضلة */
+.home-favorites {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-favorite {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding-block: var(--spacing-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-favorite:last-child {
+  border-bottom: none;
+}
+
+.home-favorite-open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  border: none;
+  background: none;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.home-favorite-actions {
+  display: inline-flex;
+  gap: var(--spacing-1);
+}
