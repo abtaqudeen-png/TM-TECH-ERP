@@ -15,19 +15,21 @@ export interface SystemModule {
   implemented: boolean
 }
 
+// الرئيسية ست وحدات فقط، وبقية الوحدات في «المزيد»
+// نقل وحدة بين المجموعتين يكون بتغيير group هنا فقط
 export const systemModules: SystemModule[] = [
   { id: 'accounting', group: 'main', order: 1, visible: true, implemented: false },
   { id: 'sales', group: 'main', order: 2, visible: true, implemented: false },
   { id: 'purchases', group: 'main', order: 3, visible: true, implemented: false },
-  { id: 'items', group: 'main', order: 4, visible: true, implemented: false },
-  { id: 'inventory', group: 'main', order: 5, visible: true, implemented: false },
-  { id: 'customers', group: 'main', order: 6, visible: true, implemented: false },
-  { id: 'reports', group: 'main', order: 8, visible: true, implemented: false },
-  { id: 'suppliers', group: 'main', order: 7, visible: true, implemented: false },
-  { id: 'cashBanks', group: 'more', order: 8, visible: true, implemented: false },
-  { id: 'usersPermissions', group: 'more', order: 9, visible: true, implemented: false },
-  { id: 'companiesBranches', group: 'more', order: 10, visible: true, implemented: false },
-  { id: 'settings', group: 'more', order: 11, visible: true, implemented: false },
+  { id: 'inventory', group: 'main', order: 4, visible: true, implemented: false },
+  { id: 'customers', group: 'main', order: 5, visible: true, implemented: false },
+  { id: 'reports', group: 'main', order: 6, visible: true, implemented: false },
+  { id: 'items', group: 'more', order: 1, visible: true, implemented: false },
+  { id: 'suppliers', group: 'more', order: 2, visible: true, implemented: false },
+  { id: 'cashBanks', group: 'more', order: 3, visible: true, implemented: false },
+  { id: 'usersPermissions', group: 'more', order: 4, visible: true, implemented: false },
+  { id: 'companiesBranches', group: 'more', order: 5, visible: true, implemented: false },
+  { id: 'settings', group: 'more', order: 6, visible: true, implemented: false },
 ]
 
 export function visibleModules(group: ModuleGroup): SystemModule[] {

@@ -1,8 +1,11 @@
 // الشاشة الرئيسية: نقطة الوصول المركزية لوحدات النظام
-// تُبنى من سجل الوحدات المركزي، فإضافة وحدة لا تتطلب إعادة بناء الشاشة
+// المبدأ: البساطة في الواجهة والعمق في الوظائف
+// تُبنى من سجل الوحدات المركزي، فإضافة وحدة أو نقلها بين
+// «الرئيسية» و«المزيد» أو إظهارها وإخفاؤها وترتيبها مستقبلًا
+// يكون من السجل فقط، دون إعادة بناء الشاشة
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { Badge, Button, Dropdown, Tag } from 'antd'
+import { Button, Tag } from 'antd'
 import {
   ApartmentOutlined,
   ArrowDownOutlined,
@@ -11,14 +14,12 @@ import {
   BarChartOutlined,
   CalculatorOutlined,
   DeleteOutlined,
-  EllipsisOutlined,
   InboxOutlined,
   SafetyOutlined,
   SettingOutlined,
   ShoppingCartOutlined,
   ShoppingOutlined,
   AppstoreOutlined,
-  StarOutlined as StarCardIcon,
   StarFilled,
   StarOutlined,
   TeamOutlined,
@@ -28,8 +29,8 @@ import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
 import AppCard from '../../components/ui/AppCard'
-import AppEmpty from '../../components/data-display/AppEmpty'
 import { currentContext, modulePath, visibleModules } from '../modules'
+import type { SystemModule } from '../modules'
 import { favoritesStore } from '../favorites'
 import './HomePage.css'
 
@@ -66,30 +67,32 @@ function HomePage() {
   const toggleFavorite = (id: string) =>
     setFavoriteIds(favoritesStore.toggle(userId, id))
 
+  // نجمة المفضلة موحدة في البطاقات وقائمة «المزيد»
+  const favoriteStar = (m: SystemModule) => {
+    const isFavorite = favoriteIds.includes(m.id)
+    return (
+      <Button
+        type="text"
+        size="small"
+        className="home-module-star"
+        aria-label={isFavorite ? t('home.removeFavorite') : t('home.addFavorite')}
+        aria-pressed={isFavorite}
+        icon={isFavorite ? <StarFilled /> : <StarOutlined />}
+        onClick={() => toggleFavorite(m.id)}
+      />
+    )
+  }
+
   return (
     <div className="home">
-      {/* المفضلة الخاصة بالمستخدم الحالي */}
-      <AppCard
-        id="home-favorites"
-        title={t('home.favorites')}
-        extra={
-          <Dropdown
-            trigger={['click']}
-            menu={{
-              items: moreModules.map((m) => ({
-                key: m.id,
-                icon: moduleIcons[m.id],
-                label: t(`modules.${m.id}.title`),
-              })),
-              onClick: ({ key }) => navigate(modulePath(key)),
-            }}
-          >
-            <Button icon={<EllipsisOutlined />}>{t('home.more')}</Button>
-          </Dropdown>
-        }
-      >
+      {/* المفضلة الخاصة بالمستخدم الحالي: شريط مدمج لا يستهلك مساحة */}
+      <section className="home-favorites-box" aria-label={t('home.favorites')}>
+        <h2 className="home-section-title">{t('home.favorites')}</h2>
         {favoriteModules.length === 0 ? (
-          <AppEmpty description={t('home.favoritesEmpty')} />
+          <p className="home-favorites-empty">
+            <StarOutlined aria-hidden />
+            {t('home.favoritesEmpty')}
+          </p>
         ) : (
           <ul className="home-favorites">
             {favoriteModules.map((m, index) => (
@@ -105,6 +108,7 @@ function HomePage() {
                 <span className="home-favorite-actions">
                   <Button
                     type="text"
+                    size="small"
                     aria-label={t('home.moveUp')}
                     disabled={index === 0}
                     icon={<ArrowUpOutlined />}
@@ -114,6 +118,7 @@ function HomePage() {
                   />
                   <Button
                     type="text"
+                    size="small"
                     aria-label={t('home.moveDown')}
                     disabled={index === favoriteModules.length - 1}
                     icon={<ArrowDownOutlined />}
@@ -123,6 +128,7 @@ function HomePage() {
                   />
                   <Button
                     type="text"
+                    size="small"
                     danger
                     aria-label={t('home.removeFavorite')}
                     icon={<DeleteOutlined />}
@@ -135,73 +141,62 @@ function HomePage() {
             ))}
           </ul>
         )}
-      </AppCard>
+      </section>
 
-      {/* الوحدات الرئيسية */}
+      {/* الوحدات الرئيسية الست */}
       <section aria-label={t('home.modules')}>
         <h2 className="home-section-title">{t('home.modules')}</h2>
         <div className="home-modules">
-          {mainModules.map((m) => {
-            const isFavorite = favoriteIds.includes(m.id)
-            return (
-              <AppCard key={m.id} className="home-module" hoverable>
-                <button
-                  type="button"
-                  className="home-module-open"
-                  onClick={() => navigate(modulePath(m.id))}
-                >
-                  <span className="home-module-icon home-module-icon-lg">
-                    {moduleIcons[m.id]}
-                  </span>
-                  <span className="home-module-title">
-                    {t(`modules.${m.id}.title`)}
+          {mainModules.map((m) => (
+            <AppCard key={m.id} className="home-module" hoverable>
+              <button
+                type="button"
+                className="home-module-open"
+                onClick={() => navigate(modulePath(m.id))}
+              >
+                <span className="home-module-icon home-module-icon-lg">
+                  {moduleIcons[m.id]}
+                </span>
+                <span className="home-module-texts">
+                  <span className="home-module-title-row">
+                    <span className="home-module-title">
+                      {t(`modules.${m.id}.title`)}
+                    </span>
+                    {/* حالة صادقة: الوحدة غير منفذة بعد */}
+                    {!m.implemented && <Tag>{t('home.comingSoon')}</Tag>}
                   </span>
                   <span className="home-module-desc">
                     {t(`modules.${m.id}.description`)}
                   </span>
-                  {/* حالة صادقة: الوحدة غير منفذة بعد */}
-                  {!m.implemented && (
-                    <Tag>
-                      <Badge status="default" text={t('home.comingSoon')} />
-                    </Tag>
-                  )}
-                </button>
-                <Button
-                  type="text"
-                  className="home-module-star"
-                  aria-label={
-                    isFavorite
-                      ? t('home.removeFavorite')
-                      : t('home.addFavorite')
-                  }
-                  aria-pressed={isFavorite}
-                  icon={isFavorite ? <StarFilled /> : <StarOutlined />}
-                  onClick={() => toggleFavorite(m.id)}
-                />
-              </AppCard>
-            )
-          })}
-          {/* بطاقة المفضلة ضمن بطاقات الوحدات: تفتح قسم المفضلة أعلاه */}
-          <AppCard className="home-module" hoverable>
-            <button
-              type="button"
-              className="home-module-open"
-              onClick={() =>
-                document
-                  .getElementById('home-favorites')
-                  ?.scrollIntoView({ behavior: 'smooth' })
-              }
-            >
-              <span className="home-module-icon home-module-icon-lg">
-                <StarCardIcon />
-              </span>
-              <span className="home-module-title">{t('home.favorites')}</span>
-              <span className="home-module-desc">
-                {t('home.favoritesCount', { count: favoriteModules.length })}
-              </span>
-            </button>
-          </AppCard>
+                </span>
+              </button>
+              {favoriteStar(m)}
+            </AppCard>
+          ))}
         </div>
+      </section>
+
+      {/* المزيد: الوحدات الأقل استخدامًا في قائمة منفصلة مدمجة */}
+      <section aria-label={t('home.more')}>
+        <h2 className="home-section-title">{t('home.more')}</h2>
+        <ul className="home-more">
+          {moreModules.map((m) => (
+            <li key={m.id} className="home-more-item">
+              <button
+                type="button"
+                className="home-more-open"
+                onClick={() => navigate(modulePath(m.id))}
+              >
+                <span className="home-module-icon">{moduleIcons[m.id]}</span>
+                <span className="home-more-title">
+                  {t(`modules.${m.id}.title`)}
+                </span>
+                {!m.implemented && <Tag>{t('home.comingSoon')}</Tag>}
+              </button>
+              {favoriteStar(m)}
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   )
