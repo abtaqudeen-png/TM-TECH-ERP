@@ -6,6 +6,11 @@ import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach } from 'vitest'
 
+// تهيئة الترجمة بلغة الاختبار الافتراضية قبل أي اختبار
+import { initI18n } from '../src/i18n'
+
+await initI18n()
+
 // محاكاة ResizeObserver لأن jsdom لا يوفرها افتراضيًا
 class ResizeObserverMock {
   observe() {}

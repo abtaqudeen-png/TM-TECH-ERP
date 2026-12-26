@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "TM TECH ERP"
+  },
+  "nav": {
+    "home": "Ana Sayfa"
+  },
+  "layout": {
+    "logoAlt": "Sistem logosu",
+    "expandSidebar": "Kenar çubuğunu genişlet",
+    "collapseSidebar": "Kenar çubuğunu daralt"
+  },
+  "language": {
+    "label": "Dil",
+    "select": "Dil seç"
+  },
+  "loading": {
+    "page": "Sayfa yükleniyor…"
+  },
+  "home": {
+    "ready": "Temel yapı ve bileşenler hazır. Sistem ekranları buraya adım adım eklenecek."
+  },
+  "notFound": {
+    "description": "İstenen sayfa mevcut değil"
+  },
+  "common": {
+    "backHome": "Ana sayfaya dön",
+    "retry": "Tekrar dene",
+    "confirm": "Onayla",
+    "cancel": "İptal",
+    "noData": "Veri yok"
+  },
+  "table": {
+    "total": "Toplam: {{total}}"
+  },
+  "datePicker": {
+    "placeholder": "Tarih seç"
+  },
+  "error": {
+    "title": "Bir hata oluştu",
+    "loadFailed": "Sayfa yüklenemedi",
+    "description": "Sayfa yüklenirken beklenmeyen bir hata oluştu. Tekrar deneyin; sorun devam ederse uygulamayı yeniden başlatın."
+  }
+}

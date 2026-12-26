@@ -1,6 +1,7 @@
 // استيراد منتقي التاريخ من Ant Design
 import { DatePicker } from 'antd'
 import type { DatePickerProps } from 'antd'
+import { useTranslation } from 'react-i18next'
 
 // اعتماد خصائص Ant Design الأصلية لتسهيل التوسع مستقبلًا
 type AppDatePickerProps = DatePickerProps
@@ -10,15 +11,17 @@ function AppDatePicker({
   size = 'middle',
   allowClear = true,
   format = 'YYYY-MM-DD',
-  placeholder = 'اختر التاريخ',
+  placeholder,
   ...props
 }: AppDatePickerProps) {
+  const { t } = useTranslation()
+
   return (
     <DatePicker
       size={size}
       allowClear={allowClear}
       format={format}
-      placeholder={placeholder}
+      placeholder={placeholder ?? t('datePicker.placeholder')}
       {...props}
     />
   )

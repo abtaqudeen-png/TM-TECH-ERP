@@ -77,3 +77,8 @@
   font-size: var(--font-size-xs);
   color: var(--color-text-secondary);
 }
+
+/* مبدّل اللغة في نهاية الشريط العلوي حسب اتجاه الواجهة */
+.app-header-language {
+  margin-inline-start: auto;
+}

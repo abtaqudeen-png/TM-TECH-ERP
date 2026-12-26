@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "TM TECH ERP"
+  },
+  "nav": {
+    "home": "Inicio"
+  },
+  "layout": {
+    "logoAlt": "Logotipo del sistema",
+    "expandSidebar": "Expandir la barra lateral",
+    "collapseSidebar": "Contraer la barra lateral"
+  },
+  "language": {
+    "label": "Idioma",
+    "select": "Seleccionar idioma"
+  },
+  "loading": {
+    "page": "Cargando la página…"
+  },
+  "home": {
+    "ready": "La base y los componentes están listos. Las pantallas del sistema se añadirán aquí paso a paso."
+  },
+  "notFound": {
+    "description": "La página solicitada no existe"
+  },
+  "common": {
+    "backHome": "Volver al inicio",
+    "retry": "Intentar de nuevo",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "noData": "Sin datos"
+  },
+  "table": {
+    "total": "Total: {{total}}"
+  },
+  "datePicker": {
+    "placeholder": "Seleccionar fecha"
+  },
+  "error": {
+    "title": "Se produjo un error",
+    "loadFailed": "No se pudo cargar la página",
+    "description": "Se produjo un error inesperado al cargar la página. Inténtelo de nuevo y, si el problema persiste, reinicie la aplicación."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "TM TECH ERP"
+  },
+  "nav": {
+    "home": "首页"
+  },
+  "layout": {
+    "logoAlt": "系统徽标",
+    "expandSidebar": "展开侧边栏",
+    "collapseSidebar": "折叠侧边栏"
+  },
+  "language": {
+    "label": "语言",
+    "select": "选择语言"
+  },
+  "loading": {
+    "page": "正在加载页面…"
+  },
+  "home": {
+    "ready": "基础框架和组件已就绪。系统界面将逐步添加到此处。"
+  },
+  "notFound": {
+    "description": "请求的页面不存在"
+  },
+  "common": {
+    "backHome": "返回首页",
+    "retry": "重试",
+    "confirm": "确认",
+    "cancel": "取消",
+    "noData": "暂无数据"
+  },
+  "table": {
+    "total": "总计：{{total}}"
+  },
+  "datePicker": {
+    "placeholder": "选择日期"
+  },
+  "error": {
+    "title": "发生错误",
+    "loadFailed": "无法加载页面",
+    "description": "加载页面时发生意外错误。请重试，如果问题仍然存在，请重新启动应用程序。"
+  }
+}

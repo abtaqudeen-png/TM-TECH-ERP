@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 
 // مزوّد إعدادات Ant Design ولغة النظام العربية
 import { ConfigProvider } from 'antd'
-import { appLocale } from '../../src/app/locale'
+import arEG from 'antd/locale/ar_EG'
 
 // مكونات تظهر فيها نصوص Ant Design الافتراضية
 import AppDatePicker from '../../src/components/forms/AppDatePicker'
@@ -27,7 +27,7 @@ describe('اللغة العربية في Ant Design', () => {
   // التأكد من ظهور نصوص ترقيم الصفحات الافتراضية بالعربية لا بالإنجليزية
   it('يعرض نصوص ترقيم AppTable بالعربية', () => {
     render(
-      <ConfigProvider direction="rtl" locale={appLocale}>
+      <ConfigProvider direction="rtl" locale={arEG}>
         <AppTable<InvoiceRow> columns={columns} dataSource={data} />
       </ConfigProvider>,
     )
@@ -43,7 +43,7 @@ describe('اللغة العربية في Ant Design', () => {
     const user = userEvent.setup()
 
     render(
-      <ConfigProvider direction="rtl" locale={appLocale}>
+      <ConfigProvider direction="rtl" locale={arEG}>
         <AppDatePicker />
       </ConfigProvider>,
     )

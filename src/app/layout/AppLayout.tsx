@@ -7,7 +7,10 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
 } from '@ant-design/icons'
+import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router'
+
+import LanguageSwitcher from '../../components/i18n/LanguageSwitcher'
 
 import logo from '../../assets/logo.svg'
 import PageLoading from './PageLoading'
@@ -15,18 +18,20 @@ import './AppLayout.css'
 
 const { Header, Sider, Content } = Layout
 
-// عناصر التنقل الرئيسية
-// عند إضافة شاشة جديدة: أضف عنصرًا هنا ومسارًا مقابلًا في routes.tsx
-const navItems = [
-  {
-    key: '/',
-    icon: <DashboardOutlined />,
-    label: 'الرئيسية',
-  },
-]
 
 function AppLayout() {
+  const { t } = useTranslation()
   const [collapsed, setCollapsed] = useState(false)
+
+  // عناصر التنقل الرئيسية بمفاتيح ترجمة لا نصوص ثابتة
+  // عند إضافة شاشة جديدة: أضف عنصرًا هنا ومسارًا مقابلًا في routes.tsx
+  const navItems = [
+    {
+      key: '/',
+      icon: <DashboardOutlined />,
+      label: t('nav.home'),
+    },
+  ]
   const location = useLocation()
   const navigate = useNavigate()
   const navigation = useNavigation()
@@ -47,8 +52,8 @@ function AppLayout() {
         trigger={null}
       >
         <div className="app-brand">
-          <img src={logo} alt="شعار النظام" width={36} height={36} />
-          {!collapsed && <span className="app-brand-name">TM TECH ERP</span>}
+          <img src={logo} alt={t('layout.logoAlt')} width={36} height={36} />
+          {!collapsed && <span className="app-brand-name">{t('app.name')}</span>}
         </div>
 
         <Menu
@@ -65,11 +70,14 @@ function AppLayout() {
         <Header className="app-header">
           <Button
             type="text"
-            aria-label={collapsed ? 'توسيع القائمة الجانبية' : 'طي القائمة الجانبية'}
+            aria-label={collapsed ? t('layout.expandSidebar') : t('layout.collapseSidebar')}
             icon={collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
             onClick={() => setCollapsed(!collapsed)}
           />
-          <span className="app-header-title">TM TECH ERP</span>
+          <span className="app-header-title">{t('app.name')}</span>
+          <div className="app-header-language">
+            <LanguageSwitcher />
+          </div>
         </Header>
 
         <Content className="app-content">

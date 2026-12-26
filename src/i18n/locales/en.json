@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "TM TECH ERP"
+  },
+  "nav": {
+    "home": "Home"
+  },
+  "layout": {
+    "logoAlt": "System logo",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar"
+  },
+  "language": {
+    "label": "Language",
+    "select": "Select language"
+  },
+  "loading": {
+    "page": "Loading page…"
+  },
+  "home": {
+    "ready": "The foundation and components are ready. System screens will be added here step by step."
+  },
+  "notFound": {
+    "description": "The requested page does not exist"
+  },
+  "common": {
+    "backHome": "Back to home",
+    "retry": "Try again",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "noData": "No data"
+  },
+  "table": {
+    "total": "Total: {{total}}"
+  },
+  "datePicker": {
+    "placeholder": "Select date"
+  },
+  "error": {
+    "title": "An error occurred",
+    "loadFailed": "Could not load the page",
+    "description": "An unexpected error occurred while loading the page. Try again, and if the problem persists, restart the application."
+  }
+}

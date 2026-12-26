@@ -4,7 +4,11 @@ import { definePreview } from '@storybook/react-vite'
 // إعداد Ant Design والاتجاه العربي
 import { ConfigProvider } from 'antd'
 import { appTheme } from '../src/app/theme'
-import { appLocale } from '../src/app/locale'
+import arEG from 'antd/locale/ar_EG'
+import { initI18n } from '../src/i18n'
+
+// قصص المكونات بالعربية افتراضيًا كما كانت
+void initI18n()
 
 // تنسيقات Ant Design وخطوط وهوية النظام
 import 'antd/dist/reset.css'
@@ -20,7 +24,7 @@ export default definePreview({
   // تطبيق الهوية البصرية على جميع القصص
   decorators: [
     (Story) => (
-      <ConfigProvider direction="rtl" locale={appLocale} theme={appTheme}>
+      <ConfigProvider direction="rtl" locale={arEG} theme={appTheme}>
         <div dir="rtl">
           <Story />
         </div>

@@ -1,0 +1,44 @@
+{
+  "app": {
+    "name": "TM TECH ERP"
+  },
+  "nav": {
+    "home": "Startseite"
+  },
+  "layout": {
+    "logoAlt": "Systemlogo",
+    "expandSidebar": "Seitenleiste erweitern",
+    "collapseSidebar": "Seitenleiste einklappen"
+  },
+  "language": {
+    "label": "Sprache",
+    "select": "Sprache auswählen"
+  },
+  "loading": {
+    "page": "Seite wird geladen…"
+  },
+  "home": {
+    "ready": "Grundlage und Komponenten sind bereit. Die Systembildschirme werden hier Schritt für Schritt hinzugefügt."
+  },
+  "notFound": {
+    "description": "Die angeforderte Seite existiert nicht"
+  },
+  "common": {
+    "backHome": "Zurück zur Startseite",
+    "retry": "Erneut versuchen",
+    "confirm": "Bestätigen",
+    "cancel": "Abbrechen",
+    "noData": "Keine Daten"
+  },
+  "table": {
+    "total": "Gesamt: {{total}}"
+  },
+  "datePicker": {
+    "placeholder": "Datum auswählen"
+  },
+  "error": {
+    "title": "Ein Fehler ist aufgetreten",
+    "loadFailed": "Die Seite konnte nicht geladen werden",
+    "description": "Beim Laden der Seite ist ein unerwarteter Fehler aufgetreten. Versuchen Sie es erneut und starten Sie die Anwendung neu, falls das Problem bestehen bleibt."
+  }
+}

@@ -1,6 +1,9 @@
 // استيراد الجدول من Ant Design
 import { Table } from 'antd'
 import type { TableColumnsType, TableProps } from 'antd'
+import { useTranslation } from 'react-i18next'
+
+import { formatNumber } from '../../i18n/format'
 
 // خصائص الجدول الأصلية مع نوع بيانات الصفوف
 type AppTableProps<RecordType extends object> = TableProps<RecordType>
@@ -16,21 +19,27 @@ export type AppTableColumns<RecordType extends object> =
 function AppTable<RecordType extends object>({
   size = 'middle',
   rowKey = 'id',
-  pagination = {
-    pageSize: 10,
-    showSizeChanger: true,
-    showTotal: (total) => `الإجمالي: ${total}`,
-  },
-  locale = { emptyText: 'لا توجد بيانات' },
+  pagination,
+  locale,
   scroll = { x: 'max-content' },
   ...props
 }: AppTableProps<RecordType>) {
+  const { t } = useTranslation()
+
   return (
     <Table<RecordType>
       size={size}
       rowKey={rowKey}
-      pagination={pagination}
-      locale={locale}
+      pagination={
+        pagination ?? {
+          pageSize: 10,
+          showSizeChanger: true,
+          // الإجمالي برقم منسق محليًا داخل نص مترجم
+          showTotal: (total) =>
+            t('table.total', { total: formatNumber(total) }),
+        }
+      }
+      locale={locale ?? { emptyText: t('common.noData') }}
       scroll={scroll}
       {...props}
     />
