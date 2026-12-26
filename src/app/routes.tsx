@@ -46,4 +46,10 @@ export const appRoutes: RouteObject[] = [
   },
 ]
 
+// بدء التطبيق يفتح شاشة تسجيل الدخول أولًا دائمًا في هذه المرحلة،
+// ثم الضغط على زر الدخول ينقل إلى الشاشة الرئيسية دون أي قيود
+if (typeof window !== 'undefined' && window.location.hash !== '#/login') {
+  window.history.replaceState(null, '', '#/login')
+}
+
 export const router = createHashRouter(appRoutes)
