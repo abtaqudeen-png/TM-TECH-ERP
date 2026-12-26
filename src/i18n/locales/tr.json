@@ -47,19 +47,14 @@
     "title": "Giriş yap",
     "username": "Kullanıcı adı veya e-posta",
     "usernamePlaceholder": "Kullanıcı adı veya e-posta girin",
-    "usernameRequired": "Kullanıcı adınızı veya e-postanızı girin",
     "password": "Parola",
     "passwordPlaceholder": "Parola girin",
-    "passwordRequired": "Parolanızı girin",
     "showPassword": "Parolayı göster",
     "hidePassword": "Parolayı gizle",
     "remember": "Beni hatırla",
     "forgot": "Parolanızı mı unuttunuz?",
-    "forgotInfo": "Parola kurtarma, sistem bir sunucuya bağlandığında kullanılabilir olacaktır. Bu simülasyonda demo hesabı kullanın.",
+    "forgotInfo": "Parola kurtarma, sistem bir sunucuya bağlandığında kullanılabilir olacaktır.",
     "submit": "Giriş yap",
-    "signingIn": "Giriş yapılıyor…",
-    "failed": "Giriş bilgileri hatalı. Kullanıcı adı ve parolayı kontrol edin.",
-    "version": "Sürüm {{version}}",
-    "demoHint": "Yalnızca ön uç simülasyonu — demo hesap: admin / admin123"
+    "version": "Sürüm {{version}}"
   }
 }

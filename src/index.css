@@ -35,6 +35,8 @@
   /* الألوان الرئيسية للنظام */
   --color-primary: #2563EB;
   --color-secondary: #3B82F6;
+  /* أزرق القائمة الجانبية ولوحة هوية شاشة الدخول */
+  --color-sidebar: #0B2A5B;
 
   /* ألوان الخلفيات والنصوص */
   --color-background: #F8FAFC;

@@ -47,19 +47,14 @@
     "title": "Se connecter",
     "username": "Nom d’utilisateur ou e-mail",
     "usernamePlaceholder": "Saisissez le nom d’utilisateur ou l’e-mail",
-    "usernameRequired": "Saisissez votre nom d’utilisateur ou e-mail",
     "password": "Mot de passe",
     "passwordPlaceholder": "Saisissez le mot de passe",
-    "passwordRequired": "Saisissez votre mot de passe",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
     "remember": "Se souvenir de moi",
     "forgot": "Mot de passe oublié ?",
-    "forgotInfo": "La récupération du mot de passe sera disponible lorsque le système sera connecté à un serveur. Pour cette simulation, utilisez le compte de démonstration.",
+    "forgotInfo": "La récupération du mot de passe sera disponible lorsque le système sera connecté à un serveur.",
     "submit": "Se connecter",
-    "signingIn": "Connexion…",
-    "failed": "Identifiants incorrects. Vérifiez le nom d’utilisateur et le mot de passe.",
-    "version": "Version {{version}}",
-    "demoHint": "Simulation front-end uniquement — compte de démonstration : admin / admin123"
+    "version": "Version {{version}}"
   }
 }

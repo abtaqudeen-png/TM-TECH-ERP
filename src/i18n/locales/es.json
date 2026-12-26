@@ -47,19 +47,14 @@
     "title": "Iniciar sesión",
     "username": "Usuario o correo electrónico",
     "usernamePlaceholder": "Ingrese usuario o correo",
-    "usernameRequired": "Ingrese su usuario o correo electrónico",
     "password": "Contraseña",
     "passwordPlaceholder": "Ingrese la contraseña",
-    "passwordRequired": "Ingrese su contraseña",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
     "remember": "Recordarme",
     "forgot": "¿Olvidó su contraseña?",
-    "forgotInfo": "La recuperación de contraseña estará disponible cuando el sistema se conecte a un servidor. Para esta simulación, use la cuenta de demostración.",
+    "forgotInfo": "La recuperación de contraseña estará disponible cuando el sistema se conecte a un servidor.",
     "submit": "Iniciar sesión",
-    "signingIn": "Iniciando sesión…",
-    "failed": "Datos de acceso incorrectos. Verifique usuario y contraseña.",
-    "version": "Versión {{version}}",
-    "demoHint": "Solo simulación frontend — cuenta demo: admin / admin123"
+    "version": "Versión {{version}}"
   }
 }

@@ -47,19 +47,14 @@
     "title": "Anmelden",
     "username": "Benutzername oder E-Mail",
     "usernamePlaceholder": "Benutzername oder E-Mail eingeben",
-    "usernameRequired": "Geben Sie Benutzername oder E-Mail ein",
     "password": "Passwort",
     "passwordPlaceholder": "Passwort eingeben",
-    "passwordRequired": "Geben Sie Ihr Passwort ein",
     "showPassword": "Passwort anzeigen",
     "hidePassword": "Passwort ausblenden",
     "remember": "Angemeldet bleiben",
     "forgot": "Passwort vergessen?",
-    "forgotInfo": "Die Passwortwiederherstellung ist verfügbar, sobald das System mit einem Server verbunden ist. Nutzen Sie für diese Simulation das Demokonto.",
+    "forgotInfo": "Die Passwortwiederherstellung ist verfügbar, sobald das System mit einem Server verbunden ist.",
     "submit": "Anmelden",
-    "signingIn": "Anmeldung läuft…",
-    "failed": "Falsche Anmeldedaten. Prüfen Sie Benutzername und Passwort.",
-    "version": "Version {{version}}",
-    "demoHint": "Nur Frontend-Simulation — Demokonto: admin / admin123"
+    "version": "Version {{version}}"
   }
 }

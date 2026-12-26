@@ -5,14 +5,14 @@ import { useState } from 'react'
 import { Form, Input } from 'antd'
 import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
-import { Navigate, useNavigate } from 'react-router'
+import { useNavigate } from 'react-router'
 
 import logo from '../../assets/logo.svg'
 import AppAlert from '../../components/feedback/AppAlert'
 import AppCheckbox from '../../components/forms/AppCheckbox'
 import LanguageSwitcher from '../../components/i18n/LanguageSwitcher'
 import AppButton from '../../components/ui/AppButton'
-import { appVersion, isAuthenticated, login } from '../auth'
+import { appVersion } from '../auth'
 import './LoginPage.css'
 
 interface LoginFormValues {
@@ -24,27 +24,12 @@ interface LoginFormValues {
 function LoginPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const [loading, setLoading] = useState(false)
-  const [failed, setFailed] = useState(false)
   const [forgotShown, setForgotShown] = useState(false)
 
-  // المسجل أصلًا لا يرى شاشة الدخول
-  if (isAuthenticated()) return <Navigate to="/" replace />
-
-  const onFinish = async (values: LoginFormValues) => {
-    setLoading(true)
-    setFailed(false)
-    const result = await login(
-      values.username,
-      values.password,
-      Boolean(values.remember),
-    )
-    setLoading(false)
-    if (result.ok) {
-      navigate('/', { replace: true })
-    } else {
-      setFailed(true)
-    }
+  // مرحلة إنشاء الشاشات فقط: لا قيود دخول حاليًا،
+  // والضغط على الزر ينتقل مباشرة إلى الرئيسية مهما كانت الحقول
+  const onFinish = () => {
+    navigate('/', { replace: true })
   }
 
   return (
@@ -77,13 +62,6 @@ function LoginPage() {
           <LanguageSwitcher />
         </div>
 
-        {failed && (
-          <AppAlert
-            className="login-alert"
-            type="error"
-            title={t('login.failed')}
-          />
-        )}
         {forgotShown && (
           <AppAlert
             className="login-alert"
@@ -101,7 +79,6 @@ function LoginPage() {
           <Form.Item
             name="username"
             label={t('login.username')}
-            rules={[{ required: true, message: t('login.usernameRequired') }]}
           >
             <Input
               size="large"
@@ -115,7 +92,6 @@ function LoginPage() {
           <Form.Item
             name="password"
             label={t('login.password')}
-            rules={[{ required: true, message: t('login.passwordRequired') }]}
           >
             <Input.Password
               size="large"
@@ -152,14 +128,12 @@ function LoginPage() {
             htmlType="submit"
             block
             size="large"
-            loading={loading}
             className="login-submit"
             icon={<LockOutlined aria-hidden />}
           >
-            {loading ? t('login.signingIn') : t('login.submit')}
+            {t('login.submit')}
           </AppButton>
         </Form>
-        <p className="login-demo">{t('login.demoHint')}</p>
       </section>
     </main>
   )

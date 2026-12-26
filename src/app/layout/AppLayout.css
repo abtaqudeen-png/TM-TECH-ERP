@@ -8,7 +8,7 @@
 
 /* القائمة الجانبية بالهوية الزرقاء الداكنة */
 .app-sider {
-  background: #0b2a5b !important;
+  background: var(--color-sidebar) !important;
 }
 
 .app-brand {
@@ -17,7 +17,7 @@
   gap: var(--spacing-3);
   min-height: var(--topbar-height);
   padding: var(--spacing-3) var(--spacing-4);
-  color: #ffffff;
+  color: var(--color-surface);
 }
 
 .app-brand-name {

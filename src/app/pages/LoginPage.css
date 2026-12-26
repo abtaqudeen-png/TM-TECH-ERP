@@ -13,15 +13,15 @@
   justify-content: space-between;
   gap: var(--spacing-8);
   padding: var(--spacing-10);
-  color: #ffffff;
-  background-color: #0b2a5b;
+  color: var(--color-surface);
+  background-color: var(--color-sidebar);
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0 71px,
-      rgba(255, 255, 255, 0.055) 71px 72px
+      color-mix(in srgb, var(--color-surface) 5.5%, transparent) 71px 72px
     ),
-    linear-gradient(160deg, #0b2a5b 0%, #123a75 58%, #2563eb 130%);
+    linear-gradient(160deg, var(--color-sidebar) 0%, var(--color-secondary) 58%, var(--color-primary) 130%);
 }
 
 .login-brand-top {
@@ -47,7 +47,7 @@
   margin: 0;
   max-width: 34ch;
   font-size: var(--font-size-lg);
-  color: rgba(255, 255, 255, 0.82);
+  color: color-mix(in srgb, var(--color-surface) 82%, transparent);
 }
 
 /* أعمدة ميزان تجريبية هادئة ترمز للمحاسبة دون ادعاء بيانات */
@@ -57,24 +57,24 @@
   gap: var(--spacing-3);
   height: 72px;
   margin-top: var(--spacing-10);
-  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-surface) 35%, transparent);
 }
 
 .login-ledger span {
   width: 34px;
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: rgba(255, 255, 255, 0.28);
+  background: color-mix(in srgb, var(--color-surface) 28%, transparent);
 }
 .login-ledger span:nth-child(1) { height: 34px; }
 .login-ledger span:nth-child(2) { height: 52px; }
-.login-ledger span:nth-child(3) { height: 42px; background: rgba(255,255,255,.45); }
+.login-ledger span:nth-child(3) { height: 42px; background: color-mix(in srgb, var(--color-surface) 45%, transparent); }
 .login-ledger span:nth-child(4) { height: 64px; }
 .login-ledger span:nth-child(5) { height: 48px; }
 
 .login-version {
   margin: 0;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.62);
+  color: color-mix(in srgb, var(--color-surface) 62%, transparent);
 }
 
 .login-panel {
@@ -116,12 +116,6 @@
   box-shadow: var(--shadow-md);
 }
 
-.login-demo {
-  margin: var(--spacing-5) 0 0;
-  text-align: center;
-  font-size: 13px;
-  color: var(--color-text-secondary);
-}
 
 /* نافذة سطح مكتب أضيق (1024×640): لوحة أضيق وحشو أقل دون تمرير */
 @media (max-width: 1100px) {

@@ -1,29 +1,29 @@
-// اختبارات شاشة الدخول LOGIN-001: نجاح وخطأ وتحقق وإظهار ولغة واتجاه
-import { render, screen, waitFor } from '@testing-library/react'
+// اختبارات شاشة الدخول LOGIN-001: عرض وانتقال مباشر دون قيود وإظهار ولغة واتجاه
+import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { changeLanguage } from '../../src/i18n'
-import { logout } from '../../src/app/auth'
 import LoginPage from '../../src/app/pages/LoginPage'
 
 function renderLogin() {
   return render(
-    <MemoryRouter>
-      <LoginPage />
+    <MemoryRouter initialEntries={['/login']}>
+      <Routes>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/" element={<div>الشاشة الرئيسية</div>} />
+      </Routes>
     </MemoryRouter>,
   )
 }
 
 beforeEach(() => {
-  logout()
   window.localStorage.clear()
   window.sessionStorage.clear()
 })
 
 afterEach(async () => {
-  logout()
   await changeLanguage('ar')
 })
 
@@ -41,36 +41,21 @@ describe('شاشة تسجيل الدخول', () => {
     expect(document.documentElement.dir).toBe('rtl')
   })
 
-  it('تتحقق من الحقول الفارغة', async () => {
+  it('تنتقل إلى الرئيسية مباشرة عند الضغط بحقول فارغة دون أي قيود', async () => {
     const user = userEvent.setup()
     renderLogin()
     await user.click(screen.getByRole('button', { name: /تسجيل الدخول/ }))
-    expect(await screen.findByText('أدخل اسم المستخدم أو البريد الإلكتروني')).toBeInTheDocument()
-    expect(await screen.findByText('أدخل كلمة المرور')).toBeInTheDocument()
+    expect(await screen.findByText('الشاشة الرئيسية')).toBeInTheDocument()
   })
 
-  it('ترفض بيانات خاطئة برسالة خطأ', async () => {
+  it('تنتقل إلى الرئيسية بأي إدخال دون رفض', async () => {
     const user = userEvent.setup()
     renderLogin()
-    await user.type(screen.getByLabelText('اسم المستخدم أو البريد الإلكتروني'), 'admin')
-    await user.type(screen.getByLabelText('كلمة المرور'), 'wrong')
-    await user.click(screen.getByRole('button', { name: /تسجيل الدخول/ }))
-    expect(
-      await screen.findByText(/بيانات الدخول غير صحيحة/, {}, { timeout: 3000 }),
-    ).toBeInTheDocument()
-  })
-
-  it('تنجح بالحساب التجريبي وتحفظ الجلسة عند تذكرني', async () => {
-    const user = userEvent.setup()
-    renderLogin()
-    await user.type(screen.getByLabelText('اسم المستخدم أو البريد الإلكتروني'), 'admin')
-    await user.type(screen.getByLabelText('كلمة المرور'), 'admin123')
+    await user.type(screen.getByLabelText('اسم المستخدم أو البريد الإلكتروني'), 'أي اسم')
+    await user.type(screen.getByLabelText('كلمة المرور'), 'أي كلمة')
     await user.click(screen.getByLabelText('تذكرني'))
     await user.click(screen.getByRole('button', { name: /تسجيل الدخول/ }))
-    await waitFor(
-      () => expect(window.localStorage.getItem('tm-tech-erp-session')).toBe('admin'),
-      { timeout: 3000 },
-    )
+    expect(await screen.findByText('الشاشة الرئيسية')).toBeInTheDocument()
   })
 
   it('تظهر كلمة المرور وتخفيها', async () => {

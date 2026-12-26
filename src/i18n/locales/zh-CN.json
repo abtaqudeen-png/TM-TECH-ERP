@@ -47,19 +47,14 @@
     "title": "登录",
     "username": "用户名或邮箱",
     "usernamePlaceholder": "请输入用户名或邮箱",
-    "usernameRequired": "请输入用户名或邮箱",
     "password": "密码",
     "passwordPlaceholder": "请输入密码",
-    "passwordRequired": "请输入密码",
     "showPassword": "显示密码",
     "hidePassword": "隐藏密码",
     "remember": "记住我",
     "forgot": "忘记密码？",
-    "forgotInfo": "系统连接服务器后将提供密码找回。本次模拟请使用演示账号。",
+    "forgotInfo": "系统连接服务器后将提供密码找回。",
     "submit": "登录",
-    "signingIn": "正在登录…",
-    "failed": "登录信息不正确，请检查用户名和密码。",
-    "version": "版本 {{version}}",
-    "demoHint": "仅前端模拟 — 演示账号：admin / admin123"
+    "version": "版本 {{version}}"
   }
 }

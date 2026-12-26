@@ -47,19 +47,14 @@
     "title": "Sign in",
     "username": "Username or email",
     "usernamePlaceholder": "Enter username or email",
-    "usernameRequired": "Enter your username or email",
     "password": "Password",
     "passwordPlaceholder": "Enter password",
-    "passwordRequired": "Enter your password",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "remember": "Remember me",
     "forgot": "Forgot password?",
-    "forgotInfo": "Password recovery will be available when the system is connected to a server. For this simulation, use the demo account.",
+    "forgotInfo": "Password recovery will be available when the system is connected to a server.",
     "submit": "Sign in",
-    "signingIn": "Signing in…",
-    "failed": "Incorrect sign-in details. Check your username and password.",
-    "version": "Version {{version}}",
-    "demoHint": "Frontend simulation only — demo account: admin / admin123"
+    "version": "Version {{version}}"
   }
 }
