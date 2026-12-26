@@ -23,18 +23,26 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     await changeLanguage('ar')
   })
 
-  it('ست وحدات رئيسية والمزيد منفصلة دون بطاقة مفضلة مكررة', () => {
+  it('ست وحدات رئيسية والمزيد قائمة منسدلة دون أوصاف أو بطاقة مفضلة مكررة', async () => {
     renderHome()
     expect(screen.queryByText(/مرحبًا/)).not.toBeInTheDocument()
-    // الرئيسية الست والمزيد تشمل الأصناف والموردين وبقية الأقل استخدامًا
-    for (const title of ['الحسابات', 'المبيعات', 'المشتريات', 'المخزون', 'العملاء', 'التقارير', 'المزيد', 'الأصناف', 'الموردون', 'الصندوق والبنوك', 'المستخدمون والصلاحيات', 'الشركات والفروع', 'الإعدادات والخدمات المتقدمة']) {
+    // الرئيسية الست فقط بعناوينها، دون أي وصف تحت العنوان
+    for (const title of ['الحسابات', 'المبيعات', 'المشتريات', 'المخزون', 'العملاء', 'التقارير']) {
       expect(screen.getAllByText(title).length).toBeGreaterThan(0)
+    }
+    expect(screen.queryByText('فواتير البيع وعروض الأسعار والتحصيل')).not.toBeInTheDocument()
+    // المزيد قائمة منسدلة كما كانت: لا تظهر وحداتها إلا بعد فتحها
+    expect(screen.queryByText('الأصناف')).not.toBeInTheDocument()
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: /المزيد/ }))
+    for (const title of ['الأصناف', 'الموردون', 'الصندوق والبنوك', 'المستخدمون والصلاحيات', 'الشركات والفروع', 'الإعدادات والخدمات المتقدمة']) {
+      expect(await screen.findByText(title)).toBeInTheDocument()
     }
     // المفضلة قسم مستقل فقط، لا بطاقة مكررة في شبكة الوحدات
     expect(screen.getAllByText('المفضلة')).toHaveLength(1)
     expect(screen.getByText(/لا عناصر في المفضلة/)).toBeInTheDocument()
-    // كل الوحدات غير منفذة وتُعرض «قريبًا» بصدق: 6 رئيسية + 6 في المزيد
-    expect(screen.getAllByText('قريبًا')).toHaveLength(12)
+    // الوحدات الرئيسية الست غير منفذة وتُعرض «قريبًا» بصدق
+    expect(screen.getAllByText('قريبًا')).toHaveLength(6)
   })
 
   it('إضافة وحذف وترتيب واستعادة المفضلة لكل مستخدم', async () => {

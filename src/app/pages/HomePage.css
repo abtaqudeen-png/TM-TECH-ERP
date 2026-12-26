@@ -136,11 +136,6 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.home-module-desc {
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-sm);
-}
-
 .home-module-star {
   color: var(--color-warning);
 }
@@ -151,39 +146,8 @@
   inset-inline-end: var(--spacing-2);
 }
 
-/* المزيد: قائمة منفصلة مدمجة للوحدات الأقل استخدامًا */
-.home-more {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: var(--spacing-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-more-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-2);
-  padding: var(--spacing-2) var(--spacing-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.home-more-open {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2);
-  min-width: 0;
-  padding: 0;
-  border: none;
-  background: none;
-  text-align: start;
-  color: var(--color-text);
-}
-
-.home-more-title {
-  font-weight: var(--font-weight-medium);
+/* المزيد: زر القائمة المنسدلة في نهاية شريط المفضلة */
+.home-more-button {
+  flex: none;
+  margin-inline-start: auto;
 }

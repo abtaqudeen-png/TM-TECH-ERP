@@ -5,7 +5,7 @@
 // يكون من السجل فقط، دون إعادة بناء الشاشة
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { Button, Tag } from 'antd'
+import { Button, Dropdown, Tag } from 'antd'
 import {
   ApartmentOutlined,
   ArrowDownOutlined,
@@ -14,6 +14,7 @@ import {
   BarChartOutlined,
   CalculatorOutlined,
   DeleteOutlined,
+  EllipsisOutlined,
   InboxOutlined,
   SafetyOutlined,
   SettingOutlined,
@@ -141,6 +142,22 @@ function HomePage() {
             ))}
           </ul>
         )}
+        {/* المزيد: قائمة منسدلة كما كانت، للوحدات الأقل استخدامًا */}
+        <Dropdown
+          trigger={['click']}
+          menu={{
+            items: moreModules.map((m) => ({
+              key: m.id,
+              icon: moduleIcons[m.id],
+              label: t(`modules.${m.id}.title`),
+            })),
+            onClick: ({ key }) => navigate(modulePath(key)),
+          }}
+        >
+          <Button className="home-more-button" icon={<EllipsisOutlined />}>
+            {t('home.more')}
+          </Button>
+        </Dropdown>
       </section>
 
       {/* الوحدات الرئيسية الست */}
@@ -165,9 +182,6 @@ function HomePage() {
                     {/* حالة صادقة: الوحدة غير منفذة بعد */}
                     {!m.implemented && <Tag>{t('home.comingSoon')}</Tag>}
                   </span>
-                  <span className="home-module-desc">
-                    {t(`modules.${m.id}.description`)}
-                  </span>
                 </span>
               </button>
               {favoriteStar(m)}
@@ -176,28 +190,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* المزيد: الوحدات الأقل استخدامًا في قائمة منفصلة مدمجة */}
-      <section aria-label={t('home.more')}>
-        <h2 className="home-section-title">{t('home.more')}</h2>
-        <ul className="home-more">
-          {moreModules.map((m) => (
-            <li key={m.id} className="home-more-item">
-              <button
-                type="button"
-                className="home-more-open"
-                onClick={() => navigate(modulePath(m.id))}
-              >
-                <span className="home-module-icon">{moduleIcons[m.id]}</span>
-                <span className="home-more-title">
-                  {t(`modules.${m.id}.title`)}
-                </span>
-                {!m.implemented && <Tag>{t('home.comingSoon')}</Tag>}
-              </button>
-              {favoriteStar(m)}
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   )
 }
