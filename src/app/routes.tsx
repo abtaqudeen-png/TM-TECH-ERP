@@ -1,9 +1,10 @@
 // نظام مسارات التطبيق (Routing)
 // HashRouter لأن التطبيق سيعمل داخل Tauri دون خادم ويب،
 // وكل صفحة تُحمَّل عند الحاجة فقط (Lazy Loading).
-import { createHashRouter } from 'react-router'
+import { createHashRouter, Navigate } from 'react-router'
 import type { RouteObject } from 'react-router'
 
+import { isAuthenticated } from './auth'
 import AppLayout from './layout/AppLayout'
 import PageLoading from './layout/PageLoading'
 import RouteErrorPage from './pages/RouteErrorPage'
@@ -12,8 +13,19 @@ import RouteErrorPage from './pages/RouteErrorPage'
 // وعنصر تنقل مقابلًا في AppLayout
 export const appRoutes: RouteObject[] = [
   {
+    // شاشة الدخول خارج الهيكل العام
+    path: '/login',
+    HydrateFallback: PageLoading,
+    errorElement: <RouteErrorPage />,
+    lazy: async () => {
+      const page = await import('./pages/LoginPage')
+      return { Component: page.default }
+    },
+  },
+  {
     path: '/',
-    element: <AppLayout />,
+    // غير المسجل يُوجَّه لشاشة الدخول قبل عرض الهيكل
+    element: isAuthenticated() ? <AppLayout /> : <Navigate to="/login" replace />,
     HydrateFallback: PageLoading,
     errorElement: <RouteErrorPage />,
     children: [

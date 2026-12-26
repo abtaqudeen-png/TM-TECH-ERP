@@ -1,0 +1,138 @@
+/* شاشة الدخول: لوحة هوية دفترية داكنة + نموذج، بخصائص منطقية للاتجاهين */
+.login-shell {
+  display: grid;
+  grid-template-columns: minmax(360px, 42%) 1fr;
+  min-height: 100dvh;
+  background: var(--color-surface);
+}
+
+/* لوحة الهوية بلون القائمة الجانبية نفسه وخطوط أعمدة كدفتر أستاذ */
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--spacing-8);
+  padding: var(--spacing-10);
+  color: #ffffff;
+  background-color: #0b2a5b;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 71px,
+      rgba(255, 255, 255, 0.055) 71px 72px
+    ),
+    linear-gradient(160deg, #0b2a5b 0%, #123a75 58%, #2563eb 130%);
+}
+
+.login-brand-top {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.login-brand-name {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
+}
+
+.login-brand-copy h1 {
+  margin: 0 0 var(--spacing-3);
+  font-size: 40px;
+  line-height: 1.25;
+  font-weight: var(--font-weight-bold);
+}
+
+.login-brand-copy p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--font-size-lg);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* أعمدة ميزان تجريبية هادئة ترمز للمحاسبة دون ادعاء بيانات */
+.login-ledger {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-3);
+  height: 72px;
+  margin-top: var(--spacing-10);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.login-ledger span {
+  width: 34px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: rgba(255, 255, 255, 0.28);
+}
+.login-ledger span:nth-child(1) { height: 34px; }
+.login-ledger span:nth-child(2) { height: 52px; }
+.login-ledger span:nth-child(3) { height: 42px; background: rgba(255,255,255,.45); }
+.login-ledger span:nth-child(4) { height: 64px; }
+.login-ledger span:nth-child(5) { height: 48px; }
+
+.login-version {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.login-panel {
+  align-self: center;
+  width: min(440px, 100%);
+  margin-inline: auto;
+  padding: var(--spacing-10) var(--spacing-8);
+}
+
+.login-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-8);
+}
+
+.login-panel-head h2 {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.login-alert { margin-bottom: var(--spacing-5); }
+
+.login-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-6);
+}
+
+.login-forgot { padding-inline: 0; }
+
+.login-submit {
+  height: 52px;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--shadow-md);
+}
+
+.login-demo {
+  margin: var(--spacing-5) 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+/* نافذة سطح مكتب أضيق (1024×640): لوحة أضيق وحشو أقل دون تمرير */
+@media (max-width: 1100px) {
+  .login-shell { grid-template-columns: minmax(320px, 40%) 1fr; }
+  .login-brand { padding: var(--spacing-8); }
+  .login-brand-copy h1 { font-size: 32px; }
+  .login-ledger { height: 52px; margin-top: var(--spacing-6); }
+}
+
+@media (max-height: 700px) {
+  .login-brand { padding-block: var(--spacing-6); }
+  .login-panel { padding-block: var(--spacing-6); }
+  .login-panel-head { margin-bottom: var(--spacing-5); }
+}

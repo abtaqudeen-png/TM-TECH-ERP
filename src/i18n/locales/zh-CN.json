@@ -40,5 +40,26 @@
     "title": "发生错误",
     "loadFailed": "无法加载页面",
     "description": "加载页面时发生意外错误。请重试，如果问题仍然存在，请重新启动应用程序。"
+  },
+  "login": {
+    "welcome": "欢迎回来",
+    "subtitle": "面向会计与运营的企业资源系统，数据统一、管控清晰。",
+    "title": "登录",
+    "username": "用户名或邮箱",
+    "usernamePlaceholder": "请输入用户名或邮箱",
+    "usernameRequired": "请输入用户名或邮箱",
+    "password": "密码",
+    "passwordPlaceholder": "请输入密码",
+    "passwordRequired": "请输入密码",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
+    "remember": "记住我",
+    "forgot": "忘记密码？",
+    "forgotInfo": "系统连接服务器后将提供密码找回。本次模拟请使用演示账号。",
+    "submit": "登录",
+    "signingIn": "正在登录…",
+    "failed": "登录信息不正确，请检查用户名和密码。",
+    "version": "版本 {{version}}",
+    "demoHint": "仅前端模拟 — 演示账号：admin / admin123"
   }
 }

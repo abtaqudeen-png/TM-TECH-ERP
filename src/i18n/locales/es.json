@@ -40,5 +40,26 @@
     "title": "Se produjo un error",
     "loadFailed": "No se pudo cargar la página",
     "description": "Se produjo un error inesperado al cargar la página. Inténtelo de nuevo y, si el problema persiste, reinicie la aplicación."
+  },
+  "login": {
+    "welcome": "Bienvenido de nuevo",
+    "subtitle": "Un sistema empresarial para contabilidad y operaciones, con datos unificados y control claro.",
+    "title": "Iniciar sesión",
+    "username": "Usuario o correo electrónico",
+    "usernamePlaceholder": "Ingrese usuario o correo",
+    "usernameRequired": "Ingrese su usuario o correo electrónico",
+    "password": "Contraseña",
+    "passwordPlaceholder": "Ingrese la contraseña",
+    "passwordRequired": "Ingrese su contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña",
+    "remember": "Recordarme",
+    "forgot": "¿Olvidó su contraseña?",
+    "forgotInfo": "La recuperación de contraseña estará disponible cuando el sistema se conecte a un servidor. Para esta simulación, use la cuenta de demostración.",
+    "submit": "Iniciar sesión",
+    "signingIn": "Iniciando sesión…",
+    "failed": "Datos de acceso incorrectos. Verifique usuario y contraseña.",
+    "version": "Versión {{version}}",
+    "demoHint": "Solo simulación frontend — cuenta demo: admin / admin123"
   }
 }
