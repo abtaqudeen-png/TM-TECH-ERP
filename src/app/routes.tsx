@@ -44,6 +44,14 @@ export const appRoutes: RouteObject[] = [
         },
       },
       {
+        // صفحة اختصار مؤقتة بعنوانه ووسم «قريبًا» حتى تنفيذ شاشته
+        path: 'shortcuts/:shortcutId',
+        lazy: async () => {
+          const page = await import('./pages/ShortcutPage')
+          return { Component: page.default }
+        },
+      },
+      {
         path: '*',
         lazy: async () => {
           const page = await import('./pages/NotFoundPage')

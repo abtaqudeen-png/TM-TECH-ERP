@@ -8,24 +8,43 @@ import type { ReactNode } from 'react'
 import { Button, Dropdown, Tag } from 'antd'
 import type { MenuProps } from 'antd'
 import {
+  AccountBookOutlined,
   ApartmentOutlined,
+  AppstoreOutlined,
+  AuditOutlined,
+  BarcodeOutlined,
   ArrowDownOutlined,
   ArrowUpOutlined,
   BankOutlined,
   BarChartOutlined,
+  BookOutlined,
   CalculatorOutlined,
+  CreditCardOutlined,
+  DatabaseOutlined,
   DeleteOutlined,
   EllipsisOutlined,
+  FallOutlined,
+  FileSearchOutlined,
+  FileTextOutlined,
   HistoryOutlined,
   InboxOutlined,
+  LineChartOutlined,
+  MoneyCollectOutlined,
+  ReadOutlined,
+  RollbackOutlined,
   SafetyOutlined,
   SettingOutlined,
   ShoppingCartOutlined,
+  ShopOutlined,
   ShoppingOutlined,
+  SolutionOutlined,
   StarFilled,
   StarOutlined,
   TeamOutlined,
   TransactionOutlined,
+  UndoOutlined,
+  UsergroupAddOutlined,
+  WalletOutlined,
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
@@ -33,8 +52,12 @@ import { useNavigate } from 'react-router'
 import AppCard from '../../components/ui/AppCard'
 import {
   currentContext,
+  homeShortcuts,
   modulePath,
   moreModuleSections,
+  shortcutFavoriteId,
+  shortcutGroups,
+  shortcutPath,
   visibleModules,
 } from '../modules'
 import type { SystemModule } from '../modules'
@@ -57,6 +80,30 @@ const moduleIcons: Record<string, ReactNode> = {
   settings: <SettingOutlined />,
 }
 
+// أيقونة كل اختصار سريع من مكتبة الأيقونات الحالية نفسها
+const shortcutIcons: Record<string, ReactNode> = {
+  products: <AppstoreOutlined />,
+  creditCustomers: <CreditCardOutlined />,
+  suppliers: <UsergroupAddOutlined />,
+  salaries: <WalletOutlined />,
+  representative: <SolutionOutlined />,
+  expenses: <FallOutlined />,
+  pointOfSale: <ShopOutlined />,
+  purchaseReport: <FileSearchOutlined />,
+  purchaseInvoice: <FileTextOutlined />,
+  purchaseReturn: <RollbackOutlined />,
+  salesReturn: <UndoOutlined />,
+  stocktaking: <AuditOutlined />,
+  stockBalance: <DatabaseOutlined />,
+  representativeLedger: <BookOutlined />,
+  receiptVoucher: <MoneyCollectOutlined />,
+  barcodePrinting: <BarcodeOutlined />,
+  profitLoss: <LineChartOutlined />,
+  customerBalances: <AccountBookOutlined />,
+  salesReport: <BarChartOutlined />,
+  generalLedger: <ReadOutlined />,
+}
+
 function HomePage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -67,16 +114,44 @@ function HomePage() {
 
   const mainModules = visibleModules('main')
   const moreModules = visibleModules('more')
-  const favoriteModules = favoriteIds
-    .map((id) => [...mainModules, ...moreModules].find((m) => m.id === id))
-    .filter((m) => m !== undefined)
+  // شريط المفضلة موحد: وحدة بمعرفها، أو اختصار بمعرف مسبوق بعلامته،
+  // وكل عنصر بعنوانه وأيقونته ومسار صفحته
+  const favoriteItems = favoriteIds
+    .map((favoriteId) => {
+      if (favoriteId.startsWith('shortcut:')) {
+        const shortcut = homeShortcuts.find(
+          (item) => shortcutFavoriteId(item.id) === favoriteId,
+        )
+        return shortcut
+          ? {
+              favoriteId,
+              title: t(`home.shortcuts.${shortcut.id}`),
+              icon: shortcutIcons[shortcut.id],
+              path: shortcutPath(shortcut.id),
+            }
+          : undefined
+      }
+      const systemModule = [...mainModules, ...moreModules].find(
+        (m) => m.id === favoriteId,
+      )
+      return systemModule
+        ? {
+            favoriteId,
+            title: t(`modules.${systemModule.id}.title`),
+            icon: moduleIcons[systemModule.id],
+            path: modulePath(systemModule.id),
+          }
+        : undefined
+    })
+    .filter((item) => item !== undefined)
 
   const toggleFavorite = (id: string) =>
     setFavoriteIds(favoritesStore.toggle(userId, id))
 
   // قائمة «المزيد» مجمعة بعناوين صغيرة من سجل الوحدات،
+  // ثم مجموعات الاختصارات العشرين من سجلها المركزي،
   // بمجموعات Ant Design نفسها دون تغيير شكل الزر أو الشريط
-  const moreMenuItems: MenuProps['items'] = moreModuleSections
+  const moreModuleMenuItems: MenuProps['items'] = moreModuleSections
     .map((section) => ({
       type: 'group' as const,
       key: section,
@@ -90,6 +165,66 @@ function HomePage() {
         })),
     }))
     .filter((group) => group.children.length > 0)
+
+  const shortcutMenuItems: MenuProps['items'] = shortcutGroups
+    .map((group) => ({
+      type: 'group' as const,
+      key: `shortcuts-${group}`,
+      label: t(`home.shortcutGroups.${group}`),
+      children: homeShortcuts
+        .filter((shortcut) => shortcut.group === group)
+        .sort((a, b) => a.order - b.order)
+        .map((shortcut) => {
+          const favoriteId = shortcutFavoriteId(shortcut.id)
+          const isFavorite = favoriteIds.includes(favoriteId)
+          const title = t(`home.shortcuts.${shortcut.id}`)
+          return {
+            key: favoriteId,
+            icon: shortcutIcons[shortcut.id],
+            label: (
+              <span className="home-shortcut-menu-label">
+                <span>{title}</span>
+                {/* نجمة المفضلة: تضيف أو تزيل دون فتح صفحة الاختصار */}
+                <Button
+                  type="text"
+                  size="small"
+                  className="home-module-star"
+                  aria-label={`${
+                    isFavorite
+                      ? t('home.removeFavorite')
+                      : t('home.addFavorite')
+                  }: ${title}`}
+                  aria-pressed={isFavorite}
+                  icon={isFavorite ? <StarFilled /> : <StarOutlined />}
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    event.preventDefault()
+                    toggleFavorite(favoriteId)
+                  }}
+                />
+              </span>
+            ),
+          }
+        }),
+    }))
+    .filter((group) => group.children.length > 0)
+
+  const moreMenuItems: MenuProps['items'] = [
+    ...(moreModuleMenuItems ?? []),
+    ...(shortcutMenuItems ?? []),
+  ]
+
+  // عنصر المزيد إما وحدة بمفتاحها، أو اختصار بمفتاح مسبوق بعلامته
+  const openMoreItem = (key: string) => {
+    if (key.startsWith('shortcut:')) {
+      const shortcut = homeShortcuts.find(
+        (item) => item.id === key.slice('shortcut:'.length),
+      )
+      if (shortcut) navigate(shortcutPath(shortcut.id))
+      return
+    }
+    navigate(modulePath(key))
+  }
 
   // نجمة المفضلة موحدة في البطاقات وقائمة «المزيد»
   const favoriteStar = (m: SystemModule) => {
@@ -112,22 +247,22 @@ function HomePage() {
       {/* المفضلة الخاصة بالمستخدم الحالي: شريط مدمج لا يستهلك مساحة */}
       <section className="home-favorites-box" aria-label={t('home.favorites')}>
         <h2 className="home-section-title">{t('home.favorites')}</h2>
-        {favoriteModules.length === 0 ? (
+        {favoriteItems.length === 0 ? (
           <p className="home-favorites-empty">
             <StarOutlined aria-hidden />
             {t('home.favoritesEmpty')}
           </p>
         ) : (
           <ul className="home-favorites">
-            {favoriteModules.map((m, index) => (
-              <li key={m.id} className="home-favorite">
+            {favoriteItems.map((item, index) => (
+              <li key={item.favoriteId} className="home-favorite">
                 <button
                   type="button"
                   className="home-favorite-open"
-                  onClick={() => navigate(modulePath(m.id))}
+                  onClick={() => navigate(item.path)}
                 >
-                  <span className="home-module-icon">{moduleIcons[m.id]}</span>
-                  {t(`modules.${m.id}.title`)}
+                  <span className="home-module-icon">{item.icon}</span>
+                  {item.title}
                 </button>
                 <span className="home-favorite-actions">
                   <Button
@@ -137,17 +272,17 @@ function HomePage() {
                     disabled={index === 0}
                     icon={<ArrowUpOutlined />}
                     onClick={() =>
-                      setFavoriteIds(favoritesStore.move(userId, m.id, -1))
+                      setFavoriteIds(favoritesStore.move(userId, item.favoriteId, -1))
                     }
                   />
                   <Button
                     type="text"
                     size="small"
                     aria-label={t('home.moveDown')}
-                    disabled={index === favoriteModules.length - 1}
+                    disabled={index === favoriteItems.length - 1}
                     icon={<ArrowDownOutlined />}
                     onClick={() =>
-                      setFavoriteIds(favoritesStore.move(userId, m.id, 1))
+                      setFavoriteIds(favoritesStore.move(userId, item.favoriteId, 1))
                     }
                   />
                   <Button
@@ -157,7 +292,7 @@ function HomePage() {
                     aria-label={t('home.removeFavorite')}
                     icon={<DeleteOutlined />}
                     onClick={() =>
-                      setFavoriteIds(favoritesStore.remove(userId, m.id))
+                      setFavoriteIds(favoritesStore.remove(userId, item.favoriteId))
                     }
                   />
                 </span>
@@ -170,7 +305,8 @@ function HomePage() {
           trigger={['click']}
           menu={{
             items: moreMenuItems,
-            onClick: ({ key }) => navigate(modulePath(key)),
+            style: { maxHeight: '70vh', overflowY: 'auto' },
+            onClick: ({ key }) => openMoreItem(key),
           }}
         >
           <Button className="home-more-button" icon={<EllipsisOutlined />}>

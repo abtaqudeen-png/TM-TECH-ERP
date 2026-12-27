@@ -151,3 +151,12 @@
   flex: none;
   margin-inline-start: auto;
 }
+
+/* عنصر اختصار في قائمة «المزيد»: العنوان ونجمة المفضلة بجانبه */
+.home-shortcut-menu-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  min-width: 180px;
+}

@@ -59,6 +59,73 @@ export function modulePath(id: string): string {
   return `/modules/${id}`
 }
 
+// اختصارات الشاشة الرئيسية: سجل مركزي قابل للتوسع
+// الاختصارات العشرون كلها داخل قائمة «المزيد» مجمعة بمجموعاتها،
+// ولا قسم اختصارات مستقل في الشاشة؛ نقل اختصار بين المجموعات
+// يكون بتغيير group هنا فقط.
+// كل اختصار يفتح صفحته المؤقتة بعنوانه ووسم «قريبًا»، لأن شاشته لم تُبنَ بعد،
+// وعند بناء الشاشة تحل محل الصفحة المؤقتة على المسار نفسه
+// مفضلة الاختصار تُحفظ بمعرفه مسبوقًا بعلامة shortcut: حتى لا تختلط بمعرفات الوحدات
+export type ShortcutGroup =
+  | 'operations'
+  | 'partiesInventory'
+  | 'accountingReports'
+
+// مجموعات الاختصارات داخل قائمة «المزيد» بترتيب عرضها
+export const shortcutGroups: ShortcutGroup[] = [
+  'operations',
+  'partiesInventory',
+  'accountingReports',
+]
+
+export interface HomeShortcut {
+  id: string
+  // الوحدة التي ينتمي إليها الاختصار تنظيميًا
+  moduleId: string
+  // مجموعة العرض داخل قائمة «المزيد»
+  group: ShortcutGroup
+  order: number
+}
+
+export const homeShortcuts: HomeShortcut[] = [
+  // اختصارات العمليات
+  { id: 'pointOfSale', moduleId: 'sales', group: 'operations', order: 1 },
+  { id: 'purchaseInvoice', moduleId: 'purchases', group: 'operations', order: 2 },
+  { id: 'salesReturn', moduleId: 'sales', group: 'operations', order: 3 },
+  { id: 'purchaseReturn', moduleId: 'purchases', group: 'operations', order: 4 },
+  { id: 'receiptVoucher', moduleId: 'cashBanks', group: 'operations', order: 5 },
+  // اختصارات الأطراف والمخزون
+  { id: 'products', moduleId: 'inventory', group: 'partiesInventory', order: 6 },
+  { id: 'creditCustomers', moduleId: 'customers', group: 'partiesInventory', order: 7 },
+  { id: 'suppliers', moduleId: 'customers', group: 'partiesInventory', order: 8 },
+  { id: 'representative', moduleId: 'customers', group: 'partiesInventory', order: 9 },
+  { id: 'stockBalance', moduleId: 'inventory', group: 'partiesInventory', order: 10 },
+  { id: 'stocktaking', moduleId: 'inventory', group: 'partiesInventory', order: 11 },
+  { id: 'barcodePrinting', moduleId: 'inventory', group: 'partiesInventory', order: 12 },
+  // اختصارات الحسابات والتقارير
+  { id: 'salaries', moduleId: 'expensesIncome', group: 'accountingReports', order: 13 },
+  { id: 'expenses', moduleId: 'expensesIncome', group: 'accountingReports', order: 14 },
+  { id: 'customerBalances', moduleId: 'customers', group: 'accountingReports', order: 15 },
+  { id: 'representativeLedger', moduleId: 'accounting', group: 'accountingReports', order: 16 },
+  { id: 'salesReport', moduleId: 'sales', group: 'accountingReports', order: 17 },
+  { id: 'purchaseReport', moduleId: 'purchases', group: 'accountingReports', order: 18 },
+  { id: 'profitLoss', moduleId: 'accounting', group: 'accountingReports', order: 19 },
+  { id: 'generalLedger', moduleId: 'accounting', group: 'accountingReports', order: 20 },
+]
+
+export function findShortcut(id: string | undefined): HomeShortcut | undefined {
+  return homeShortcuts.find((shortcut) => shortcut.id === id)
+}
+
+export function shortcutPath(id: string): string {
+  return `/shortcuts/${id}`
+}
+
+// معرف الاختصار داخل قائمة المفضلة الموحدة مع الوحدات
+export function shortcutFavoriteId(id: string): string {
+  return `shortcut:${id}`
+}
+
 // بيانات بيئة العمل الحالية (Mock) حتى ربط الخادم
 // الاسماء بمفاتيح ترجمة حتى تظهر بلغة الواجهة
 export const currentContext = {

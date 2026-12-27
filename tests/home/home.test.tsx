@@ -1,13 +1,14 @@
 // اختبارات الشاشة الرئيسية والمفضلة
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes, useParams } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
 
 import HomePage from '../../src/app/pages/HomePage'
 import ModulePage from '../../src/app/pages/ModulePage'
+import ShortcutPage from '../../src/app/pages/ShortcutPage'
 import { favoritesStore } from '../../src/app/favorites'
-import { systemModules } from '../../src/app/modules'
+import { homeShortcuts, systemModules } from '../../src/app/modules'
 import { changeLanguage } from '../../src/i18n'
 
 function renderHome() {
@@ -37,7 +38,6 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     expect(systemModules.some((m) => m.id === 'items')).toBe(false)
     expect(systemModules.some((m) => m.id === 'suppliers')).toBe(false)
     expect(screen.queryByText('الأصناف')).not.toBeInTheDocument()
-    expect(screen.queryByText('الموردون')).not.toBeInTheDocument()
     // المزيد قائمة منسدلة كما كانت: لا تظهر مجموعاتها إلا بعد فتحها
     expect(screen.queryByText('التشغيل اليومي')).not.toBeInTheDocument()
     const user = userEvent.setup()
@@ -57,7 +57,6 @@ describe('الشاشة الرئيسية والمفضلة', () => {
       expect(await screen.findByText(title)).toBeInTheDocument()
     }
     expect(screen.queryByText('الأصناف')).not.toBeInTheDocument()
-    expect(screen.queryByText('الموردون')).not.toBeInTheDocument()
     // المفضلة قسم مستقل فقط، لا بطاقة مكررة في شبكة الوحدات
     expect(screen.getAllByText('المفضلة')).toHaveLength(1)
     expect(screen.getByText(/لا عناصر في المفضلة/)).toBeInTheDocument()
@@ -95,6 +94,137 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     favoritesStore.toggle('admin', 'sales')
     expect(favoritesStore.isFavorite('admin', 'sales')).toBe(true)
     await user.click(screen.getByRole('button', { name: 'العودة إلى الرئيسية' }))
+  })
+
+  it('الاختصارات العشرون كلها في قائمة المزيد مجمعة دون قسم مستقل', async () => {
+    const user = userEvent.setup()
+    function ShortcutStub() {
+      const { shortcutId } = useParams()
+      return <div>اختصار:{shortcutId}</div>
+    }
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/shortcuts/:shortcutId" element={<ShortcutStub />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    // لا قسم اختصارات ولا بلاطات ظاهرة في الصفحة
+    expect(screen.queryByText('اختصارات سريعة')).not.toBeInTheDocument()
+    expect(screen.queryByText('بقية الاختصارات')).not.toBeInTheDocument()
+    for (const title of ['نقطة بيع', 'فاتورة مشتريات', 'سند قبض', 'المنتجات']) {
+      expect(screen.queryByRole('button', { name: title })).not.toBeInTheDocument()
+      expect(screen.queryByText(title)).not.toBeInTheDocument()
+    }
+    // المجموع عشرون في السجل بمجموعاتها الثلاث
+    expect(homeShortcuts).toHaveLength(20)
+    expect(homeShortcuts.filter((s) => s.group === 'operations')).toHaveLength(5)
+    expect(
+      homeShortcuts.filter((s) => s.group === 'partiesInventory'),
+    ).toHaveLength(7)
+    expect(
+      homeShortcuts.filter((s) => s.group === 'accountingReports'),
+    ).toHaveLength(8)
+    // كل اختصار مربوط بوحدة موجودة في السجل
+    for (const shortcut of homeShortcuts) {
+      expect(systemModules.some((m) => m.id === shortcut.moduleId)).toBe(true)
+    }
+    // قبل فتح المزيد لا تظهر الاختصارات ولا مجموعاتها
+    for (const title of [
+      'اختصارات العمليات',
+      'اختصارات الأطراف والمخزون',
+      'اختصارات الحسابات والتقارير',
+      'دفتر الأستاذ',
+    ]) {
+      expect(screen.queryByText(title)).not.toBeInTheDocument()
+    }
+    // بعد الفتح: عناصر المزيد الحالية بمجموعاتها كما هي
+    await user.click(screen.getByRole('button', { name: /المزيد/ }))
+    for (const title of [
+      'التشغيل اليومي',
+      'النقدية والبنوك',
+      'المصروفات والإيرادات',
+      'الإدارة',
+      'المستخدمون والصلاحيات',
+      'الشركات والفروع',
+      'سجل العمليات',
+      'النظام',
+      'الإعدادات والخدمات المتقدمة',
+    ]) {
+      expect(await screen.findByText(title)).toBeInTheDocument()
+    }
+    // والاختصارات العشرون مجمعة بمجموعاتها الثلاث
+    for (const title of [
+      'اختصارات العمليات',
+      'نقطة بيع',
+      'فاتورة مشتريات',
+      'مرتجع المبيعات',
+      'مرتجع المشتريات',
+      'سند قبض',
+      'اختصارات الأطراف والمخزون',
+      'المنتجات',
+      'عملاء الآجل',
+      'الموردون',
+      'مندوب',
+      'رصيد المخزون',
+      'جرد المخزون',
+      'طباعة الباركود',
+      'اختصارات الحسابات والتقارير',
+      'الرواتب',
+      'المصاريف',
+      'أرصدة العملاء',
+      'دفتر مندوب',
+      'تقرير المبيعات',
+      'تقرير المشتريات',
+      'الأرباح والخسائر',
+      'دفتر الأستاذ',
+    ]) {
+      expect(await screen.findByText(title)).toBeInTheDocument()
+    }
+    // عنصر اختصار من القائمة ينقل إلى صفحته المؤقتة بمعرفه
+    await user.click(screen.getByText('دفتر الأستاذ'))
+    expect(screen.getByText('اختصار:generalLedger')).toBeInTheDocument()
+  })
+
+  it('نجمة الاختصار تضيفه للمفضلة دون فتحه وصفحته تحمل قريبًا', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/shortcuts/:shortcutId" element={<ShortcutPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    await user.click(screen.getByRole('button', { name: /المزيد/ }))
+    const star = await screen.findByRole('button', {
+      name: 'إضافة إلى المفضلة: نقطة بيع',
+    })
+    await user.click(star)
+    // النجمة لا تفتح صفحة الاختصار، وتُحفظ المفضلة محليًا
+    expect(screen.getByText('الوحدات الرئيسية')).toBeInTheDocument()
+    expect(favoritesStore.list('admin')).toEqual(['shortcut:pointOfSale'])
+    // إغلاق القائمة ثم فتح الاختصار من شريط المفضلة بعنوانه
+    await user.click(screen.getByRole('button', { name: /المزيد/ }))
+    const favoriteOpen = container.querySelector('.home-favorite-open')
+    expect(favoriteOpen?.textContent).toContain('نقطة بيع')
+    await user.click(favoriteOpen as HTMLElement)
+    // صفحة الاختصار بعنوانه ووسم قريبًا بصدق
+    expect(await screen.findByText('نقطة بيع')).toBeInTheDocument()
+    expect(screen.getByText('قريبًا')).toBeInTheDocument()
+    expect(
+      screen.getByText('هذه الشاشة غير منفذة بعد. ستُبنى هنا تباعًا.'),
+    ).toBeInTheDocument()
+    // العودة وإزالة الاختصار من المفضلة بنجمته في القائمة
+    await user.click(screen.getByRole('button', { name: 'العودة إلى الرئيسية' }))
+    await user.click(screen.getByRole('button', { name: /المزيد/ }))
+    await user.click(
+      await screen.findByRole('button', {
+        name: 'حذف من المفضلة: نقطة بيع',
+      }),
+    )
+    expect(favoritesStore.list('admin')).toEqual([])
   })
 
   it('إنجليزي باتجاه LTR', async () => {
