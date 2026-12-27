@@ -28,6 +28,11 @@
     "favoritesEmpty": "尚无收藏。在任意屏幕内用星标添加。",
     "modules": "主要模块",
     "more": "更多",
+    "moreGroups": {
+      "dailyOperations": "日常运营",
+      "administration": "管理",
+      "system": "系统"
+    },
     "comingSoon": "即将推出",
     "addFavorite": "添加到收藏",
     "removeFavorite": "从收藏移除",
@@ -87,24 +92,24 @@
       "description": "采购订单与供应商发票"
     },
     "inventory": {
-      "title": "库存",
-      "description": "商品、仓库与库存变动"
+      "title": "库存与商品",
+      "description": "商品、分类、仓库与库存变动"
     },
     "customers": {
-      "title": "客户",
-      "description": "客户资料、余额与对账单"
+      "title": "客户与供应商",
+      "description": "客户与供应商资料、余额与对账单"
     },
     "reports": {
       "title": "报表",
       "description": "现成的运营与财务报表"
     },
-    "suppliers": {
-      "title": "供应商",
-      "description": "供应商资料与余额"
-    },
     "cashBanks": {
       "title": "现金与银行",
       "description": "现金、银行账户与对账"
+    },
+    "expensesIncome": {
+      "title": "支出与收入",
+      "description": "支出与收入分类、流水与日记账"
     },
     "usersPermissions": {
       "title": "用户与权限",
@@ -114,13 +119,13 @@
       "title": "公司与分支",
       "description": "公司与分支结构"
     },
+    "auditLog": {
+      "title": "操作日志",
+      "description": "跟踪系统内的创建、修改与审批"
+    },
     "settings": {
       "title": "设置与高级服务",
       "description": "系统设置与附加服务"
-    },
-    "items": {
-      "title": "商品",
-      "description": "商品定义、分类与价格"
     }
   }
 }

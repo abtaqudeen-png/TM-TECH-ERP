@@ -28,6 +28,11 @@
     "favoritesEmpty": "Aucun favori pour l'instant. Ajoutez un écran avec l'étoile.",
     "modules": "Modules principaux",
     "more": "Plus",
+    "moreGroups": {
+      "dailyOperations": "Opérations quotidiennes",
+      "administration": "Administration",
+      "system": "Système"
+    },
     "comingSoon": "Bientôt",
     "addFavorite": "Ajouter aux favoris",
     "removeFavorite": "Retirer des favoris",
@@ -87,24 +92,24 @@
       "description": "Commandes et factures fournisseurs"
     },
     "inventory": {
-      "title": "Stock",
-      "description": "Articles, entrepôts et mouvements de stock"
+      "title": "Stock & Articles",
+      "description": "Articles, catégories, entrepôts et mouvements de stock"
     },
     "customers": {
-      "title": "Clients",
-      "description": "Données, soldes et relevés clients"
+      "title": "Clients & Fournisseurs",
+      "description": "Données, soldes et relevés des clients et fournisseurs"
     },
     "reports": {
       "title": "Rapports",
       "description": "Rapports opérationnels et financiers"
     },
-    "suppliers": {
-      "title": "Fournisseurs",
-      "description": "Données et soldes fournisseurs"
-    },
     "cashBanks": {
       "title": "Caisse & Banques",
       "description": "Trésorerie, comptes bancaires et rapprochement"
+    },
+    "expensesIncome": {
+      "title": "Dépenses & Revenus",
+      "description": "Catégories, mouvements et livre journal"
     },
     "usersPermissions": {
       "title": "Utilisateurs & Droits",
@@ -114,13 +119,13 @@
       "title": "Sociétés & Succursales",
       "description": "Structure des sociétés et succursales"
     },
+    "auditLog": {
+      "title": "Journal d'audit",
+      "description": "Suivi des créations, modifications et validations dans le système"
+    },
     "settings": {
       "title": "Paramètres & Services avancés",
       "description": "Paramètres système et services supplémentaires"
-    },
-    "items": {
-      "title": "Articles",
-      "description": "Définitions, catégories et prix des articles"
     }
   }
 }

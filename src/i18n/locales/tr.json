@@ -28,6 +28,11 @@
     "favoritesEmpty": "Henüz favori yok. Herhangi bir ekranı yıldızla ekleyin.",
     "modules": "Ana Modüller",
     "more": "Daha Fazla",
+    "moreGroups": {
+      "dailyOperations": "Günlük İşlemler",
+      "administration": "Yönetim",
+      "system": "Sistem"
+    },
     "comingSoon": "Yakında",
     "addFavorite": "Favorilere ekle",
     "removeFavorite": "Favorilerden kaldır",
@@ -87,24 +92,24 @@
       "description": "Satın alma siparişleri ve tedarikçi faturaları"
     },
     "inventory": {
-      "title": "Stok",
-      "description": "Ürünler, depolar ve stok hareketleri"
+      "title": "Stok & Ürünler",
+      "description": "Ürünler, kategoriler, depolar ve stok hareketleri"
     },
     "customers": {
-      "title": "Müşteriler",
-      "description": "Müşteri verileri, bakiyeler ve ekstreler"
+      "title": "Müşteriler & Tedarikçiler",
+      "description": "Müşteri ve tedarikçi verileri, bakiyeler ve ekstreler"
     },
     "reports": {
       "title": "Raporlar",
       "description": "Hazır operasyonel ve mali raporlar"
     },
-    "suppliers": {
-      "title": "Tedarikçiler",
-      "description": "Tedarikçi verileri ve bakiyeleri"
-    },
     "cashBanks": {
       "title": "Kasa & Bankalar",
       "description": "Nakit, banka hesapları ve mutabakat"
+    },
+    "expensesIncome": {
+      "title": "Giderler & Gelirler",
+      "description": "Gider ve gelir kategorileri, hareketler ve günlük defter"
     },
     "usersPermissions": {
       "title": "Kullanıcılar & Yetkiler",
@@ -114,13 +119,13 @@
       "title": "Şirketler & Şubeler",
       "description": "Şirket ve şube yapısı"
     },
+    "auditLog": {
+      "title": "İşlem Kaydı",
+      "description": "Sistemdeki oluşturma, değişiklik ve onayların takibi"
+    },
     "settings": {
       "title": "Ayarlar & Gelişmiş Hizmetler",
       "description": "Sistem ayarları ve ek hizmetler"
-    },
-    "items": {
-      "title": "Ürünler",
-      "description": "Ürün tanımları, kategoriler ve fiyatlar"
     }
   }
 }

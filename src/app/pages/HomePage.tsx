@@ -6,6 +6,7 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Button, Dropdown, Tag } from 'antd'
+import type { MenuProps } from 'antd'
 import {
   ApartmentOutlined,
   ArrowDownOutlined,
@@ -15,22 +16,27 @@ import {
   CalculatorOutlined,
   DeleteOutlined,
   EllipsisOutlined,
+  HistoryOutlined,
   InboxOutlined,
   SafetyOutlined,
   SettingOutlined,
   ShoppingCartOutlined,
   ShoppingOutlined,
-  AppstoreOutlined,
   StarFilled,
   StarOutlined,
   TeamOutlined,
-  UsergroupAddOutlined,
+  TransactionOutlined,
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
 import AppCard from '../../components/ui/AppCard'
-import { currentContext, modulePath, visibleModules } from '../modules'
+import {
+  currentContext,
+  modulePath,
+  moreModuleSections,
+  visibleModules,
+} from '../modules'
 import type { SystemModule } from '../modules'
 import { favoritesStore } from '../favorites'
 import './HomePage.css'
@@ -40,14 +46,14 @@ const moduleIcons: Record<string, ReactNode> = {
   accounting: <CalculatorOutlined />,
   sales: <ShoppingCartOutlined />,
   purchases: <ShoppingOutlined />,
-  items: <AppstoreOutlined />,
   inventory: <InboxOutlined />,
   customers: <TeamOutlined />,
   reports: <BarChartOutlined />,
-  suppliers: <UsergroupAddOutlined />,
   cashBanks: <BankOutlined />,
+  expensesIncome: <TransactionOutlined />,
   usersPermissions: <SafetyOutlined />,
   companiesBranches: <ApartmentOutlined />,
+  auditLog: <HistoryOutlined />,
   settings: <SettingOutlined />,
 }
 
@@ -67,6 +73,23 @@ function HomePage() {
 
   const toggleFavorite = (id: string) =>
     setFavoriteIds(favoritesStore.toggle(userId, id))
+
+  // قائمة «المزيد» مجمعة بعناوين صغيرة من سجل الوحدات،
+  // بمجموعات Ant Design نفسها دون تغيير شكل الزر أو الشريط
+  const moreMenuItems: MenuProps['items'] = moreModuleSections
+    .map((section) => ({
+      type: 'group' as const,
+      key: section,
+      label: t(`home.moreGroups.${section}`),
+      children: moreModules
+        .filter((m) => m.moreSection === section)
+        .map((m) => ({
+          key: m.id,
+          icon: moduleIcons[m.id],
+          label: t(`modules.${m.id}.title`),
+        })),
+    }))
+    .filter((group) => group.children.length > 0)
 
   // نجمة المفضلة موحدة في البطاقات وقائمة «المزيد»
   const favoriteStar = (m: SystemModule) => {
@@ -142,30 +165,11 @@ function HomePage() {
             ))}
           </ul>
         )}
-        {/* المزيد: قائمة منسدلة كما كانت، للوحدات الأقل استخدامًا */}
-        
-        {/* المزيد: قائمة منسدلة للوحدات الأقل استخدامًا */}
+        {/* المزيد: قائمة منسدلة كما كانت، مجمعة بمجموعاتها الثلاث */}
         <Dropdown
           trigger={['click']}
           menu={{
-            items: moreModules.map((m) => ({
-              key: m.id,
-              icon: moduleIcons[m.id],
-              label: (
-                <span className="home-more-menu-item">
-                  <span>{t(`modules.${m.id}.title`)}</span>
-                  {!m.implemented && (
-                    <Tag>{t('home.comingSoon')}</Tag>
-                  )}
-                  <span
-                    onClick={(event) => event.stopPropagation()}
-                    onKeyDown={(event) => event.stopPropagation()}
-                  >
-                    {favoriteStar(m)}
-                  </span>
-                </span>
-              ),
-            })),
+            items: moreMenuItems,
             onClick: ({ key }) => navigate(modulePath(key)),
           }}
         >
@@ -173,7 +177,6 @@ function HomePage() {
             {t('home.more')}
           </Button>
         </Dropdown>
-
       </section>
 
       {/* الوحدات الرئيسية الست */}

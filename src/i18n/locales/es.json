@@ -28,6 +28,11 @@
     "favoritesEmpty": "Aún no hay favoritos. Agregue cualquier pantalla con la estrella.",
     "modules": "Módulos principales",
     "more": "Más",
+    "moreGroups": {
+      "dailyOperations": "Operaciones diarias",
+      "administration": "Administración",
+      "system": "Sistema"
+    },
     "comingSoon": "Próximamente",
     "addFavorite": "Agregar a favoritos",
     "removeFavorite": "Quitar de favoritos",
@@ -87,24 +92,24 @@
       "description": "Órdenes de compra y facturas de proveedores"
     },
     "inventory": {
-      "title": "Inventario",
-      "description": "Artículos, almacenes y movimientos"
+      "title": "Inventario & Artículos",
+      "description": "Artículos, categorías, almacenes y movimientos de inventario"
     },
     "customers": {
-      "title": "Clientes",
-      "description": "Datos, saldos y estados de clientes"
+      "title": "Clientes & Proveedores",
+      "description": "Datos, saldos y estados de clientes y proveedores"
     },
     "reports": {
       "title": "Informes",
       "description": "Informes operativos y financieros"
     },
-    "suppliers": {
-      "title": "Proveedores",
-      "description": "Datos y saldos de proveedores"
-    },
     "cashBanks": {
       "title": "Caja & Bancos",
       "description": "Efectivo, cuentas bancarias y conciliación"
+    },
+    "expensesIncome": {
+      "title": "Gastos & Ingresos",
+      "description": "Categorías de gastos e ingresos, movimientos y libro diario"
     },
     "usersPermissions": {
       "title": "Usuarios & Permisos",
@@ -114,13 +119,13 @@
       "title": "Empresas & Sucursales",
       "description": "Estructura de empresas y sucursales"
     },
+    "auditLog": {
+      "title": "Registro de operaciones",
+      "description": "Seguimiento de creaciones, cambios y aprobaciones en el sistema"
+    },
     "settings": {
       "title": "Configuración & Servicios avanzados",
       "description": "Configuración del sistema y servicios extra"
-    },
-    "items": {
-      "title": "Artículos",
-      "description": "Definiciones, categorías y precios"
     }
   }
 }

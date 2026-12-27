@@ -7,6 +7,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import HomePage from '../../src/app/pages/HomePage'
 import ModulePage from '../../src/app/pages/ModulePage'
 import { favoritesStore } from '../../src/app/favorites'
+import { systemModules } from '../../src/app/modules'
 import { changeLanguage } from '../../src/i18n'
 
 function renderHome() {
@@ -26,18 +27,37 @@ describe('الشاشة الرئيسية والمفضلة', () => {
   it('ست وحدات رئيسية والمزيد قائمة منسدلة دون أوصاف أو بطاقة مفضلة مكررة', async () => {
     renderHome()
     expect(screen.queryByText(/مرحبًا/)).not.toBeInTheDocument()
-    // الرئيسية الست فقط بعناوينها، دون أي وصف تحت العنوان
-    for (const title of ['الحسابات', 'المبيعات', 'المشتريات', 'المخزون', 'العملاء', 'التقارير']) {
+    // الرئيسية الست فقط بعناوينها الجديدة، دون أي وصف تحت العنوان
+    // الأصناف مدمجة في المخزون، والموردون مدمجون مع العملاء
+    for (const title of ['الحسابات', 'المبيعات', 'المشتريات', 'المخزون والأصناف', 'العملاء والموردون', 'التقارير']) {
       expect(screen.getAllByText(title).length).toBeGreaterThan(0)
     }
     expect(screen.queryByText('فواتير البيع وعروض الأسعار والتحصيل')).not.toBeInTheDocument()
-    // المزيد قائمة منسدلة كما كانت: لا تظهر وحداتها إلا بعد فتحها
+    // لا وحدة مستقلة للأصناف أو الموردين في السجل ولا في الواجهة
+    expect(systemModules.some((m) => m.id === 'items')).toBe(false)
+    expect(systemModules.some((m) => m.id === 'suppliers')).toBe(false)
     expect(screen.queryByText('الأصناف')).not.toBeInTheDocument()
+    expect(screen.queryByText('الموردون')).not.toBeInTheDocument()
+    // المزيد قائمة منسدلة كما كانت: لا تظهر مجموعاتها إلا بعد فتحها
+    expect(screen.queryByText('التشغيل اليومي')).not.toBeInTheDocument()
     const user = userEvent.setup()
     await user.click(screen.getByRole('button', { name: /المزيد/ }))
-    for (const title of ['الأصناف', 'الموردون', 'الصندوق والبنوك', 'المستخدمون والصلاحيات', 'الشركات والفروع', 'الإعدادات والخدمات المتقدمة']) {
+    // المجموعات الثلاث بعناوينها وعناصرها
+    for (const title of [
+      'التشغيل اليومي',
+      'النقدية والبنوك',
+      'المصروفات والإيرادات',
+      'الإدارة',
+      'المستخدمون والصلاحيات',
+      'الشركات والفروع',
+      'سجل العمليات',
+      'النظام',
+      'الإعدادات والخدمات المتقدمة',
+    ]) {
       expect(await screen.findByText(title)).toBeInTheDocument()
     }
+    expect(screen.queryByText('الأصناف')).not.toBeInTheDocument()
+    expect(screen.queryByText('الموردون')).not.toBeInTheDocument()
     // المفضلة قسم مستقل فقط، لا بطاقة مكررة في شبكة الوحدات
     expect(screen.getAllByText('المفضلة')).toHaveLength(1)
     expect(screen.getByText(/لا عناصر في المفضلة/)).toBeInTheDocument()
@@ -82,6 +102,8 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     renderHome()
     expect(document.documentElement.dir).toBe('ltr')
     expect(screen.getByText('Accounts')).toBeInTheDocument()
+    expect(screen.getByText('Inventory & Items')).toBeInTheDocument()
+    expect(screen.getByText('Customers & Suppliers')).toBeInTheDocument()
     expect(screen.getAllByText('Favorites').length).toBeGreaterThan(0)
   })
 })

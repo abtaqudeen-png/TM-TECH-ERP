@@ -28,6 +28,11 @@
     "favoritesEmpty": "Noch keine Favoriten. Fügen Sie einen Bildschirm mit dem Stern hinzu.",
     "modules": "Hauptmodule",
     "more": "Mehr",
+    "moreGroups": {
+      "dailyOperations": "Täglicher Betrieb",
+      "administration": "Verwaltung",
+      "system": "System"
+    },
     "comingSoon": "Demnächst",
     "addFavorite": "Zu Favoriten hinzufügen",
     "removeFavorite": "Aus Favoriten entfernen",
@@ -87,20 +92,20 @@
       "description": "Bestellungen und Lieferantenrechnungen"
     },
     "inventory": {
-      "title": "Lager",
-      "description": "Artikel, Lagerhäuser und Lagerbewegungen"
+      "title": "Lager & Artikel",
+      "description": "Artikel, Kategorien, Lagerhäuser und Lagerbewegungen"
     },
     "customers": {
-      "title": "Kunden",
-      "description": "Kundendaten, Salden und Auszüge"
-    },
-    "suppliers": {
-      "title": "Lieferanten",
-      "description": "Lieferantendaten und Salden"
+      "title": "Kunden & Lieferanten",
+      "description": "Kunden- und Lieferantendaten, Salden und Auszüge"
     },
     "cashBanks": {
       "title": "Kasse & Banken",
       "description": "Bargeld, Bankkonten und Abstimmung"
+    },
+    "expensesIncome": {
+      "title": "Ausgaben & Einnahmen",
+      "description": "Ausgaben- und Einnahmenkategorien, Buchungen und Tagesbuch"
     },
     "usersPermissions": {
       "title": "Benutzer & Rechte",
@@ -110,6 +115,10 @@
       "title": "Firmen & Filialen",
       "description": "Firmen- und Filialstruktur"
     },
+    "auditLog": {
+      "title": "Aktivitätsprotokoll",
+      "description": "Erstellung, Änderungen und Freigaben im System nachverfolgen"
+    },
     "settings": {
       "title": "Einstellungen & Erweiterte Dienste",
       "description": "Systemeinstellungen und Zusatzdienste"
@@ -117,10 +126,6 @@
     "reports": {
       "title": "Berichte",
       "description": "Fertige operative und finanzielle Berichte"
-    },
-    "items": {
-      "title": "Artikel",
-      "description": "Artikeldefinitionen, Kategorien und Preise"
     }
   }
 }

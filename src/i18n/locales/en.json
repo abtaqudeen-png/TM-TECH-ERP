@@ -28,6 +28,11 @@
     "favoritesEmpty": "No favorites yet. Add any screen with the star inside it.",
     "modules": "Main Modules",
     "more": "More",
+    "moreGroups": {
+      "dailyOperations": "Daily Operations",
+      "administration": "Administration",
+      "system": "System"
+    },
     "comingSoon": "Coming soon",
     "addFavorite": "Add to favorites",
     "removeFavorite": "Remove from favorites",
@@ -87,24 +92,24 @@
       "description": "Purchase orders and supplier invoices"
     },
     "inventory": {
-      "title": "Inventory",
-      "description": "Items, warehouses and stock movements"
+      "title": "Inventory & Items",
+      "description": "Items, categories, warehouses and stock movements"
     },
     "customers": {
-      "title": "Customers",
-      "description": "Customer data, balances and statements"
+      "title": "Customers & Suppliers",
+      "description": "Customer and supplier data, balances and statements"
     },
     "reports": {
       "title": "Reports",
       "description": "Ready operational and financial reports"
     },
-    "suppliers": {
-      "title": "Suppliers",
-      "description": "Supplier data and balances"
-    },
     "cashBanks": {
       "title": "Cash & Banks",
       "description": "Cash, bank accounts and reconciliation"
+    },
+    "expensesIncome": {
+      "title": "Expenses & Income",
+      "description": "Expense and income categories, transactions and day book"
     },
     "usersPermissions": {
       "title": "Users & Permissions",
@@ -114,13 +119,13 @@
       "title": "Companies & Branches",
       "description": "Company and branch structure"
     },
+    "auditLog": {
+      "title": "Audit Log",
+      "description": "Track creation, changes and approvals across the system"
+    },
     "settings": {
       "title": "Settings & Advanced Services",
       "description": "System settings and extra services"
-    },
-    "items": {
-      "title": "Items",
-      "description": "Item definitions, categories and prices"
     }
   }
 }
