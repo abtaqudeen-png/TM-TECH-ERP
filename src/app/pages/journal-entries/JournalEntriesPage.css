@@ -1,0 +1,148 @@
+/* شاشة القيود اليومية: تخطيط فقط، والألوان من هوية النظام ومتغيراته */
+.journal-page,
+.journal-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-hint {
+  color: var(--ant-color-text-secondary, #64748b);
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+
+.journal-filters {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) repeat(3, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+
+.journal-summary {
+  margin-bottom: 12px;
+}
+
+.journal-editor-bar,
+.journal-actions-bar {
+  align-items: center;
+}
+
+.journal-header-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.journal-header-grid label,
+.journal-field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.journal-span-2 {
+  grid-column: span 2;
+}
+
+.journal-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.journal-lines-table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+.journal-lines-table th,
+.journal-lines-table td {
+  border-bottom: 1px solid var(--ant-color-border-secondary, #e2e8f0);
+  padding: 8px;
+  text-align: start;
+  vertical-align: middle;
+}
+
+.journal-lines-table thead th {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.journal-total-cell {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.journal-errors {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.journal-audit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.journal-audit li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.journal-customizer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 55vh;
+  overflow-y: auto;
+}
+
+.journal-customizer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* طباعة معاينة القيد فقط دون بقية الواجهة */
+@media print {
+  body.journal-printing * {
+    visibility: hidden;
+  }
+  body.journal-printing .journal-print-area,
+  body.journal-printing .journal-print-area * {
+    visibility: visible;
+  }
+  body.journal-printing .journal-print-area {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .journal-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .journal-header-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .journal-filters,
+  .journal-header-grid {
+    grid-template-columns: 1fr;
+  }
+  .journal-span-2 {
+    grid-column: span 1;
+  }
+}

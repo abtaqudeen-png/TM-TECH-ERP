@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 
 import HomePage from '../../src/app/pages/home/HomePage'
 import ModulePage from '../../src/app/pages/modules/ModulePage'
+import JournalEntriesPage from '../../src/app/pages/journal-entries/JournalEntriesPage'
 import ShortcutPage from '../../src/app/pages/shortcuts/ShortcutPage'
 import { favoritesStore } from '../../src/app/favorites'
 import { homeShortcuts, systemModules } from '../../src/app/modules'
@@ -60,8 +61,8 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     // المفضلة قسم مستقل فقط، لا بطاقة مكررة في شبكة الوحدات
     expect(screen.getAllByText('المفضلة')).toHaveLength(1)
     expect(screen.getByText(/لا عناصر في المفضلة/)).toBeInTheDocument()
-    // الوحدات الرئيسية السبع غير منفذة وتُعرض «قريبًا» بصدق
-    expect(screen.getAllByText('قريبًا')).toHaveLength(7)
+    // ست وحدات غير منفذة تُعرض «قريبًا» بصدق، والقيود اليومية منفذة
+    expect(screen.getAllByText('قريبًا')).toHaveLength(6)
   })
 
   it('إضافة وحذف وترتيب واستعادة المفضلة لكل مستخدم', async () => {
@@ -273,12 +274,13 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     expect(screen.getByText('قريبًا')).toBeInTheDocument()
   })
 
-  it('بطاقة القيود اليومية بنجمة مفضلة وتفتح صفحتها قريبًا', async () => {
+  it('بطاقة القيود اليومية بنجمة مفضلة ومنفذة بلا وسم قريبًا', async () => {
     const user = userEvent.setup()
     const { container } = render(
       <MemoryRouter initialEntries={['/']}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/modules/journalEntries" element={<JournalEntriesPage />} />
           <Route path="/modules/:moduleId" element={<ModulePage />} />
         </Routes>
       </MemoryRouter>,
@@ -294,16 +296,18 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     await user.click(stars[1])
     expect(favoritesStore.list('admin')).toEqual(['journalEntries'])
     expect(screen.getByText('الوحدات الرئيسية')).toBeInTheDocument()
-    // فتح البطاقة يذهب لصفحة وحدتها بعنوانها ووسم قريبًا
+    // فتح البطاقة يذهب لصفحتها المنفذة بعنوانها دون وسم قريبًا
     const cardTitle = [...container.querySelectorAll('.home-module-title')].find(
       (el) => el.textContent === 'القيود اليومية',
     )
     await user.click(cardTitle as HTMLElement)
-    expect(await screen.findByText('القيود اليومية')).toBeInTheDocument()
-    expect(screen.getByText('قريبًا')).toBeInTheDocument()
     expect(
-      screen.getByText('هذه الوحدة غير منفذة بعد. ستُبنى شاشاتها هنا تباعًا.'),
+      await screen.findByRole('button', { name: /قيد جديد/ }),
     ).toBeInTheDocument()
+    expect(screen.queryByText('قريبًا')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('هذه الوحدة غير منفذة بعد. ستُبنى شاشاتها هنا تباعًا.'),
+    ).not.toBeInTheDocument()
   })
 
   it('إنجليزي باتجاه LTR', async () => {

@@ -1,0 +1,272 @@
+// منطق القيود اليومية منفصلًا عن واجهة العرض
+// ملاحظة مستقبلية: عند ربط Backend تبقى قواعد التحقق هنا للواجهة،
+// ويعيد الخادم التحقق نفسه قبل الحفظ والترحيل.
+import { chartAccounts, fiscalPeriods } from './journal.mock'
+import type {
+  AuditAction,
+  JournalEntry,
+  JournalFile,
+  JournalLine,
+} from './journal.types'
+
+let seq = 1000
+export function nextId(prefix: string): string {
+  seq += 1
+  return `${prefix}-${Date.now()}-${seq}`
+}
+
+export function emptyLine(): JournalLine {
+  return {
+    id: nextId('line'),
+    description: '',
+    debit: 0,
+    credit: 0,
+    invoiceNo: '',
+    reference: '',
+    notes: '',
+    partyIds: [],
+  }
+}
+
+export function todayIso(): string {
+  return new Date().toISOString().slice(0, 10)
+}
+
+export function nextEntryNumber(entries: JournalEntry[]): string {
+  const max = entries.reduce((acc, entry) => {
+    const num = Number(entry.number.replace(/\D/g, ''))
+    return Number.isFinite(num) ? Math.max(acc, num) : acc
+  }, 1000)
+  return `JV-${max + 1}`
+}
+
+export function newEntry(entries: JournalEntry[], fileId: string): JournalEntry {
+  return {
+    id: nextId('entry'),
+    number: nextEntryNumber(entries),
+    fileId,
+    date: todayIso(),
+    type: 'daily',
+    description: '',
+    reference: '',
+    attachments: [],
+    status: 'draft',
+    lines: [emptyLine(), emptyLine()],
+    audit: [
+      { id: nextId('audit'), action: 'created', userKey: 'home.userName', at: new Date().toISOString() },
+    ],
+    currency: 'SAR',
+    exchangeRate: 1,
+  }
+}
+
+export interface EntryTotals {
+  debit: number
+  credit: number
+  difference: number
+  balanced: boolean
+}
+
+export function entryTotals(entry: Pick<JournalEntry, 'lines'>): EntryTotals {
+  const debit = entry.lines.reduce((sum, l) => sum + (Number(l.debit) || 0), 0)
+  const credit = entry.lines.reduce((sum, l) => sum + (Number(l.credit) || 0), 0)
+  const difference = Math.round((debit - credit) * 100) / 100
+  return { debit, credit, difference, balanced: difference === 0 && debit > 0 }
+}
+
+// أخطاء التحقق بمفاتيح ترجمة حتى تظهر بلغة الواجهة
+export type ValidationError =
+  | 'journal.errors.noDescription'
+  | 'journal.errors.noDate'
+  | 'journal.errors.closedPeriod'
+  | 'journal.errors.tooFewLines'
+  | 'journal.errors.lineAccount'
+  | 'journal.errors.lineAccountNotPostable'
+  | 'journal.errors.lineBothSides'
+  | 'journal.errors.lineZero'
+  | 'journal.errors.duplicateLine'
+  | 'journal.errors.unbalanced'
+  | 'journal.errors.duplicateNumber'
+
+export function periodForDate(date: string) {
+  return fiscalPeriods.find((p) => date >= p.from && date <= p.to)
+}
+
+export function validateEntry(
+  entry: JournalEntry,
+  allEntries: JournalEntry[],
+  forPosting: boolean,
+): ValidationError[] {
+  const errors = new Set<ValidationError>()
+  if (!entry.description.trim()) errors.add('journal.errors.noDescription')
+  if (!entry.date) errors.add('journal.errors.noDate')
+  // الترحيل في فترة مقفلة ممنوع؛ المسودة تُحفظ مع التنبيه نفسه
+  if (entry.date && periodForDate(entry.date)?.closed) {
+    errors.add('journal.errors.closedPeriod')
+  }
+  if (
+    allEntries.some(
+      (other) => other.id !== entry.id && other.number.trim() === entry.number.trim(),
+    )
+  ) {
+    errors.add('journal.errors.duplicateNumber')
+  }
+  const filled = entry.lines.filter(
+    (l) => l.accountId || l.debit > 0 || l.credit > 0 || l.description.trim(),
+  )
+  if (filled.length < 2) errors.add('journal.errors.tooFewLines')
+  const seen = new Set<string>()
+  for (const l of filled) {
+    if (!l.accountId) errors.add('journal.errors.lineAccount')
+    const account = chartAccounts.find((a) => a.id === l.accountId)
+    if (account && !account.postable) {
+      errors.add('journal.errors.lineAccountNotPostable')
+    }
+    if (l.debit > 0 && l.credit > 0) errors.add('journal.errors.lineBothSides')
+    if (l.debit <= 0 && l.credit <= 0) errors.add('journal.errors.lineZero')
+    // منع تكرار السطر نفسه: حساب وجهة ومبلغ متطابقون
+    const key = [l.accountId, l.customerId, l.supplierId, l.representativeId, l.debit, l.credit].join('|')
+    if (seen.has(key)) errors.add('journal.errors.duplicateLine')
+    seen.add(key)
+  }
+  if (forPosting && !entryTotals(entry).balanced) {
+    errors.add('journal.errors.unbalanced')
+  }
+  return [...errors]
+}
+
+// أخطاء تمنع حتى حفظ المسودة، وبقيتها تنبيهات حتى الترحيل
+const blockingForDraft: ValidationError[] = [
+  'journal.errors.duplicateNumber',
+  'journal.errors.lineBothSides',
+  'journal.errors.lineAccountNotPostable',
+]
+
+export function draftBlockingErrors(errors: ValidationError[]): ValidationError[] {
+  return errors.filter((e) => blockingForDraft.includes(e))
+}
+
+export function withAudit(entry: JournalEntry, action: AuditAction): JournalEntry {
+  return {
+    ...entry,
+    audit: [
+      ...entry.audit,
+      { id: nextId('audit'), action, userKey: 'home.userName', at: new Date().toISOString() },
+    ],
+  }
+}
+
+export function copyEntry(entry: JournalEntry, entries: JournalEntry[]): JournalEntry {
+  const copy: JournalEntry = {
+    ...structuredClone(entry),
+    id: nextId('entry'),
+    number: nextEntryNumber(entries),
+    date: todayIso(),
+    status: 'draft',
+    reversalOf: undefined,
+    correctedFrom: undefined,
+    audit: [],
+    lines: entry.lines.map((l) => ({ ...l, id: nextId('line') })),
+  }
+  return withAudit(copy, 'copied')
+}
+
+// القيد العكسي: مسودة جديدة بقلب المدين والدائن، تُراجع ثم تُرحَّل
+export function reverseEntry(entry: JournalEntry, entries: JournalEntry[]): JournalEntry {
+  const reversed: JournalEntry = {
+    ...structuredClone(entry),
+    id: nextId('entry'),
+    number: nextEntryNumber(entries),
+    date: todayIso(),
+    type: 'reversal',
+    status: 'draft',
+    reversalOf: entry.id,
+    correctedFrom: undefined,
+    audit: [],
+    lines: entry.lines.map((l) => ({
+      ...l,
+      id: nextId('line'),
+      debit: l.credit,
+      credit: l.debit,
+    })),
+  }
+  return withAudit(reversed, 'reversed')
+}
+
+// القيد التصحيحي: نسخة تسوية من المرحّل تُعدَّل ثم تُرحَّل، دون لمس الأصل
+export function correctiveEntry(entry: JournalEntry, entries: JournalEntry[]): JournalEntry {
+  const corrective: JournalEntry = {
+    ...structuredClone(entry),
+    id: nextId('entry'),
+    number: nextEntryNumber(entries),
+    date: todayIso(),
+    type: 'adjustment',
+    status: 'draft',
+    correctedFrom: entry.id,
+    reversalOf: undefined,
+    audit: [],
+    lines: entry.lines.map((l) => ({ ...l, id: nextId('line') })),
+  }
+  return withAudit(corrective, 'corrected')
+}
+
+export interface EntrySearchContext {
+  fileTitle: (file: JournalFile) => string
+  accountLabel: (accountId: string) => string
+  text: (value: string) => string
+}
+
+// بحث برقم القيد أو الجهة أو الحساب أو المرجع أو البيان
+export function searchEntries(
+  entries: JournalEntry[],
+  files: JournalFile[],
+  query: string,
+  ctx: EntrySearchContext,
+): JournalEntry[] {
+  const q = query.trim().toLowerCase()
+  if (!q) return entries
+  return entries.filter((entry) => {
+    const file = files.find((f) => f.id === entry.fileId)
+    const haystack = [
+      entry.number,
+      entry.reference,
+      ctx.text(entry.description),
+      file ? ctx.fileTitle(file) : '',
+      file?.code ?? '',
+      ...entry.lines.flatMap((l) => [
+        l.accountId ? ctx.accountLabel(l.accountId) : '',
+        l.reference,
+        l.invoiceNo,
+        ctx.text(l.description),
+      ]),
+    ]
+      .join(' ')
+      .toLowerCase()
+    return haystack.includes(q)
+  })
+}
+
+export function fileEntries(entries: JournalEntry[], fileId: string): JournalEntry[] {
+  return entries.filter((e) => e.fileId === fileId)
+}
+
+export function fileTotals(entries: JournalEntry[], fileId: string): EntryTotals {
+  const lines = fileEntries(entries, fileId)
+    .filter((e) => e.status !== 'cancelled')
+    .flatMap((e) => e.lines)
+  return entryTotals({ lines })
+}
+
+// تصدير CSV من المتصفح مباشرة حتى ربط الخادم
+export function entriesToCsv(
+  entries: JournalEntry[],
+  label: (entry: JournalEntry) => Record<string, string>,
+): string {
+  const rows = entries.map(label)
+  const headers = rows.length ? Object.keys(rows[0]) : []
+  const escape = (value: string) => `"${value.replace(/"/g, '""')}"`
+  return [
+    headers.map(escape).join(','),
+    ...rows.map((row) => headers.map((h) => escape(row[h] ?? '')).join(',')),
+  ].join('\n')
+}

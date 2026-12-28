@@ -22,9 +22,14 @@ import { HOME_PATH, closeTab, isTabbablePath, loadTabs, openTab, saveTabs } from
 const HomePage = lazy(() => import('../pages/home/HomePage'))
 const ModulePage = lazy(() => import('../pages/modules/ModulePage'))
 const ShortcutPage = lazy(() => import('../pages/shortcuts/ShortcutPage'))
+// شاشة القيود اليومية المنفذة تحل محل الصفحة المؤقتة في تبويبها
+const JournalEntriesPage = lazy(
+  () => import('../pages/journal-entries/JournalEntriesPage'),
+)
 
 function TabPage({ path }: { path: string }) {
   if (path === HOME_PATH) return <HomePage />
+  if (path === '/modules/journalEntries') return <JournalEntriesPage />
   const moduleMatch = path.match(/^\/modules\/([^/]+)$/)
   if (moduleMatch) return <ModulePage moduleId={moduleMatch[1]} />
   const shortcutMatch = path.match(/^\/shortcuts\/([^/]+)$/)

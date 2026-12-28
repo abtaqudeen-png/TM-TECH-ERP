@@ -36,6 +36,14 @@ export const appRoutes: RouteObject[] = [
         },
       },
       {
+        // شاشة القيود اليومية المنفذة، قبل مسار الوحدات المؤقت
+        path: 'modules/journalEntries',
+        lazy: async () => {
+          const page = await import('./pages/journal-entries/JournalEntriesPage')
+          return { Component: page.default }
+        },
+      },
+      {
         // صفحة وحدة مؤقتة صادقة حتى تنفيذ شاشاتها
         path: 'modules/:moduleId',
         lazy: async () => {
