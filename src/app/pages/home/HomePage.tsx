@@ -61,7 +61,7 @@ import {
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
-import AppCard from '../../components/ui/AppCard'
+import AppCard from '../../../components/ui/AppCard'
 import {
   currentContext,
   homeShortcuts,
@@ -71,10 +71,10 @@ import {
   shortcutGroups,
   shortcutPath,
   visibleModules,
-} from '../modules'
-import type { SystemModule } from '../modules'
-import { favoritesStore } from '../favorites'
-import { functionKeyForShortcut } from '../keyboard-shortcuts'
+} from '../../modules'
+import type { SystemModule } from '../../modules'
+import { favoritesStore } from '../../favorites'
+import { functionKeyForShortcut } from '../../keyboard-shortcuts'
 import './HomePage.css'
 
 // أيقونة كل وحدة من مكتبة أيقونات Ant Design الحالية في المشروع

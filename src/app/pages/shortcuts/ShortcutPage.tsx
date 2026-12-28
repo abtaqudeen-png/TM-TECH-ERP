@@ -7,10 +7,10 @@ import { StarFilled, StarOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
 
-import AppCard from '../../components/ui/AppCard'
-import AppEmpty from '../../components/data-display/AppEmpty'
-import { currentContext, findShortcut, shortcutFavoriteId } from '../modules'
-import { favoritesStore } from '../favorites'
+import AppCard from '../../../components/ui/AppCard'
+import AppEmpty from '../../../components/data-display/AppEmpty'
+import { currentContext, findShortcut, shortcutFavoriteId } from '../../modules'
+import { favoritesStore } from '../../favorites'
 
 function ShortcutPage() {
   const { t } = useTranslation()

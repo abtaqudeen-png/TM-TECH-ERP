@@ -6,7 +6,7 @@ import type { RouteObject } from 'react-router'
 
 import AppLayout from './layout/AppLayout'
 import PageLoading from './layout/PageLoading'
-import RouteErrorPage from './pages/RouteErrorPage'
+import RouteErrorPage from './pages/errors/RouteErrorPage'
 
 // عند إضافة شاشة جديدة: أضفها هنا بتحميل كسول،
 // وعنصر تنقل مقابلًا في AppLayout
@@ -17,7 +17,7 @@ export const appRoutes: RouteObject[] = [
     HydrateFallback: PageLoading,
     errorElement: <RouteErrorPage />,
     lazy: async () => {
-      const page = await import('./pages/LoginPage')
+      const page = await import('./pages/login/LoginPage')
       return { Component: page.default }
     },
   },
@@ -31,7 +31,7 @@ export const appRoutes: RouteObject[] = [
       {
         index: true,
         lazy: async () => {
-          const page = await import('./pages/HomePage')
+          const page = await import('./pages/home/HomePage')
           return { Component: page.default }
         },
       },
@@ -39,7 +39,7 @@ export const appRoutes: RouteObject[] = [
         // صفحة وحدة مؤقتة صادقة حتى تنفيذ شاشاتها
         path: 'modules/:moduleId',
         lazy: async () => {
-          const page = await import('./pages/ModulePage')
+          const page = await import('./pages/modules/ModulePage')
           return { Component: page.default }
         },
       },
@@ -47,14 +47,14 @@ export const appRoutes: RouteObject[] = [
         // صفحة اختصار مؤقتة بعنوانه ووسم «قريبًا» حتى تنفيذ شاشته
         path: 'shortcuts/:shortcutId',
         lazy: async () => {
-          const page = await import('./pages/ShortcutPage')
+          const page = await import('./pages/shortcuts/ShortcutPage')
           return { Component: page.default }
         },
       },
       {
         path: '*',
         lazy: async () => {
-          const page = await import('./pages/NotFoundPage')
+          const page = await import('./pages/errors/NotFoundPage')
           return { Component: page.default }
         },
       },

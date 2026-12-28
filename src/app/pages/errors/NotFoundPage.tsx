@@ -2,9 +2,9 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
-import AppButton from '../../components/ui/AppButton'
-import AppCard from '../../components/ui/AppCard'
-import AppEmpty from '../../components/data-display/AppEmpty'
+import AppButton from '../../../components/ui/AppButton'
+import AppCard from '../../../components/ui/AppCard'
+import AppEmpty from '../../../components/data-display/AppEmpty'
 
 function NotFoundPage() {
   const { t } = useTranslation()

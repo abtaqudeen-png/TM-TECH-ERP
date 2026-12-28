@@ -5,7 +5,7 @@ import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { changeLanguage } from '../../src/i18n'
-import LoginPage from '../../src/app/pages/LoginPage'
+import LoginPage from '../../src/app/pages/login/LoginPage'
 
 function renderLogin() {
   return render(

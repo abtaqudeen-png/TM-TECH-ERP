@@ -7,12 +7,12 @@ import { LockOutlined, UserOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
 
-import logo from '../../assets/logo.svg'
-import AppAlert from '../../components/feedback/AppAlert'
-import AppCheckbox from '../../components/forms/AppCheckbox'
-import LanguageSwitcher from '../../components/i18n/LanguageSwitcher'
-import AppButton from '../../components/ui/AppButton'
-import { appVersion } from '../auth'
+import logo from '../../../assets/logo.svg'
+import AppAlert from '../../../components/feedback/AppAlert'
+import AppCheckbox from '../../../components/forms/AppCheckbox'
+import LanguageSwitcher from '../../../components/i18n/LanguageSwitcher'
+import AppButton from '../../../components/ui/AppButton'
+import { appVersion } from '../../auth'
 import './LoginPage.css'
 
 interface LoginFormValues {

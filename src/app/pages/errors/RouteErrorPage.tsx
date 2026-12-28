@@ -2,9 +2,9 @@
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useRouteError } from 'react-router'
 
-import AppAlert from '../../components/feedback/AppAlert'
-import AppButton from '../../components/ui/AppButton'
-import AppCard from '../../components/ui/AppCard'
+import AppAlert from '../../../components/feedback/AppAlert'
+import AppButton from '../../../components/ui/AppButton'
+import AppCard from '../../../components/ui/AppCard'
 
 function RouteErrorPage() {
   const { t } = useTranslation()
