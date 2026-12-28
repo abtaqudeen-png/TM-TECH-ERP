@@ -13,6 +13,7 @@ import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router'
 
 import LanguageSwitcher from '../../components/i18n/LanguageSwitcher'
 import ThemeModeToggle from '../../components/ui/ThemeModeToggle'
+import KeyboardLayer from '../KeyboardLayer'
 import { currentContext } from '../modules'
 
 import logo from '../../assets/logo.svg'
@@ -44,6 +45,8 @@ function AppLayout() {
 
   return (
     <Layout className="app-shell">
+      {/* طبقة العمل بالكيبورد: اختصارات عامة وبحث ومساعدة */}
+      <KeyboardLayer />
       <Sider
         className="app-sider"
         width={250}

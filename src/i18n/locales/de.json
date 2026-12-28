@@ -124,6 +124,31 @@
     "submit": "Anmelden",
     "version": "Version {{version}}"
   },
+  "keyboard": {
+    "helpTitle": "Tastaturkürzel",
+    "searchTitle": "Globale Suche und Schnellnavigation",
+    "searchPlaceholder": "Bildschirm oder Modul suchen…",
+    "searchEmpty": "Keine übereinstimmenden Ergebnisse",
+    "noDocument": "Kein Dokument zum Speichern oder Drucken geöffnet",
+    "refreshUnavailable": "Die Datenaktualisierung ist verfügbar, sobald das System mit dem Server verbunden ist",
+    "fullscreenUnavailable": "Vollbild ist in diesem Browser nicht verfügbar",
+    "actions": {
+      "pointOfSale": "Verkaufsstelle",
+      "salesInvoice": "Neue Verkaufsrechnung",
+      "purchaseInvoice": "Neue Einkaufsrechnung",
+      "globalSearch": "Globale Suche",
+      "refresh": "Daten aktualisieren",
+      "receiptVoucher": "Einnahmebeleg",
+      "paymentVoucher": "Zahlungsbeleg",
+      "stockBalance": "Lagerbestand",
+      "save": "Dokument speichern",
+      "saveAndPrint": "Speichern und drucken",
+      "fullscreen": "Vollbild",
+      "help": "Kürzelhilfe",
+      "quickSearch": "Globale Suche und Schnellnavigation",
+      "print": "Dokument drucken"
+    }
+  },
   "modules": {
     "accounting": {
       "title": "Konten",

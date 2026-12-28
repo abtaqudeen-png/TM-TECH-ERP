@@ -124,6 +124,31 @@
     "submit": "Sign in",
     "version": "Version {{version}}"
   },
+  "keyboard": {
+    "helpTitle": "Keyboard shortcuts",
+    "searchTitle": "Global search and quick navigation",
+    "searchPlaceholder": "Search for a screen or module…",
+    "searchEmpty": "No matching results",
+    "noDocument": "No document is open to save or print yet",
+    "refreshUnavailable": "Data refresh will be available once the system is connected to the server",
+    "fullscreenUnavailable": "Full screen is not available in this browser",
+    "actions": {
+      "pointOfSale": "Point of sale",
+      "salesInvoice": "New sales invoice",
+      "purchaseInvoice": "New purchase invoice",
+      "globalSearch": "Global search",
+      "refresh": "Refresh data",
+      "receiptVoucher": "Receipt voucher",
+      "paymentVoucher": "Payment voucher",
+      "stockBalance": "Stock balance",
+      "save": "Save document",
+      "saveAndPrint": "Save and print",
+      "fullscreen": "Full screen",
+      "help": "Shortcut help",
+      "quickSearch": "Global search and quick navigation",
+      "print": "Print document"
+    }
+  },
   "modules": {
     "accounting": {
       "title": "Accounts",

@@ -124,6 +124,31 @@
     "submit": "Iniciar sesión",
     "version": "Versión {{version}}"
   },
+  "keyboard": {
+    "helpTitle": "Atajos de teclado",
+    "searchTitle": "Búsqueda global y navegación rápida",
+    "searchPlaceholder": "Buscar una pantalla o módulo…",
+    "searchEmpty": "Sin resultados coincidentes",
+    "noDocument": "No hay ningún documento abierto para guardar o imprimir",
+    "refreshUnavailable": "La actualización de datos estará disponible cuando el sistema se conecte al servidor",
+    "fullscreenUnavailable": "La pantalla completa no está disponible en este navegador",
+    "actions": {
+      "pointOfSale": "Punto de venta",
+      "salesInvoice": "Nueva factura de venta",
+      "purchaseInvoice": "Nueva factura de compra",
+      "globalSearch": "Búsqueda global",
+      "refresh": "Actualizar datos",
+      "receiptVoucher": "Comprobante de cobro",
+      "paymentVoucher": "Comprobante de pago",
+      "stockBalance": "Saldo de inventario",
+      "save": "Guardar documento",
+      "saveAndPrint": "Guardar e imprimir",
+      "fullscreen": "Pantalla completa",
+      "help": "Ayuda de atajos",
+      "quickSearch": "Búsqueda global y navegación rápida",
+      "print": "Imprimir documento"
+    }
+  },
   "modules": {
     "accounting": {
       "title": "Cuentas",

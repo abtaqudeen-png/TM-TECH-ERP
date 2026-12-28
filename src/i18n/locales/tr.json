@@ -124,6 +124,31 @@
     "submit": "Giriş yap",
     "version": "Sürüm {{version}}"
   },
+  "keyboard": {
+    "helpTitle": "Klavye kısayolları",
+    "searchTitle": "Genel arama ve hızlı geçiş",
+    "searchPlaceholder": "Ekran veya modül ara…",
+    "searchEmpty": "Eşleşen sonuç yok",
+    "noDocument": "Kaydedilecek veya yazdırılacak açık belge yok",
+    "refreshUnavailable": "Veri yenileme, sistem sunucuya bağlandığında kullanılabilir olacak",
+    "fullscreenUnavailable": "Tam ekran bu tarayıcıda kullanılamıyor",
+    "actions": {
+      "pointOfSale": "Satış noktası",
+      "salesInvoice": "Yeni satış faturası",
+      "purchaseInvoice": "Yeni alış faturası",
+      "globalSearch": "Genel arama",
+      "refresh": "Verileri yenile",
+      "receiptVoucher": "Tahsilat makbuzu",
+      "paymentVoucher": "Ödeme makbuzu",
+      "stockBalance": "Stok bakiyesi",
+      "save": "Belgeyi kaydet",
+      "saveAndPrint": "Kaydet ve yazdır",
+      "fullscreen": "Tam ekran",
+      "help": "Kısayol yardımı",
+      "quickSearch": "Genel arama ve hızlı geçiş",
+      "print": "Belgeyi yazdır"
+    }
+  },
   "modules": {
     "accounting": {
       "title": "Hesaplar",

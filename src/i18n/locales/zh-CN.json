@@ -124,6 +124,31 @@
     "submit": "登录",
     "version": "版本 {{version}}"
   },
+  "keyboard": {
+    "helpTitle": "键盘快捷键",
+    "searchTitle": "全局搜索与快速导航",
+    "searchPlaceholder": "搜索屏幕或模块…",
+    "searchEmpty": "无匹配结果",
+    "noDocument": "尚无打开的单据可保存或打印",
+    "refreshUnavailable": "系统连接服务器后即可刷新数据",
+    "fullscreenUnavailable": "此浏览器不支持全屏",
+    "actions": {
+      "pointOfSale": "销售点",
+      "salesInvoice": "新建销售发票",
+      "purchaseInvoice": "新建采购发票",
+      "globalSearch": "全局搜索",
+      "refresh": "刷新数据",
+      "receiptVoucher": "收款单",
+      "paymentVoucher": "付款单",
+      "stockBalance": "库存余额",
+      "save": "保存单据",
+      "saveAndPrint": "保存并打印",
+      "fullscreen": "全屏",
+      "help": "快捷键帮助",
+      "quickSearch": "全局搜索与快速导航",
+      "print": "打印单据"
+    }
+  },
   "modules": {
     "accounting": {
       "title": "账户",

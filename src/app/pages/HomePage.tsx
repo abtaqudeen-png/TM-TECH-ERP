@@ -74,6 +74,7 @@ import {
 } from '../modules'
 import type { SystemModule } from '../modules'
 import { favoritesStore } from '../favorites'
+import { functionKeyForShortcut } from '../keyboard-shortcuts'
 import './HomePage.css'
 
 // أيقونة كل وحدة من مكتبة أيقونات Ant Design الحالية في المشروع
@@ -205,12 +206,17 @@ function HomePage() {
           const favoriteId = shortcutFavoriteId(shortcut.id)
           const isFavorite = favoriteIds.includes(favoriteId)
           const title = t(`home.shortcuts.${shortcut.id}`)
+          // تلميح زر الوظيفة إن كان للاختصار واحد، ليتعلمه المستخدم من القائمة
+          const functionKey = functionKeyForShortcut(shortcut.id)
           return {
             key: favoriteId,
             icon: shortcutIcons[shortcut.id],
             label: (
               <span className="home-shortcut-menu-label">
                 <span>{title}</span>
+                {functionKey && (
+                  <kbd className="keyboard-key">{functionKey}</kbd>
+                )}
                 {/* نجمة المفضلة: تضيف أو تزيل دون فتح صفحة الاختصار */}
                 <Button
                   type="text"

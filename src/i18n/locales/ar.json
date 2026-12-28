@@ -124,6 +124,31 @@
     "submit": "تسجيل الدخول",
     "version": "الإصدار {{version}}"
   },
+  "keyboard": {
+    "helpTitle": "اختصارات لوحة المفاتيح",
+    "searchTitle": "بحث شامل وانتقال سريع",
+    "searchPlaceholder": "ابحث عن شاشة أو وحدة…",
+    "searchEmpty": "لا نتائج مطابقة",
+    "noDocument": "لا مستند مفتوحًا للحفظ أو الطباعة بعد",
+    "refreshUnavailable": "تحديث البيانات سيتاح عند ربط النظام بالخادم",
+    "fullscreenUnavailable": "ملء الشاشة غير متاح في هذا المتصفح",
+    "actions": {
+      "pointOfSale": "نقطة بيع",
+      "salesInvoice": "فاتورة مبيعات جديدة",
+      "purchaseInvoice": "فاتورة مشتريات جديدة",
+      "globalSearch": "بحث شامل",
+      "refresh": "تحديث البيانات",
+      "receiptVoucher": "سند قبض",
+      "paymentVoucher": "سند صرف",
+      "stockBalance": "رصيد المخزون",
+      "save": "حفظ المستند",
+      "saveAndPrint": "حفظ وطباعة",
+      "fullscreen": "ملء الشاشة",
+      "help": "مساعدة الاختصارات",
+      "quickSearch": "بحث شامل وانتقال سريع",
+      "print": "طباعة المستند"
+    }
+  },
   "modules": {
     "accounting": {
       "title": "الحسابات",

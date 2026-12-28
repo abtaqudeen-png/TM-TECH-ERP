@@ -124,6 +124,31 @@
     "submit": "Se connecter",
     "version": "Version {{version}}"
   },
+  "keyboard": {
+    "helpTitle": "Raccourcis clavier",
+    "searchTitle": "Recherche globale et navigation rapide",
+    "searchPlaceholder": "Rechercher un écran ou un module…",
+    "searchEmpty": "Aucun résultat correspondant",
+    "noDocument": "Aucun document ouvert à enregistrer ou imprimer",
+    "refreshUnavailable": "L’actualisation des données sera disponible une fois le système connecté au serveur",
+    "fullscreenUnavailable": "Le plein écran n’est pas disponible dans ce navigateur",
+    "actions": {
+      "pointOfSale": "Point de vente",
+      "salesInvoice": "Nouvelle facture de vente",
+      "purchaseInvoice": "Nouvelle facture d’achat",
+      "globalSearch": "Recherche globale",
+      "refresh": "Actualiser les données",
+      "receiptVoucher": "Bon d’encaissement",
+      "paymentVoucher": "Bon de paiement",
+      "stockBalance": "Solde du stock",
+      "save": "Enregistrer le document",
+      "saveAndPrint": "Enregistrer et imprimer",
+      "fullscreen": "Plein écran",
+      "help": "Aide sur les raccourcis",
+      "quickSearch": "Recherche globale et navigation rapide",
+      "print": "Imprimer le document"
+    }
+  },
   "modules": {
     "accounting": {
       "title": "Comptes",

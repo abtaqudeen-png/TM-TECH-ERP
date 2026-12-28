@@ -124,6 +124,31 @@
     "submit": "साइन इन करें",
     "version": "संस्करण {{version}}"
   },
+  "keyboard": {
+    "helpTitle": "कीबोर्ड शॉर्टकट",
+    "searchTitle": "वैश्विक खोज और त्वरित नेविगेशन",
+    "searchPlaceholder": "स्क्रीन या मॉड्यूल खोजें…",
+    "searchEmpty": "कोई मिलान परिणाम नहीं",
+    "noDocument": "सहेजने या छापने के लिए कोई दस्तावेज़ खुला नहीं है",
+    "refreshUnavailable": "सिस्टम सर्वर से जुड़ने पर डेटा ताज़ा करना उपलब्ध होगा",
+    "fullscreenUnavailable": "इस ब्राउज़र में पूर्ण स्क्रीन उपलब्ध नहीं है",
+    "actions": {
+      "pointOfSale": "बिक्री केंद्र",
+      "salesInvoice": "नया बिक्री चालान",
+      "purchaseInvoice": "नया खरीद चालान",
+      "globalSearch": "वैश्विक खोज",
+      "refresh": "डेटा ताज़ा करें",
+      "receiptVoucher": "प्राप्ति वाउचर",
+      "paymentVoucher": "भुगतान वाउचर",
+      "stockBalance": "स्टॉक शेष",
+      "save": "दस्तावेज़ सहेजें",
+      "saveAndPrint": "सहेजें और छापें",
+      "fullscreen": "पूर्ण स्क्रीन",
+      "help": "शॉर्टकट सहायता",
+      "quickSearch": "वैश्विक खोज और त्वरित नेविगेशन",
+      "print": "दस्तावेज़ छापें"
+    }
+  },
   "modules": {
     "accounting": {
       "title": "खाते",
