@@ -253,7 +253,7 @@ function HomePage() {
         </Dropdown>
       </section>
 
-      {/* الوحدات الرئيسية الست */}
+      {/* الوحدات الرئيسية السبع */}
       <section aria-label={t('home.modules')}>
         <h2 className="home-section-title">{t('home.modules')}</h2>
         <div className="home-modules">

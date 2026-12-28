@@ -25,12 +25,12 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     await changeLanguage('ar')
   })
 
-  it('ست وحدات رئيسية والمزيد قائمة منسدلة دون أوصاف أو بطاقة مفضلة مكررة', async () => {
+  it('سبع وحدات رئيسية والمزيد قائمة منسدلة دون أوصاف أو بطاقة مفضلة مكررة', async () => {
     renderHome()
     expect(screen.queryByText(/مرحبًا/)).not.toBeInTheDocument()
-    // الرئيسية الست فقط بعناوينها الجديدة، دون أي وصف تحت العنوان
+    // الرئيسية السبع فقط بعناوينها، والقيود اليومية بعد الحسابات مباشرة، دون أي وصف تحت العنوان
     // الأصناف مدمجة في المخزون، والموردون مدمجون مع العملاء
-    for (const title of ['الحسابات', 'المبيعات', 'المشتريات', 'المخزون والأصناف', 'العملاء والموردون', 'التقارير']) {
+    for (const title of ['الحسابات', 'القيود اليومية', 'المبيعات', 'المشتريات', 'المخزون والأصناف', 'العملاء والموردون', 'التقارير']) {
       expect(screen.getAllByText(title).length).toBeGreaterThan(0)
     }
     expect(screen.queryByText('فواتير البيع وعروض الأسعار والتحصيل')).not.toBeInTheDocument()
@@ -60,8 +60,8 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     // المفضلة قسم مستقل فقط، لا بطاقة مكررة في شبكة الوحدات
     expect(screen.getAllByText('المفضلة')).toHaveLength(1)
     expect(screen.getByText(/لا عناصر في المفضلة/)).toBeInTheDocument()
-    // الوحدات الرئيسية الست غير منفذة وتُعرض «قريبًا» بصدق
-    expect(screen.getAllByText('قريبًا')).toHaveLength(6)
+    // الوحدات الرئيسية السبع غير منفذة وتُعرض «قريبًا» بصدق
+    expect(screen.getAllByText('قريبًا')).toHaveLength(7)
   })
 
   it('إضافة وحذف وترتيب واستعادة المفضلة لكل مستخدم', async () => {
@@ -70,14 +70,14 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     const stars = screen.getAllByRole('button', { name: 'إضافة إلى المفضلة' })
     await user.click(stars[0])
     await user.click(screen.getAllByRole('button', { name: 'إضافة إلى المفضلة' })[0])
-    expect(favoritesStore.list('admin')).toEqual(['accounting', 'sales'])
+    expect(favoritesStore.list('admin')).toEqual(['accounting', 'journalEntries'])
     // الاستعادة بعد إعادة التشغيل: القراءة من التخزين المحلي
-    expect(favoritesStore.list('admin')).toEqual(['accounting', 'sales'])
+    expect(favoritesStore.list('admin')).toEqual(['accounting', 'journalEntries'])
     // لكل مستخدم قائمته المستقلة
     expect(favoritesStore.list('other')).toEqual([])
     // إعادة الترتيب
     await user.click(screen.getAllByRole('button', { name: 'تحريك لأسفل' })[0])
-    expect(favoritesStore.list('admin')).toEqual(['sales', 'accounting'])
+    expect(favoritesStore.list('admin')).toEqual(['journalEntries', 'accounting'])
     // الحذف
     await user.click(screen.getAllByRole('button', { name: 'حذف من المفضلة' })[0])
     expect(favoritesStore.list('admin')).toEqual(['accounting'])
@@ -273,11 +273,45 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     expect(screen.getByText('قريبًا')).toBeInTheDocument()
   })
 
+  it('بطاقة القيود اليومية بنجمة مفضلة وتفتح صفحتها قريبًا', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/modules/:moduleId" element={<ModulePage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    // موضعها الثاني بعد الحسابات في سجل الوحدات الرئيسية
+    const mainIds = systemModules
+      .filter((m) => m.group === 'main')
+      .sort((a, b) => a.order - b.order)
+      .map((m) => m.id)
+    expect(mainIds[1]).toBe('journalEntries')
+    // نجمتها هي الثانية وتضيفها للمفضلة دون فتح صفحتها
+    const stars = screen.getAllByRole('button', { name: 'إضافة إلى المفضلة' })
+    await user.click(stars[1])
+    expect(favoritesStore.list('admin')).toEqual(['journalEntries'])
+    expect(screen.getByText('الوحدات الرئيسية')).toBeInTheDocument()
+    // فتح البطاقة يذهب لصفحة وحدتها بعنوانها ووسم قريبًا
+    const cardTitle = [...container.querySelectorAll('.home-module-title')].find(
+      (el) => el.textContent === 'القيود اليومية',
+    )
+    await user.click(cardTitle as HTMLElement)
+    expect(await screen.findByText('القيود اليومية')).toBeInTheDocument()
+    expect(screen.getByText('قريبًا')).toBeInTheDocument()
+    expect(
+      screen.getByText('هذه الوحدة غير منفذة بعد. ستُبنى شاشاتها هنا تباعًا.'),
+    ).toBeInTheDocument()
+  })
+
   it('إنجليزي باتجاه LTR', async () => {
     await changeLanguage('en')
     renderHome()
     expect(document.documentElement.dir).toBe('ltr')
     expect(screen.getByText('Accounts')).toBeInTheDocument()
+    expect(screen.getByText('Journal Entries')).toBeInTheDocument()
     expect(screen.getByText('Inventory & Items')).toBeInTheDocument()
     expect(screen.getByText('Customers & Suppliers')).toBeInTheDocument()
     expect(screen.getAllByText('Favorites').length).toBeGreaterThan(0)

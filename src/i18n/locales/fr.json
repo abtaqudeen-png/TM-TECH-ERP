@@ -155,6 +155,10 @@
       "title": "Comptes",
       "description": "Écritures, grand livre et rapports financiers"
     },
+    "journalEntries": {
+      "title": "Écritures comptables",
+      "description": "Créer, vérifier et approuver les écritures comptables"
+    },
     "sales": {
       "title": "Ventes",
       "description": "Factures de vente, devis et recouvrement"

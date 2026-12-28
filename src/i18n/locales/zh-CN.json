@@ -155,6 +155,10 @@
       "title": "账户",
       "description": "凭证、总账与财务报表"
     },
+    "journalEntries": {
+      "title": "日记账凭证",
+      "description": "创建、审核和批准日记账凭证"
+    },
     "sales": {
       "title": "销售",
       "description": "销售发票、报价与收款"

@@ -155,6 +155,10 @@
       "title": "Accounts",
       "description": "Journal entries, ledger and financial reports"
     },
+    "journalEntries": {
+      "title": "Journal Entries",
+      "description": "Create, review and approve journal entries"
+    },
     "sales": {
       "title": "Sales",
       "description": "Sales invoices, quotations and collection"

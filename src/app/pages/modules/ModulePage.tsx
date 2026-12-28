@@ -1,7 +1,7 @@
 // صفحة وحدة مؤقتة صادقة: الوحدة غير منفذة بعد
 // ومن داخلها تُضاف الشاشة إلى المفضلة أو تُحذف منها بالنجمة
 import { useState } from 'react'
-import { Button } from 'antd'
+import { Button, Tag } from 'antd'
 import { StarFilled, StarOutlined } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { useNavigate, useParams } from 'react-router'
@@ -35,7 +35,13 @@ function ModulePage({ moduleId: moduleIdProp }: { moduleId?: string } = {}) {
 
   return (
     <AppCard
-      title={t(`modules.${systemModule.id}.title`)}
+      title={
+        <span>
+          {t(`modules.${systemModule.id}.title`)}{' '}
+          {/* حالة صادقة: شاشة الوحدة غير منفذة بعد */}
+          {!systemModule.implemented && <Tag>{t('home.comingSoon')}</Tag>}
+        </span>
+      }
       extra={
         <Button
           type="text"

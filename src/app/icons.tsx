@@ -31,6 +31,7 @@ import {
   RiseOutlined,
   RollbackOutlined,
   SafetyOutlined,
+  ScheduleOutlined,
   SettingOutlined,
   ShopOutlined,
   ShoppingCartOutlined,
@@ -49,6 +50,7 @@ import {
 // أيقونة كل وحدة من مكتبة أيقونات Ant Design الحالية في المشروع
 export const moduleIcons: Record<string, ReactNode> = {
   accounting: <CalculatorOutlined />,
+  journalEntries: <ScheduleOutlined />,
   sales: <ShoppingCartOutlined />,
   purchases: <ShoppingOutlined />,
   inventory: <InboxOutlined />,

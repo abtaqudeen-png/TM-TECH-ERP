@@ -86,9 +86,9 @@ describe('أساس العمل بالكيبورد', () => {
     expect(
       await screen.findByText('بحث شامل وانتقال سريع'),
     ).toBeInTheDocument()
-    // الوحدات أولًا: الحسابات ثم المبيعات، والسهم لأسفل يختار المبيعات
+    // الوحدات أولًا: الحسابات ثم القيود اليومية، والسهم لأسفل يختار القيود اليومية
     await user.keyboard('{ArrowDown}{Enter}')
-    expect(screen.getByText('المسار:/modules/sales')).toBeInTheDocument()
+    expect(screen.getByText('المسار:/modules/journalEntries')).toBeInTheDocument()
   })
 
   it('البحث بالكتابة يصل لاختصار من الخمسة والثلاثين', async () => {

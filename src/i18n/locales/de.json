@@ -155,6 +155,10 @@
       "title": "Konten",
       "description": "Buchungen, Hauptbuch und Finanzberichte"
     },
+    "journalEntries": {
+      "title": "Journalbuchungen",
+      "description": "Journalbuchungen erstellen, prüfen und genehmigen"
+    },
     "sales": {
       "title": "Verkauf",
       "description": "Verkaufsrechnungen, Angebote und Inkasso"

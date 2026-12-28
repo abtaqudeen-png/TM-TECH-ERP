@@ -155,6 +155,10 @@
       "title": "Hesaplar",
       "description": "Yevmiye, defteri kebir ve mali raporlar"
     },
+    "journalEntries": {
+      "title": "Yevmiye Kayıtları",
+      "description": "Yevmiye kayıtlarını oluşturma, inceleme ve onaylama"
+    },
     "sales": {
       "title": "Satış",
       "description": "Satış faturaları, teklifler ve tahsilat"

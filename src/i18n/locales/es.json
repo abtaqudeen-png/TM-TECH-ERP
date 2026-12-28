@@ -155,6 +155,10 @@
       "title": "Cuentas",
       "description": "Asientos, libro mayor e informes financieros"
     },
+    "journalEntries": {
+      "title": "Asientos diarios",
+      "description": "Crear, revisar y aprobar asientos diarios"
+    },
     "sales": {
       "title": "Ventas",
       "description": "Facturas de venta, cotizaciones y cobro"

@@ -1,5 +1,5 @@
 // بحث الشاشات الموحد: منطق واحد للبحث الظاهر في الرئيسية وبحث Ctrl+K
-// يبحث في الوحدات الاثنتي عشرة والاختصارات الخمسة والثلاثين بعناوينها المترجمة
+// يبحث في الوحدات الثلاث عشرة والاختصارات الخمسة والثلاثين بعناوينها المترجمة
 import { homeShortcuts, modulePath, shortcutPath, systemModules } from './modules'
 
 export interface SearchItem {
