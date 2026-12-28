@@ -10,26 +10,61 @@ import { useNavigate } from 'react-router'
 import logo from '../../../assets/logo.svg'
 import AppAlert from '../../../components/feedback/AppAlert'
 import AppCheckbox from '../../../components/forms/AppCheckbox'
+import AppSelect from '../../../components/forms/AppSelect'
 import LanguageSwitcher from '../../../components/i18n/LanguageSwitcher'
 import AppButton from '../../../components/ui/AppButton'
 import { appVersion } from '../../auth'
+import { latestFiscalYear, mockFiscalYears } from './fiscal-years.mock'
 import './LoginPage.css'
 
 interface LoginFormValues {
+  fiscalYear: number
   username: string
   password: string
   remember?: boolean
+}
+
+// مفتاح حفظ اسم المستخدم وحده عند تفعيل «تذكّرني»؛ كلمة المرور لا تُحفظ مطلقًا
+const rememberedUsernameKey = 'tm-tech-erp-remembered-username'
+
+function readRememberedUsername(): string {
+  try {
+    return window.localStorage.getItem(rememberedUsernameKey) ?? ''
+  } catch {
+    return ''
+  }
 }
 
 function LoginPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [forgotShown, setForgotShown] = useState(false)
+  const [rememberedUsername] = useState(readRememberedUsername)
 
   // مرحلة إنشاء الشاشات فقط: لا قيود دخول حاليًا،
   // والضغط على الزر ينتقل مباشرة إلى الرئيسية مهما كانت الحقول
-  const onFinish = () => {
+  const onFinish = (values: LoginFormValues) => {
+    try {
+      if (values.remember && values.username?.trim()) {
+        window.localStorage.setItem(rememberedUsernameKey, values.username.trim())
+      } else {
+        window.localStorage.removeItem(rememberedUsernameKey)
+      }
+    } catch {
+      // تعذر الحفظ المحلي لا يمنع الدخول في مرحلة الواجهات
+    }
     navigate('/', { replace: true })
+  }
+
+  // إلغاء تفعيل «تذكّرني» يحذف اسم المستخدم المحفوظ فورًا
+  const onRememberChange = (checked: boolean) => {
+    if (!checked) {
+      try {
+        window.localStorage.removeItem(rememberedUsernameKey)
+      } catch {
+        // لا شيء يلزم المستخدم هنا
+      }
+    }
   }
 
   return (
@@ -75,7 +110,24 @@ function LoginPage() {
           requiredMark={false}
           onFinish={onFinish}
           autoComplete="on"
+          initialValues={{
+            fiscalYear: latestFiscalYear,
+            username: rememberedUsername,
+            remember: rememberedUsername !== '',
+          }}
         >
+          <Form.Item
+            name="fiscalYear"
+            label={t('login.fiscalYear')}
+          >
+            <AppSelect
+              size="large"
+              allowClear={false}
+              options={mockFiscalYears}
+              aria-label={t('login.fiscalYear')}
+            />
+          </Form.Item>
+
           <Form.Item
             name="username"
             label={t('login.username')}
@@ -112,7 +164,9 @@ function LoginPage() {
 
           <div className="login-row">
             <Form.Item name="remember" valuePropName="checked" noStyle>
-              <AppCheckbox>{t('login.remember')}</AppCheckbox>
+              <AppCheckbox onChange={(event) => onRememberChange(event.target.checked)}>
+                {t('login.remember')}
+              </AppCheckbox>
             </Form.Item>
             <AppButton
               type="link"
