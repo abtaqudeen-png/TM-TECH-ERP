@@ -199,5 +199,17 @@
       "title": "Configuración & Servicios avanzados",
       "description": "Configuración del sistema y servicios extra"
     }
+  },
+  "tabs": {
+    "openPages": "Páginas abiertas",
+    "closeTab": "Cerrar página"
+  },
+  "userMenu": {
+    "title": "Menú de usuario",
+    "switchUser": "Cambiar de usuario",
+    "logout": "Cerrar sesión",
+    "logoutConfirmTitle": "¿Cerrar sesión?",
+    "logoutConfirm": "Las páginas abiertas se cerrarán y volverá a la pantalla de inicio de sesión.",
+    "cancel": "Cancelar"
   }
 }

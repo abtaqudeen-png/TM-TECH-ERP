@@ -11,10 +11,11 @@ import AppEmpty from '../../../components/data-display/AppEmpty'
 import { currentContext, findModule } from '../../modules'
 import { favoritesStore } from '../../favorites'
 
-function ModulePage() {
+function ModulePage({ moduleId: moduleIdProp }: { moduleId?: string } = {}) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { moduleId } = useParams()
+  const params = useParams()
+  const moduleId = moduleIdProp ?? params.moduleId
   const systemModule = findModule(moduleId)
   const userId = currentContext.userId
   const [isFavorite, setIsFavorite] = useState(

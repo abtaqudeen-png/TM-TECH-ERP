@@ -14,20 +14,10 @@ import {
   matchKeyboardShortcut,
 } from './keyboard-shortcuts'
 import type { KeyboardShortcut } from './keyboard-shortcuts'
-import {
-  homeShortcuts,
-  modulePath,
-  shortcutPath,
-  systemModules,
-} from './modules'
+import { shortcutPath } from './modules'
+import { buildSearchItems, filterSearchItems } from './search'
+import type { SearchItem } from './search'
 import './KeyboardLayer.css'
-
-interface SearchItem {
-  id: string
-  title: string
-  group: string
-  path: string
-}
 
 function KeyboardLayer() {
   const { t } = useTranslation()
@@ -42,33 +32,12 @@ function KeyboardLayer() {
   const restoreFocusRef = useRef(true)
   const anyModalOpen = searchOpen || helpOpen
 
-  const searchItems = useMemo<SearchItem[]>(() => {
-    const modules = systemModules
-      .filter((m) => m.visible)
-      .map((m) => ({
-        id: `module:${m.id}`,
-        title: t(`modules.${m.id}.title`),
-        group: t('home.modules'),
-        path: modulePath(m.id),
-      }))
-    const shortcuts = [...homeShortcuts]
-      .sort((a, b) => a.order - b.order)
-      .map((shortcut) => ({
-        id: `shortcut:${shortcut.id}`,
-        title: t(`home.shortcuts.${shortcut.id}`),
-        group: t(`home.shortcutGroups.${shortcut.group}`),
-        path: shortcutPath(shortcut.id),
-      }))
-    return [...modules, ...shortcuts]
-  }, [t])
+  const searchItems = useMemo<SearchItem[]>(() => buildSearchItems(t), [t])
 
-  const filteredItems = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase()
-    if (!normalized) return searchItems
-    return searchItems.filter((item) =>
-      item.title.toLocaleLowerCase().includes(normalized),
-    )
-  }, [query, searchItems])
+  const filteredItems = useMemo(
+    () => filterSearchItems(searchItems, query),
+    [query, searchItems],
+  )
 
   const rememberFocus = () => {
     returnFocusRef.current =

@@ -199,5 +199,17 @@
       "title": "Paramètres & Services avancés",
       "description": "Paramètres système et services supplémentaires"
     }
+  },
+  "tabs": {
+    "openPages": "Pages ouvertes",
+    "closeTab": "Fermer la page"
+  },
+  "userMenu": {
+    "title": "Menu utilisateur",
+    "switchUser": "Changer d’utilisateur",
+    "logout": "Se déconnecter",
+    "logoutConfirmTitle": "Se déconnecter ?",
+    "logoutConfirm": "Les pages ouvertes se fermeront et vous reviendrez à l’écran de connexion.",
+    "cancel": "Annuler"
   }
 }

@@ -199,5 +199,17 @@
       "title": "Berichte",
       "description": "Fertige operative und finanzielle Berichte"
     }
+  },
+  "tabs": {
+    "openPages": "Offene Seiten",
+    "closeTab": "Seite schließen"
+  },
+  "userMenu": {
+    "title": "Benutzermenü",
+    "switchUser": "Benutzer wechseln",
+    "logout": "Abmelden",
+    "logoutConfirmTitle": "Abmelden?",
+    "logoutConfirm": "Offene Seiten werden geschlossen und Sie kehren zum Anmeldebildschirm zurück.",
+    "cancel": "Abbrechen"
   }
 }

@@ -199,5 +199,17 @@
       "title": "Ayarlar & Gelişmiş Hizmetler",
       "description": "Sistem ayarları ve ek hizmetler"
     }
+  },
+  "tabs": {
+    "openPages": "Açık sayfalar",
+    "closeTab": "Sayfayı kapat"
+  },
+  "userMenu": {
+    "title": "Kullanıcı menüsü",
+    "switchUser": "Kullanıcı değiştir",
+    "logout": "Çıkış yap",
+    "logoutConfirmTitle": "Çıkış yapılsın mı?",
+    "logoutConfirm": "Açık sayfalar kapanacak ve giriş ekranına döneceksiniz.",
+    "cancel": "İptal"
   }
 }

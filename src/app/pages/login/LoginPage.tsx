@@ -15,6 +15,7 @@ import LanguageSwitcher from '../../../components/i18n/LanguageSwitcher'
 import AppButton from '../../../components/ui/AppButton'
 import { appVersion } from '../../auth'
 import { latestFiscalYear, mockFiscalYears } from './fiscal-years.mock'
+import { sessionUsernameKey, switchUsernameKey } from '../../layout/UserMenu'
 import './LoginPage.css'
 
 interface LoginFormValues {
@@ -35,11 +36,23 @@ function readRememberedUsername(): string {
   }
 }
 
+// تبديل المستخدم: الاسم الحالي يظهر في شاشة الدخول قابلًا للتغيير
+function readSwitchUsername(): string {
+  try {
+    const value = window.sessionStorage.getItem(switchUsernameKey) ?? ''
+    window.sessionStorage.removeItem(switchUsernameKey)
+    return value
+  } catch {
+    return ''
+  }
+}
+
 function LoginPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const [forgotShown, setForgotShown] = useState(false)
   const [rememberedUsername] = useState(readRememberedUsername)
+  const [switchUsername] = useState(readSwitchUsername)
 
   // مرحلة إنشاء الشاشات فقط: لا قيود دخول حاليًا،
   // والضغط على الزر ينتقل مباشرة إلى الرئيسية مهما كانت الحقول
@@ -49,6 +62,10 @@ function LoginPage() {
         window.localStorage.setItem(rememberedUsernameKey, values.username.trim())
       } else {
         window.localStorage.removeItem(rememberedUsernameKey)
+      }
+      // اسم جلسة الواجهة الحالي لعرضه في الشريط العلوي وتبديل المستخدم
+      if (values.username?.trim()) {
+        window.sessionStorage.setItem(sessionUsernameKey, values.username.trim())
       }
     } catch {
       // تعذر الحفظ المحلي لا يمنع الدخول في مرحلة الواجهات
@@ -112,7 +129,7 @@ function LoginPage() {
           autoComplete="on"
           initialValues={{
             fiscalYear: latestFiscalYear,
-            username: rememberedUsername,
+            username: switchUsername || rememberedUsername,
             remember: rememberedUsername !== '',
           }}
         >

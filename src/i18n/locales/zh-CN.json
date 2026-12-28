@@ -199,5 +199,17 @@
       "title": "设置与高级服务",
       "description": "系统设置与附加服务"
     }
+  },
+  "tabs": {
+    "openPages": "打开的页面",
+    "closeTab": "关闭页面"
+  },
+  "userMenu": {
+    "title": "用户菜单",
+    "switchUser": "切换用户",
+    "logout": "退出登录",
+    "logoutConfirmTitle": "退出登录？",
+    "logoutConfirm": "打开的页面将关闭，并返回登录屏幕。",
+    "cancel": "取消"
   }
 }

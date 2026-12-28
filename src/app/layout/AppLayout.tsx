@@ -1,6 +1,6 @@
 // الهيكل العام للتطبيق: قائمة جانبية وشريط علوي ومنطقة محتوى
 // جميع الشاشات المستقبلية تُعرض داخل منطقة المحتوى عبر Outlet
-import { useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Badge, Button, Dropdown, Layout, Menu } from 'antd'
 import {
   BellOutlined,
@@ -14,6 +14,23 @@ import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router'
 import LanguageSwitcher from '../../components/i18n/LanguageSwitcher'
 import ThemeModeToggle from '../../components/ui/ThemeModeToggle'
 import KeyboardLayer from '../KeyboardLayer'
+import PageTabs from './PageTabs'
+import UserMenu from './UserMenu'
+import { HOME_PATH, closeTab, isTabbablePath, loadTabs, openTab, saveTabs } from '../tabs'
+
+// صفحات التبويبات تُبقى حية مخفية عند التنقل، فتحتفظ بحالتها كما تركها المستخدم
+const HomePage = lazy(() => import('../pages/home/HomePage'))
+const ModulePage = lazy(() => import('../pages/modules/ModulePage'))
+const ShortcutPage = lazy(() => import('../pages/shortcuts/ShortcutPage'))
+
+function TabPage({ path }: { path: string }) {
+  if (path === HOME_PATH) return <HomePage />
+  const moduleMatch = path.match(/^\/modules\/([^/]+)$/)
+  if (moduleMatch) return <ModulePage moduleId={moduleMatch[1]} />
+  const shortcutMatch = path.match(/^\/shortcuts\/([^/]+)$/)
+  if (shortcutMatch) return <ShortcutPage shortcutId={shortcutMatch[1]} />
+  return null
+}
 import { currentContext } from '../modules'
 
 import logo from '../../assets/logo.svg'
@@ -42,6 +59,40 @@ function AppLayout() {
 
   // حالة تحميل الصفحة التالية أثناء التنقل (Lazy Loading)
   const isLoadingPage = navigation.state === 'loading'
+
+  // تبويبات الصفحات المفتوحة: تُستعاد محليًا، وكل صفحة معروفة تُفتح تبويبًا
+  // دون تكرار، والرابط متزامن مع التبويب النشط دائمًا
+  const [tabPaths, setTabPaths] = useState<string[]>(() => loadTabs())
+  const activePath = location.pathname
+  const isTabbable = isTabbablePath(activePath)
+
+  // التبويب النشط يظهر دائمًا في الشريط ولو لم يُحفظ بعد
+  const displayedTabs = isTabbable ? openTab(tabPaths, activePath) : tabPaths
+
+  useEffect(() => {
+    saveTabs(displayedTabs)
+  }, [displayedTabs])
+
+  const closePageTab = (path: string) => {
+    const result = closeTab(displayedTabs, path, activePath)
+    setTabPaths(result.paths)
+    if (result.nextActive !== activePath) navigate(result.nextActive)
+  }
+
+  // Ctrl+W يغلق التبويب النشط؛ بعض المتصفحات تحجزه لإغلاق نافذتها
+  // فلا يصلنا، ويعمل كاملًا في نسخة سطح المكتب
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'w') {
+        if (activePath !== HOME_PATH && isTabbable) {
+          event.preventDefault()
+          closePageTab(activePath)
+        }
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  })
 
   return (
     <Layout className="app-shell">
@@ -108,14 +159,38 @@ function AppLayout() {
                 />
               </Badge>
             </Dropdown>
+            <UserMenu />
             <ThemeModeToggle />
             <LanguageSwitcher />
           </div>
         </Header>
 
         <Content className="app-content">
-          <div className="app-content-inner app-page-enter" key={location.pathname}>
-            {isLoadingPage ? <PageLoading /> : <Outlet />}
+          <div className="app-content-inner">
+            <PageTabs
+              paths={displayedTabs}
+              activePath={activePath}
+              onSelect={(path) => navigate(path)}
+              onClose={closePageTab}
+            />
+            {isTabbable ? (
+              // الصفحات المفتوحة حية مخفية عدا النشطة، فلا تضيع حالتها
+              displayedTabs.map((path) => (
+                <div
+                  key={path}
+                  hidden={path !== activePath}
+                  className={path === activePath ? 'app-page-enter' : undefined}
+                >
+                  <Suspense fallback={<PageLoading />}>
+                    <TabPage path={path} />
+                  </Suspense>
+                </div>
+              ))
+            ) : (
+              <div className="app-page-enter" key={location.pathname}>
+                {isLoadingPage ? <PageLoading /> : <Outlet />}
+              </div>
+            )}
           </div>
         </Content>
       </Layout>

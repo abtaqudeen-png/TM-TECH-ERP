@@ -12,10 +12,11 @@ import AppEmpty from '../../../components/data-display/AppEmpty'
 import { currentContext, findShortcut, shortcutFavoriteId } from '../../modules'
 import { favoritesStore } from '../../favorites'
 
-function ShortcutPage() {
+function ShortcutPage({ shortcutId: shortcutIdProp }: { shortcutId?: string } = {}) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { shortcutId } = useParams()
+  const params = useParams()
+  const shortcutId = shortcutIdProp ?? params.shortcutId
   const shortcut = findShortcut(shortcutId)
   const userId = currentContext.userId
   const [isFavorite, setIsFavorite] = useState(

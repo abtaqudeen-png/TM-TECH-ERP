@@ -4,59 +4,15 @@
 // «الرئيسية» و«المزيد» أو إظهارها وإخفاؤها وترتيبها مستقبلًا
 // يكون من السجل فقط، دون إعادة بناء الشاشة
 import { useState } from 'react'
-import type { ReactNode } from 'react'
 import { Button, Dropdown, Tag } from 'antd'
 import type { MenuProps } from 'antd'
 import {
-  AccountBookOutlined,
-  ApartmentOutlined,
-  AppstoreOutlined,
-  AuditOutlined,
-  BarcodeOutlined,
   ArrowDownOutlined,
   ArrowUpOutlined,
-  BankOutlined,
-  BarChartOutlined,
-  BookOutlined,
-  CalculatorOutlined,
-  CreditCardOutlined,
-  DatabaseOutlined,
   DeleteOutlined,
   EllipsisOutlined,
-  FallOutlined,
-  FileSearchOutlined,
-  FileTextOutlined,
-  HistoryOutlined,
-  InboxOutlined,
-  LineChartOutlined,
-  MoneyCollectOutlined,
-  ReadOutlined,
-  RollbackOutlined,
-  SafetyOutlined,
-  SettingOutlined,
-  ShoppingCartOutlined,
-  ShopOutlined,
-  ShoppingOutlined,
-  SolutionOutlined,
   StarFilled,
   StarOutlined,
-  TeamOutlined,
-  TransactionOutlined,
-  UndoOutlined,
-  UsergroupAddOutlined,
-  WalletOutlined,
-  ContainerOutlined,
-  FileExcelOutlined,
-  FormOutlined,
-  FundOutlined,
-  IdcardOutlined,
-  PieChartOutlined,
-  ProfileOutlined,
-  ReconciliationOutlined,
-  RiseOutlined,
-  SnippetsOutlined,
-  SwapOutlined,
-  UserAddOutlined,
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
@@ -74,63 +30,10 @@ import {
 } from '../../modules'
 import type { SystemModule } from '../../modules'
 import { favoritesStore } from '../../favorites'
+import { moduleIcons, shortcutIcons } from '../../icons'
+import HomeSearch from './HomeSearch'
 import { functionKeyForShortcut } from '../../keyboard-shortcuts'
 import './HomePage.css'
-
-// أيقونة كل وحدة من مكتبة أيقونات Ant Design الحالية في المشروع
-const moduleIcons: Record<string, ReactNode> = {
-  accounting: <CalculatorOutlined />,
-  sales: <ShoppingCartOutlined />,
-  purchases: <ShoppingOutlined />,
-  inventory: <InboxOutlined />,
-  customers: <TeamOutlined />,
-  reports: <BarChartOutlined />,
-  cashBanks: <BankOutlined />,
-  expensesIncome: <TransactionOutlined />,
-  usersPermissions: <SafetyOutlined />,
-  companiesBranches: <ApartmentOutlined />,
-  auditLog: <HistoryOutlined />,
-  settings: <SettingOutlined />,
-}
-
-// أيقونة كل اختصار سريع من مكتبة الأيقونات الحالية نفسها
-const shortcutIcons: Record<string, ReactNode> = {
-  products: <AppstoreOutlined />,
-  creditCustomers: <CreditCardOutlined />,
-  suppliers: <UsergroupAddOutlined />,
-  salaries: <WalletOutlined />,
-  representative: <SolutionOutlined />,
-  expenses: <FallOutlined />,
-  pointOfSale: <ShopOutlined />,
-  purchaseReport: <FileSearchOutlined />,
-  purchaseInvoice: <FileTextOutlined />,
-  purchaseReturn: <RollbackOutlined />,
-  salesReturn: <UndoOutlined />,
-  stocktaking: <AuditOutlined />,
-  stockBalance: <DatabaseOutlined />,
-  representativeLedger: <BookOutlined />,
-  receiptVoucher: <MoneyCollectOutlined />,
-  barcodePrinting: <BarcodeOutlined />,
-  profitLoss: <LineChartOutlined />,
-  customerBalances: <AccountBookOutlined />,
-  salesReport: <BarChartOutlined />,
-  generalLedger: <ReadOutlined />,
-  paymentVoucher: <FormOutlined />,
-  salesInvoices: <SnippetsOutlined />,
-  purchaseInvoices: <ContainerOutlined />,
-  addCustomer: <UserAddOutlined />,
-  addSupplier: <ProfileOutlined />,
-  addRepresentative: <IdcardOutlined />,
-  itemMovementStatement: <SwapOutlined />,
-  itemSales: <RiseOutlined />,
-  expensesReport: <PieChartOutlined />,
-  customerStatement: <ReconciliationOutlined />,
-  supplierStatement: <FundOutlined />,
-  representativeStatement: <BookOutlined />,
-  itemProfits: <LineChartOutlined />,
-  itemsExcelTransfer: <FileExcelOutlined />,
-  customersExcelTransfer: <FileExcelOutlined />,
-}
 
 function HomePage() {
   const { t } = useTranslation()
@@ -277,6 +180,8 @@ function HomePage() {
 
   return (
     <div className="home">
+      {/* بحث ظاهر: كلمة واحدة تصل بالمحاسب لشاشته دون تجول في القوائم */}
+      <HomeSearch />
       {/* المفضلة الخاصة بالمستخدم الحالي: شريط مدمج لا يستهلك مساحة */}
       <section className="home-favorites-box" aria-label={t('home.favorites')}>
         <h2 className="home-section-title">{t('home.favorites')}</h2>

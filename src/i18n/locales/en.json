@@ -199,5 +199,17 @@
       "title": "Settings & Advanced Services",
       "description": "System settings and extra services"
     }
+  },
+  "tabs": {
+    "openPages": "Open pages",
+    "closeTab": "Close page"
+  },
+  "userMenu": {
+    "title": "User menu",
+    "switchUser": "Switch user",
+    "logout": "Log out",
+    "logoutConfirmTitle": "Log out?",
+    "logoutConfirm": "Open pages will close and you will return to the sign-in screen.",
+    "cancel": "Cancel"
   }
 }
