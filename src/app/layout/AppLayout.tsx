@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next'
 import { Outlet, useLocation, useNavigate, useNavigation } from 'react-router'
 
 import LanguageSwitcher from '../../components/i18n/LanguageSwitcher'
+import ThemeModeToggle from '../../components/ui/ThemeModeToggle'
 import { currentContext } from '../modules'
 
 import logo from '../../assets/logo.svg'
@@ -104,12 +105,13 @@ function AppLayout() {
                 />
               </Badge>
             </Dropdown>
+            <ThemeModeToggle />
             <LanguageSwitcher />
           </div>
         </Header>
 
         <Content className="app-content">
-          <div className="app-content-inner">
+          <div className="app-content-inner app-page-enter" key={location.pathname}>
             {isLoadingPage ? <PageLoading /> : <Outlet />}
           </div>
         </Content>

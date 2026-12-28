@@ -10,7 +10,9 @@
     "expandSidebar": "توسيع القائمة الجانبية",
     "collapseSidebar": "طي القائمة الجانبية",
     "notifications": "الإشعارات",
-    "noNotifications": "لا إشعارات جديدة"
+    "noNotifications": "لا إشعارات جديدة",
+    "switchToDark": "التبديل إلى الوضع المظلم",
+    "switchToLight": "التبديل إلى الوضع الفاتح"
   },
   "language": {
     "label": "اللغة",
@@ -36,7 +38,8 @@
     "shortcutGroups": {
       "operations": "اختصارات العمليات",
       "partiesInventory": "اختصارات الأطراف والمخزون",
-      "accountingReports": "اختصارات الحسابات والتقارير"
+      "accountingReports": "اختصارات الحسابات والتقارير",
+      "tools": "اختصارات الأدوات"
     },
     "shortcuts": {
       "products": "المنتجات",
@@ -58,7 +61,22 @@
       "profitLoss": "الأرباح والخسائر",
       "customerBalances": "أرصدة العملاء",
       "salesReport": "تقرير المبيعات",
-      "generalLedger": "دفتر الأستاذ"
+      "generalLedger": "دفتر الأستاذ",
+      "paymentVoucher": "سند صرف",
+      "salesInvoices": "فواتير المبيعات",
+      "purchaseInvoices": "فواتير المشتريات",
+      "addCustomer": "إضافة عميل",
+      "addSupplier": "إضافة مورد",
+      "addRepresentative": "إضافة مندوب",
+      "itemMovementStatement": "كشف حركة صنف",
+      "itemSales": "مبيعات الصنف",
+      "expensesReport": "تقرير المصاريف",
+      "customerStatement": "كشف حساب عميل",
+      "supplierStatement": "كشف حساب مورد",
+      "representativeStatement": "كشف حساب مندوب",
+      "itemProfits": "أرباح الأصناف",
+      "itemsExcelTransfer": "تصدير واستيراد الأصناف من Excel",
+      "customersExcelTransfer": "تصدير واستيراد العملاء من Excel"
     },
     "comingSoon": "قريبًا",
     "addFavorite": "إضافة إلى المفضلة",

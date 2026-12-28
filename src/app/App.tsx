@@ -10,10 +10,21 @@ import { getCurrentLanguage } from '../i18n'
 import { languageMeta } from '../i18n/languages'
 import { loadAntdLocale } from './locale'
 import { router } from './routes'
-import { appTheme } from './theme'
+import { themeForMode } from './theme'
+import ThemeModeProvider from './ThemeModeProvider'
+import { useThemeMode } from './theme-mode'
 
 function App() {
+  return (
+    <ThemeModeProvider>
+      <AppShell />
+    </ThemeModeProvider>
+  )
+}
+
+function AppShell() {
   const { i18n } = useTranslation()
+  const { mode } = useThemeMode()
   const language = getCurrentLanguage()
   const [antdLocale, setAntdLocale] = useState<Locale | undefined>(undefined)
 
@@ -32,7 +43,7 @@ function App() {
     <ConfigProvider
       direction={languageMeta[language].direction}
       locale={antdLocale}
-      theme={appTheme}
+      theme={themeForMode(mode)}
     >
       <RouterProvider router={router} />
     </ConfigProvider>

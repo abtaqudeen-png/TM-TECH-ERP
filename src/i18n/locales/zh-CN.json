@@ -10,7 +10,9 @@
     "expandSidebar": "展开侧边栏",
     "collapseSidebar": "折叠侧边栏",
     "notifications": "通知",
-    "noNotifications": "暂无新通知"
+    "noNotifications": "暂无新通知",
+    "switchToDark": "切换到深色模式",
+    "switchToLight": "切换到浅色模式"
   },
   "language": {
     "label": "语言",
@@ -36,7 +38,8 @@
     "shortcutGroups": {
       "operations": "业务快捷入口",
       "partiesInventory": "往来方与库存快捷入口",
-      "accountingReports": "账目与报表快捷入口"
+      "accountingReports": "账目与报表快捷入口",
+      "tools": "工具快捷方式"
     },
     "shortcuts": {
       "products": "产品",
@@ -58,7 +61,22 @@
       "profitLoss": "损益",
       "customerBalances": "客户余额",
       "salesReport": "销售报表",
-      "generalLedger": "总账"
+      "generalLedger": "总账",
+      "paymentVoucher": "付款凭证",
+      "salesInvoices": "销售发票",
+      "purchaseInvoices": "采购发票",
+      "addCustomer": "添加客户",
+      "addSupplier": "添加供应商",
+      "addRepresentative": "添加代表",
+      "itemMovementStatement": "商品变动对账单",
+      "itemSales": "商品销售",
+      "expensesReport": "费用报表",
+      "customerStatement": "客户对账单",
+      "supplierStatement": "供应商对账单",
+      "representativeStatement": "代表对账单",
+      "itemProfits": "商品利润",
+      "itemsExcelTransfer": "从 Excel 导出和导入商品",
+      "customersExcelTransfer": "从 Excel 导出和导入客户"
     },
     "comingSoon": "即将推出",
     "addFavorite": "添加到收藏",

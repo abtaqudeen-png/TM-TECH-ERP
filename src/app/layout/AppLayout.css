@@ -17,7 +17,7 @@
   gap: var(--spacing-3);
   min-height: var(--topbar-height);
   padding: var(--spacing-3) var(--spacing-4);
-  color: var(--color-surface);
+  color: var(--color-on-dark);
 }
 
 .app-brand-name {
@@ -100,6 +100,13 @@
 
 @media (max-width: 1023px) {
   .app-header-context {
+    display: none;
+  }
+}
+
+/* الهاتف: عنوان الشريط لا يلتف على أسطر بعد إضافة زر الوضع المظلم */
+@media (max-width: 640px) {
+  .app-header-title {
     display: none;
   }
 }

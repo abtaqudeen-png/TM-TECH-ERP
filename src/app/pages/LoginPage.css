@@ -13,13 +13,13 @@
   justify-content: space-between;
   gap: var(--spacing-8);
   padding: var(--spacing-10);
-  color: var(--color-surface);
+  color: var(--color-on-dark);
   background-color: var(--color-sidebar);
   background-image:
     repeating-linear-gradient(
       90deg,
       transparent 0 71px,
-      color-mix(in srgb, var(--color-surface) 5.5%, transparent) 71px 72px
+      color-mix(in srgb, var(--color-on-dark) 5.5%, transparent) 71px 72px
     ),
     linear-gradient(160deg, var(--color-sidebar) 0%, var(--color-secondary) 58%, var(--color-primary) 130%);
 }
@@ -47,7 +47,7 @@
   margin: 0;
   max-width: 34ch;
   font-size: var(--font-size-lg);
-  color: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  color: color-mix(in srgb, var(--color-on-dark) 82%, transparent);
 }
 
 /* أعمدة ميزان تجريبية هادئة ترمز للمحاسبة دون ادعاء بيانات */
@@ -57,24 +57,24 @@
   gap: var(--spacing-3);
   height: 72px;
   margin-top: var(--spacing-10);
-  border-bottom: 2px solid color-mix(in srgb, var(--color-surface) 35%, transparent);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-on-dark) 35%, transparent);
 }
 
 .login-ledger span {
   width: 34px;
   border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-  background: color-mix(in srgb, var(--color-surface) 28%, transparent);
+  background: color-mix(in srgb, var(--color-on-dark) 28%, transparent);
 }
 .login-ledger span:nth-child(1) { height: 34px; }
 .login-ledger span:nth-child(2) { height: 52px; }
-.login-ledger span:nth-child(3) { height: 42px; background: color-mix(in srgb, var(--color-surface) 45%, transparent); }
+.login-ledger span:nth-child(3) { height: 42px; background: color-mix(in srgb, var(--color-on-dark) 45%, transparent); }
 .login-ledger span:nth-child(4) { height: 64px; }
 .login-ledger span:nth-child(5) { height: 48px; }
 
 .login-version {
   margin: 0;
   font-size: 13px;
-  color: color-mix(in srgb, var(--color-surface) 62%, transparent);
+  color: color-mix(in srgb, var(--color-on-dark) 62%, transparent);
 }
 
 .login-panel {

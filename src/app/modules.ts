@@ -60,7 +60,8 @@ export function modulePath(id: string): string {
 }
 
 // اختصارات الشاشة الرئيسية: سجل مركزي قابل للتوسع
-// الاختصارات العشرون كلها داخل قائمة «المزيد» مجمعة بمجموعاتها،
+// الاختصارات الخمسة والثلاثون كلها داخل قائمة «المزيد» مجمعة بمجموعاتها،
+// منها عشرون من أزرار شاشة Tocnostan الرئيسية وخمسة عشر من قوائمها العلوية،
 // ولا قسم اختصارات مستقل في الشاشة؛ نقل اختصار بين المجموعات
 // يكون بتغيير group هنا فقط.
 // كل اختصار يفتح صفحته المؤقتة بعنوانه ووسم «قريبًا»، لأن شاشته لم تُبنَ بعد،
@@ -70,12 +71,14 @@ export type ShortcutGroup =
   | 'operations'
   | 'partiesInventory'
   | 'accountingReports'
+  | 'tools'
 
 // مجموعات الاختصارات داخل قائمة «المزيد» بترتيب عرضها
 export const shortcutGroups: ShortcutGroup[] = [
   'operations',
   'partiesInventory',
   'accountingReports',
+  'tools',
 ]
 
 export interface HomeShortcut {
@@ -94,23 +97,39 @@ export const homeShortcuts: HomeShortcut[] = [
   { id: 'salesReturn', moduleId: 'sales', group: 'operations', order: 3 },
   { id: 'purchaseReturn', moduleId: 'purchases', group: 'operations', order: 4 },
   { id: 'receiptVoucher', moduleId: 'cashBanks', group: 'operations', order: 5 },
+  { id: 'paymentVoucher', moduleId: 'cashBanks', group: 'operations', order: 6 },
+  { id: 'salesInvoices', moduleId: 'sales', group: 'operations', order: 7 },
+  { id: 'purchaseInvoices', moduleId: 'purchases', group: 'operations', order: 8 },
   // اختصارات الأطراف والمخزون
-  { id: 'products', moduleId: 'inventory', group: 'partiesInventory', order: 6 },
-  { id: 'creditCustomers', moduleId: 'customers', group: 'partiesInventory', order: 7 },
-  { id: 'suppliers', moduleId: 'customers', group: 'partiesInventory', order: 8 },
-  { id: 'representative', moduleId: 'customers', group: 'partiesInventory', order: 9 },
-  { id: 'stockBalance', moduleId: 'inventory', group: 'partiesInventory', order: 10 },
-  { id: 'stocktaking', moduleId: 'inventory', group: 'partiesInventory', order: 11 },
-  { id: 'barcodePrinting', moduleId: 'inventory', group: 'partiesInventory', order: 12 },
+  { id: 'products', moduleId: 'inventory', group: 'partiesInventory', order: 9 },
+  { id: 'creditCustomers', moduleId: 'customers', group: 'partiesInventory', order: 10 },
+  { id: 'suppliers', moduleId: 'customers', group: 'partiesInventory', order: 11 },
+  { id: 'representative', moduleId: 'customers', group: 'partiesInventory', order: 12 },
+  { id: 'stockBalance', moduleId: 'inventory', group: 'partiesInventory', order: 13 },
+  { id: 'stocktaking', moduleId: 'inventory', group: 'partiesInventory', order: 14 },
+  { id: 'barcodePrinting', moduleId: 'inventory', group: 'partiesInventory', order: 15 },
+  { id: 'addCustomer', moduleId: 'customers', group: 'partiesInventory', order: 16 },
+  { id: 'addSupplier', moduleId: 'customers', group: 'partiesInventory', order: 17 },
+  { id: 'addRepresentative', moduleId: 'customers', group: 'partiesInventory', order: 18 },
+  { id: 'itemMovementStatement', moduleId: 'inventory', group: 'partiesInventory', order: 19 },
+  { id: 'itemSales', moduleId: 'sales', group: 'partiesInventory', order: 20 },
   // اختصارات الحسابات والتقارير
-  { id: 'salaries', moduleId: 'expensesIncome', group: 'accountingReports', order: 13 },
-  { id: 'expenses', moduleId: 'expensesIncome', group: 'accountingReports', order: 14 },
-  { id: 'customerBalances', moduleId: 'customers', group: 'accountingReports', order: 15 },
-  { id: 'representativeLedger', moduleId: 'accounting', group: 'accountingReports', order: 16 },
-  { id: 'salesReport', moduleId: 'sales', group: 'accountingReports', order: 17 },
-  { id: 'purchaseReport', moduleId: 'purchases', group: 'accountingReports', order: 18 },
-  { id: 'profitLoss', moduleId: 'accounting', group: 'accountingReports', order: 19 },
-  { id: 'generalLedger', moduleId: 'accounting', group: 'accountingReports', order: 20 },
+  { id: 'salaries', moduleId: 'expensesIncome', group: 'accountingReports', order: 21 },
+  { id: 'expenses', moduleId: 'expensesIncome', group: 'accountingReports', order: 22 },
+  { id: 'customerBalances', moduleId: 'customers', group: 'accountingReports', order: 23 },
+  { id: 'representativeLedger', moduleId: 'accounting', group: 'accountingReports', order: 24 },
+  { id: 'salesReport', moduleId: 'sales', group: 'accountingReports', order: 25 },
+  { id: 'purchaseReport', moduleId: 'purchases', group: 'accountingReports', order: 26 },
+  { id: 'profitLoss', moduleId: 'accounting', group: 'accountingReports', order: 27 },
+  { id: 'generalLedger', moduleId: 'accounting', group: 'accountingReports', order: 28 },
+  { id: 'expensesReport', moduleId: 'expensesIncome', group: 'accountingReports', order: 29 },
+  { id: 'customerStatement', moduleId: 'customers', group: 'accountingReports', order: 30 },
+  { id: 'supplierStatement', moduleId: 'customers', group: 'accountingReports', order: 31 },
+  { id: 'representativeStatement', moduleId: 'accounting', group: 'accountingReports', order: 32 },
+  { id: 'itemProfits', moduleId: 'reports', group: 'accountingReports', order: 33 },
+  // اختصارات الأدوات
+  { id: 'itemsExcelTransfer', moduleId: 'inventory', group: 'tools', order: 34 },
+  { id: 'customersExcelTransfer', moduleId: 'customers', group: 'tools', order: 35 },
 ]
 
 export function findShortcut(id: string | undefined): HomeShortcut | undefined {

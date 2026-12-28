@@ -240,3 +240,74 @@ textarea {
 button {
   cursor: pointer;
 }
+
+/* =========================================
+   رموز الحركة الموحدة (المرحلة الأولى)
+   120 و180 و240ms ومنحنيان فقط دون ارتداد
+========================================= */
+:root {
+  --color-on-dark: #FFFFFF;
+  --motion-fast: 120ms;
+  --motion-base: 180ms;
+  --motion-slow: 240ms;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* الوضع المظلم: مشتق من كحلي الهوية ورماديها، والفاتح افتراضي كما هو */
+:root[data-theme='dark'] {
+  --color-background: #0B1220;
+  --color-surface: #111C30;
+  --color-surface-secondary: #1B2A44;
+  --color-border: #24344F;
+  --color-text: #E6EDF7;
+  --color-text-secondary: #A8B6C8;
+  --color-text-muted: #8496AE;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-dropdown: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.65);
+}
+
+/* انكماش ضغط الأزرار: تأكيد لمس لحظي دون إزاحة تخطيط */
+.ant-btn {
+  transition:
+    transform var(--motion-fast) var(--motion-ease-out),
+    background-color var(--motion-fast) var(--motion-ease-out),
+    border-color var(--motion-fast) var(--motion-ease-out),
+    color var(--motion-fast) var(--motion-ease-out),
+    box-shadow var(--motion-fast) var(--motion-ease-out);
+}
+
+.ant-btn:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+/* انتقال حد الحقول وحلقة التركيز لونيًا فقط */
+.ant-input,
+.ant-input-affix-wrapper,
+.ant-select-selector,
+.ant-picker {
+  transition:
+    border-color var(--motion-fast) var(--motion-ease-out),
+    box-shadow var(--motion-fast) var(--motion-ease-out),
+    background-color var(--motion-fast) var(--motion-ease-out);
+}
+
+/* تلاشٍ قصير عند انتقال الصفحات وتبديل اللغة والاتجاه */
+@keyframes app-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-page-enter {
+  animation: app-page-enter var(--motion-base) var(--motion-ease-out);
+}

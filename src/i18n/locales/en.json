@@ -10,7 +10,9 @@
     "expandSidebar": "Expand sidebar",
     "collapseSidebar": "Collapse sidebar",
     "notifications": "Notifications",
-    "noNotifications": "No new notifications"
+    "noNotifications": "No new notifications",
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
   },
   "language": {
     "label": "Language",
@@ -36,7 +38,8 @@
     "shortcutGroups": {
       "operations": "Operations Shortcuts",
       "partiesInventory": "Parties & Inventory Shortcuts",
-      "accountingReports": "Accounting & Reports Shortcuts"
+      "accountingReports": "Accounting & Reports Shortcuts",
+      "tools": "Tools shortcuts"
     },
     "shortcuts": {
       "products": "Products",
@@ -58,7 +61,22 @@
       "profitLoss": "Profit & Loss",
       "customerBalances": "Customer Balances",
       "salesReport": "Sales Report",
-      "generalLedger": "General Ledger"
+      "generalLedger": "General Ledger",
+      "paymentVoucher": "Payment voucher",
+      "salesInvoices": "Sales invoices",
+      "purchaseInvoices": "Purchase invoices",
+      "addCustomer": "Add customer",
+      "addSupplier": "Add supplier",
+      "addRepresentative": "Add representative",
+      "itemMovementStatement": "Item movement statement",
+      "itemSales": "Item sales",
+      "expensesReport": "Expenses report",
+      "customerStatement": "Customer statement",
+      "supplierStatement": "Supplier statement",
+      "representativeStatement": "Representative statement",
+      "itemProfits": "Item profits",
+      "itemsExcelTransfer": "Export and import items from Excel",
+      "customersExcelTransfer": "Export and import customers from Excel"
     },
     "comingSoon": "Coming soon",
     "addFavorite": "Add to favorites",

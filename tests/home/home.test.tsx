@@ -96,7 +96,7 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     await user.click(screen.getByRole('button', { name: 'العودة إلى الرئيسية' }))
   })
 
-  it('الاختصارات العشرون كلها في قائمة المزيد مجمعة دون قسم مستقل', async () => {
+  it('الاختصارات الخمسة والثلاثون كلها في قائمة المزيد مجمعة دون قسم مستقل', async () => {
     const user = userEvent.setup()
     function ShortcutStub() {
       const { shortcutId } = useParams()
@@ -117,15 +117,19 @@ describe('الشاشة الرئيسية والمفضلة', () => {
       expect(screen.queryByRole('button', { name: title })).not.toBeInTheDocument()
       expect(screen.queryByText(title)).not.toBeInTheDocument()
     }
-    // المجموع عشرون في السجل بمجموعاتها الثلاث
-    expect(homeShortcuts).toHaveLength(20)
-    expect(homeShortcuts.filter((s) => s.group === 'operations')).toHaveLength(5)
+    // المجموع خمسة وثلاثون في السجل بمجموعاتها الأربع:
+    // عشرون من أزرار الشاشة الرئيسية وخمسة عشر من القوائم العلوية
+    expect(homeShortcuts).toHaveLength(35)
+    expect(homeShortcuts.filter((s) => s.group === 'operations')).toHaveLength(8)
     expect(
       homeShortcuts.filter((s) => s.group === 'partiesInventory'),
-    ).toHaveLength(7)
+    ).toHaveLength(12)
     expect(
       homeShortcuts.filter((s) => s.group === 'accountingReports'),
-    ).toHaveLength(8)
+    ).toHaveLength(13)
+    expect(homeShortcuts.filter((s) => s.group === 'tools')).toHaveLength(2)
+    // لا معرف مكرر في السجل
+    expect(new Set(homeShortcuts.map((s) => s.id)).size).toBe(35)
     // كل اختصار مربوط بوحدة موجودة في السجل
     for (const shortcut of homeShortcuts) {
       expect(systemModules.some((m) => m.id === shortcut.moduleId)).toBe(true)
@@ -154,7 +158,7 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     ]) {
       expect(await screen.findByText(title)).toBeInTheDocument()
     }
-    // والاختصارات العشرون مجمعة بمجموعاتها الثلاث
+    // والاختصارات الخمسة والثلاثون مجمعة بمجموعاتها الأربع، ومنها المنسية
     for (const title of [
       'اختصارات العمليات',
       'نقطة بيع',
@@ -179,6 +183,23 @@ describe('الشاشة الرئيسية والمفضلة', () => {
       'تقرير المشتريات',
       'الأرباح والخسائر',
       'دفتر الأستاذ',
+      // الأيقونات المنسية من القوائم العلوية
+      'سند صرف',
+      'فواتير المبيعات',
+      'فواتير المشتريات',
+      'إضافة عميل',
+      'إضافة مورد',
+      'إضافة مندوب',
+      'كشف حركة صنف',
+      'مبيعات الصنف',
+      'تقرير المصاريف',
+      'كشف حساب عميل',
+      'كشف حساب مورد',
+      'كشف حساب مندوب',
+      'أرباح الأصناف',
+      'اختصارات الأدوات',
+      'تصدير واستيراد الأصناف من Excel',
+      'تصدير واستيراد العملاء من Excel',
     ]) {
       expect(await screen.findByText(title)).toBeInTheDocument()
     }
@@ -225,6 +246,31 @@ describe('الشاشة الرئيسية والمفضلة', () => {
       }),
     )
     expect(favoritesStore.list('admin')).toEqual([])
+  })
+
+  it('نجمة اختصار منسي تضيفه للمفضلة وصفحته تحمل قريبًا', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/shortcuts/:shortcutId" element={<ShortcutPage />} />
+        </Routes>
+      </MemoryRouter>,
+    )
+    await user.click(screen.getByRole('button', { name: /المزيد/ }))
+    const star = await screen.findByRole('button', {
+      name: 'إضافة إلى المفضلة: سند صرف',
+    })
+    await user.click(star)
+    expect(screen.getByText('الوحدات الرئيسية')).toBeInTheDocument()
+    expect(favoritesStore.list('admin')).toEqual(['shortcut:paymentVoucher'])
+    await user.click(screen.getByRole('button', { name: /المزيد/ }))
+    const favoriteOpen = container.querySelector('.home-favorite-open')
+    expect(favoriteOpen?.textContent).toContain('سند صرف')
+    await user.click(favoriteOpen as HTMLElement)
+    expect(await screen.findByText('سند صرف')).toBeInTheDocument()
+    expect(screen.getByText('قريبًا')).toBeInTheDocument()
   })
 
   it('إنجليزي باتجاه LTR', async () => {

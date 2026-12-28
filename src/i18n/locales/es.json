@@ -10,7 +10,9 @@
     "expandSidebar": "Expandir la barra lateral",
     "collapseSidebar": "Contraer la barra lateral",
     "notifications": "Notificaciones",
-    "noNotifications": "Sin notificaciones nuevas"
+    "noNotifications": "Sin notificaciones nuevas",
+    "switchToDark": "Cambiar al modo oscuro",
+    "switchToLight": "Cambiar al modo claro"
   },
   "language": {
     "label": "Idioma",
@@ -36,7 +38,8 @@
     "shortcutGroups": {
       "operations": "Accesos de operaciones",
       "partiesInventory": "Accesos de partes e inventario",
-      "accountingReports": "Accesos de contabilidad e informes"
+      "accountingReports": "Accesos de contabilidad e informes",
+      "tools": "Accesos de herramientas"
     },
     "shortcuts": {
       "products": "Productos",
@@ -58,7 +61,22 @@
       "profitLoss": "Ganancias y pérdidas",
       "customerBalances": "Saldos de clientes",
       "salesReport": "Informe de ventas",
-      "generalLedger": "Libro mayor"
+      "generalLedger": "Libro mayor",
+      "paymentVoucher": "Comprobante de pago",
+      "salesInvoices": "Facturas de venta",
+      "purchaseInvoices": "Facturas de compra",
+      "addCustomer": "Añadir cliente",
+      "addSupplier": "Añadir proveedor",
+      "addRepresentative": "Añadir representante",
+      "itemMovementStatement": "Extracto de movimiento de artículo",
+      "itemSales": "Ventas por artículo",
+      "expensesReport": "Informe de gastos",
+      "customerStatement": "Extracto de cuenta de cliente",
+      "supplierStatement": "Extracto de cuenta de proveedor",
+      "representativeStatement": "Extracto de cuenta de representante",
+      "itemProfits": "Beneficios por artículo",
+      "itemsExcelTransfer": "Exportar e importar artículos desde Excel",
+      "customersExcelTransfer": "Exportar e importar clientes desde Excel"
     },
     "comingSoon": "Próximamente",
     "addFavorite": "Agregar a favoritos",

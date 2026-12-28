@@ -10,7 +10,9 @@
     "expandSidebar": "Seitenleiste erweitern",
     "collapseSidebar": "Seitenleiste einklappen",
     "notifications": "Benachrichtigungen",
-    "noNotifications": "Keine neuen Benachrichtigungen"
+    "noNotifications": "Keine neuen Benachrichtigungen",
+    "switchToDark": "Zum Dunkelmodus wechseln",
+    "switchToLight": "Zum Hellmodus wechseln"
   },
   "language": {
     "label": "Sprache",
@@ -36,7 +38,8 @@
     "shortcutGroups": {
       "operations": "Vorgangs-Schnellzugriffe",
       "partiesInventory": "Partner- & Lager-Schnellzugriffe",
-      "accountingReports": "Buchhaltungs- & Berichts-Schnellzugriffe"
+      "accountingReports": "Buchhaltungs- & Berichts-Schnellzugriffe",
+      "tools": "Werkzeug-Verknüpfungen"
     },
     "shortcuts": {
       "products": "Produkte",
@@ -58,7 +61,22 @@
       "profitLoss": "Gewinn und Verlust",
       "customerBalances": "Kundensalden",
       "salesReport": "Verkaufsbericht",
-      "generalLedger": "Hauptbuch"
+      "generalLedger": "Hauptbuch",
+      "paymentVoucher": "Zahlungsbeleg",
+      "salesInvoices": "Verkaufsrechnungen",
+      "purchaseInvoices": "Einkaufsrechnungen",
+      "addCustomer": "Kunde hinzufügen",
+      "addSupplier": "Lieferant hinzufügen",
+      "addRepresentative": "Vertreter hinzufügen",
+      "itemMovementStatement": "Artikelbewegungsauszug",
+      "itemSales": "Artikelverkäufe",
+      "expensesReport": "Ausgabenbericht",
+      "customerStatement": "Kundenkontoauszug",
+      "supplierStatement": "Lieferantenkontoauszug",
+      "representativeStatement": "Vertreterkontoauszug",
+      "itemProfits": "Artikelgewinne",
+      "itemsExcelTransfer": "Artikel aus Excel exportieren und importieren",
+      "customersExcelTransfer": "Kunden aus Excel exportieren und importieren"
     },
     "comingSoon": "Demnächst",
     "addFavorite": "Zu Favoriten hinzufügen",

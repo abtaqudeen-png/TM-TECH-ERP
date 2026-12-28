@@ -10,7 +10,9 @@
     "expandSidebar": "Kenar çubuğunu genişlet",
     "collapseSidebar": "Kenar çubuğunu daralt",
     "notifications": "Bildirimler",
-    "noNotifications": "Yeni bildirim yok"
+    "noNotifications": "Yeni bildirim yok",
+    "switchToDark": "Koyu moda geç",
+    "switchToLight": "Açık moda geç"
   },
   "language": {
     "label": "Dil",
@@ -36,7 +38,8 @@
     "shortcutGroups": {
       "operations": "İşlem Kısayolları",
       "partiesInventory": "Taraf ve Stok Kısayolları",
-      "accountingReports": "Muhasebe ve Rapor Kısayolları"
+      "accountingReports": "Muhasebe ve Rapor Kısayolları",
+      "tools": "Araç kısayolları"
     },
     "shortcuts": {
       "products": "Ürünler",
@@ -58,7 +61,22 @@
       "profitLoss": "Kâr ve Zarar",
       "customerBalances": "Müşteri Bakiyeleri",
       "salesReport": "Satış Raporu",
-      "generalLedger": "Büyük Defter"
+      "generalLedger": "Büyük Defter",
+      "paymentVoucher": "Ödeme fişi",
+      "salesInvoices": "Satış faturaları",
+      "purchaseInvoices": "Alış faturaları",
+      "addCustomer": "Müşteri ekle",
+      "addSupplier": "Tedarikçi ekle",
+      "addRepresentative": "Temsilci ekle",
+      "itemMovementStatement": "Ürün hareket dökümü",
+      "itemSales": "Ürün satışları",
+      "expensesReport": "Gider raporu",
+      "customerStatement": "Müşteri hesap dökümü",
+      "supplierStatement": "Tedarikçi hesap dökümü",
+      "representativeStatement": "Temsilci hesap dökümü",
+      "itemProfits": "Ürün kârları",
+      "itemsExcelTransfer": "Ürünleri Excel'den dışa ve içe aktar",
+      "customersExcelTransfer": "Müşterileri Excel'den dışa ve içe aktar"
     },
     "comingSoon": "Yakında",
     "addFavorite": "Favorilere ekle",

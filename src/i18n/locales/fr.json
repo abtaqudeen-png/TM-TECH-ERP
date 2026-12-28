@@ -10,7 +10,9 @@
     "expandSidebar": "Développer la barre latérale",
     "collapseSidebar": "Réduire la barre latérale",
     "notifications": "Notifications",
-    "noNotifications": "Aucune nouvelle notification"
+    "noNotifications": "Aucune nouvelle notification",
+    "switchToDark": "Passer au mode sombre",
+    "switchToLight": "Passer au mode clair"
   },
   "language": {
     "label": "Langue",
@@ -36,7 +38,8 @@
     "shortcutGroups": {
       "operations": "Raccourcis des opérations",
       "partiesInventory": "Raccourcis parties et stock",
-      "accountingReports": "Raccourcis comptabilité et rapports"
+      "accountingReports": "Raccourcis comptabilité et rapports",
+      "tools": "Raccourcis des outils"
     },
     "shortcuts": {
       "products": "Produits",
@@ -58,7 +61,22 @@
       "profitLoss": "Profits et pertes",
       "customerBalances": "Soldes clients",
       "salesReport": "Rapport des ventes",
-      "generalLedger": "Grand livre"
+      "generalLedger": "Grand livre",
+      "paymentVoucher": "Bon de paiement",
+      "salesInvoices": "Factures de vente",
+      "purchaseInvoices": "Factures d'achat",
+      "addCustomer": "Ajouter un client",
+      "addSupplier": "Ajouter un fournisseur",
+      "addRepresentative": "Ajouter un représentant",
+      "itemMovementStatement": "Relevé de mouvement d'article",
+      "itemSales": "Ventes par article",
+      "expensesReport": "Rapport des dépenses",
+      "customerStatement": "Relevé de compte client",
+      "supplierStatement": "Relevé de compte fournisseur",
+      "representativeStatement": "Relevé de compte représentant",
+      "itemProfits": "Bénéfices par article",
+      "itemsExcelTransfer": "Exporter et importer les articles depuis Excel",
+      "customersExcelTransfer": "Exporter et importer les clients depuis Excel"
     },
     "comingSoon": "Bientôt",
     "addFavorite": "Ajouter aux favoris",

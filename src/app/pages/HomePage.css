@@ -160,3 +160,62 @@
   gap: var(--spacing-3);
   min-width: 180px;
 }
+
+/* حركات المرحلة الأولى: ظل البطاقة دون إزاحة، ونجمة أوضح، وظهور المفضلة */
+.home-module {
+  transition:
+    box-shadow var(--motion-base) var(--motion-ease-out),
+    border-color var(--motion-base) var(--motion-ease-out),
+    transform var(--motion-fast) var(--motion-ease-out);
+}
+
+.home-module:hover {
+  box-shadow: var(--shadow-md);
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+}
+
+.home-module:active {
+  transform: scale(0.99);
+}
+
+.home-module-star {
+  transition: transform var(--motion-fast) var(--motion-ease-out);
+}
+
+.home-module-star:active {
+  transform: scale(1.25);
+}
+
+@keyframes home-favorite-enter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.home-favorite {
+  animation: home-favorite-enter var(--motion-base) var(--motion-ease-out);
+}
+
+/* الهاتف: نص المفضلة الفارغة في سطر كامل تحت العنوان وزر المزيد،
+   فلا يلتف في عمود ضيق؛ سطح المكتب كما هو */
+@media (max-width: 640px) {
+  .home-favorites-box {
+    flex-wrap: wrap;
+    row-gap: var(--spacing-2);
+  }
+
+  .home-favorites-empty {
+    flex: 1 1 100%;
+    order: 3;
+  }
+
+  .home-favorites {
+    flex: 1 1 100%;
+    order: 3;
+  }
+}

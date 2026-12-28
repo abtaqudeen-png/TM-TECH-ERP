@@ -45,6 +45,18 @@ import {
   UndoOutlined,
   UsergroupAddOutlined,
   WalletOutlined,
+  ContainerOutlined,
+  FileExcelOutlined,
+  FormOutlined,
+  FundOutlined,
+  IdcardOutlined,
+  PieChartOutlined,
+  ProfileOutlined,
+  ReconciliationOutlined,
+  RiseOutlined,
+  SnippetsOutlined,
+  SwapOutlined,
+  UserAddOutlined,
 } from '@ant-design/icons'
 import { useTranslation } from 'react-i18next'
 import { useNavigate } from 'react-router'
@@ -102,6 +114,21 @@ const shortcutIcons: Record<string, ReactNode> = {
   customerBalances: <AccountBookOutlined />,
   salesReport: <BarChartOutlined />,
   generalLedger: <ReadOutlined />,
+  paymentVoucher: <FormOutlined />,
+  salesInvoices: <SnippetsOutlined />,
+  purchaseInvoices: <ContainerOutlined />,
+  addCustomer: <UserAddOutlined />,
+  addSupplier: <ProfileOutlined />,
+  addRepresentative: <IdcardOutlined />,
+  itemMovementStatement: <SwapOutlined />,
+  itemSales: <RiseOutlined />,
+  expensesReport: <PieChartOutlined />,
+  customerStatement: <ReconciliationOutlined />,
+  supplierStatement: <FundOutlined />,
+  representativeStatement: <BookOutlined />,
+  itemProfits: <LineChartOutlined />,
+  itemsExcelTransfer: <FileExcelOutlined />,
+  customersExcelTransfer: <FileExcelOutlined />,
 }
 
 function HomePage() {
@@ -149,7 +176,7 @@ function HomePage() {
     setFavoriteIds(favoritesStore.toggle(userId, id))
 
   // قائمة «المزيد» مجمعة بعناوين صغيرة من سجل الوحدات،
-  // ثم مجموعات الاختصارات العشرين من سجلها المركزي،
+  // ثم مجموعات الاختصارات الخمسة والثلاثين من سجلها المركزي،
   // بمجموعات Ant Design نفسها دون تغيير شكل الزر أو الشريط
   const moreModuleMenuItems: MenuProps['items'] = moreModuleSections
     .map((section) => ({

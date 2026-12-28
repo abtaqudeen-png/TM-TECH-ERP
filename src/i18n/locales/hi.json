@@ -10,7 +10,9 @@
     "expandSidebar": "साइडबार विस्तारित करें",
     "collapseSidebar": "साइडबार समेटें",
     "notifications": "सूचनाएँ",
-    "noNotifications": "कोई नई सूचना नहीं"
+    "noNotifications": "कोई नई सूचना नहीं",
+    "switchToDark": "डार्क मोड पर जाएँ",
+    "switchToLight": "लाइट मोड पर जाएँ"
   },
   "language": {
     "label": "भाषा",
@@ -36,7 +38,8 @@
     "shortcutGroups": {
       "operations": "संचालन शॉर्टकट",
       "partiesInventory": "पक्ष और स्टॉक शॉर्टकट",
-      "accountingReports": "लेखांकन और रिपोर्ट शॉर्टकट"
+      "accountingReports": "लेखांकन और रिपोर्ट शॉर्टकट",
+      "tools": "उपकरण शॉर्टकट"
     },
     "shortcuts": {
       "products": "उत्पाद",
@@ -58,7 +61,22 @@
       "profitLoss": "लाभ और हानि",
       "customerBalances": "ग्राहक शेष",
       "salesReport": "बिक्री रिपोर्ट",
-      "generalLedger": "सामान्य खाता-बही"
+      "generalLedger": "सामान्य खाता-बही",
+      "paymentVoucher": "भुगतान वाउचर",
+      "salesInvoices": "बिक्री चालान",
+      "purchaseInvoices": "खरीद चालान",
+      "addCustomer": "ग्राहक जोड़ें",
+      "addSupplier": "आपूर्तिकर्ता जोड़ें",
+      "addRepresentative": "प्रतिनिधि जोड़ें",
+      "itemMovementStatement": "वस्तु गति विवरण",
+      "itemSales": "वस्तु बिक्री",
+      "expensesReport": "व्यय रिपोर्ट",
+      "customerStatement": "ग्राहक खाता विवरण",
+      "supplierStatement": "आपूर्तिकर्ता खाता विवरण",
+      "representativeStatement": "प्रतिनिधि खाता विवरण",
+      "itemProfits": "वस्तु लाभ",
+      "itemsExcelTransfer": "Excel से वस्तुएँ निर्यात और आयात करें",
+      "customersExcelTransfer": "Excel से ग्राहक निर्यात और आयात करें"
     },
     "comingSoon": "जल्द आ रहा है",
     "addFavorite": "पसंदीदा में जोड़ें",
