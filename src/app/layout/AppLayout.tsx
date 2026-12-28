@@ -69,6 +69,14 @@ function AppLayout() {
   // التبويب النشط يظهر دائمًا في الشريط ولو لم يُحفظ بعد
   const displayedTabs = isTabbable ? openTab(tabPaths, activePath) : tabPaths
 
+  // كل صفحة تُفتح تُثبَّت في حالة التبويبات نفسها، لا تُعرض مشتقة من
+  // المسار النشط فقط؛ وإلا اختفى تبويبها فور التبديل لصفحة أخرى
+  const [syncedPath, setSyncedPath] = useState<string | null>(null)
+  if (syncedPath !== activePath) {
+    setSyncedPath(activePath)
+    if (isTabbable) setTabPaths(openTab(tabPaths, activePath))
+  }
+
   useEffect(() => {
     saveTabs(displayedTabs)
   }, [displayedTabs])

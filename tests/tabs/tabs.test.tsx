@@ -80,6 +80,91 @@ describe('تبويبات الصفحات المفتوحة', () => {
     expect(screen.queryByRole('tab', { name: /المبيعات/ })).not.toBeInTheDocument()
     expect(JSON.parse(localStorage.getItem('tm-tech-erp-open-tabs')!)).toEqual(['/'])
   })
+
+  it('التبديل مرارًا بين الرئيسية وسند قبض ونقطة بيع يبقي التبويبات الثلاثة وحالتها', async () => {
+    const user = userEvent.setup()
+    const router = createMemoryRouter(
+      [
+        {
+          path: '/',
+          element: (
+            <>
+              <AppLayout />
+              <LocationProbe />
+            </>
+          ),
+          children: [
+            { index: true, element: <div /> },
+            { path: 'modules/:moduleId', element: <div /> },
+            { path: 'shortcuts/:shortcutId', element: <div /> },
+          ],
+        },
+      ],
+      { initialEntries: ['/'] },
+    )
+    render(<RouterProvider router={router} />)
+    const tabButton = (name: RegExp) =>
+      screen.getByRole('tab', { name }).querySelector('button')!
+    const expectThreeTabs = () => {
+      expect(screen.getByRole('tab', { name: /الرئيسية/ })).toBeInTheDocument()
+      expect(screen.getByRole('tab', { name: /سند قبض/ })).toBeInTheDocument()
+      expect(screen.getByRole('tab', { name: /نقطة بيع/ })).toBeInTheDocument()
+      expect(screen.getAllByRole('tab')).toHaveLength(3)
+    }
+
+    // فتح سند قبض من بحث الرئيسية، وترك نص في مربع البحث حالةً للصفحة
+    const search = await screen.findByPlaceholderText('ابحث عن شاشة أو وحدة…')
+    await user.type(search, 'سند قبض')
+    await user.click(await screen.findByRole('option', { name: /سند قبض/ }))
+    expect(screen.getByText('المسار:/shortcuts/receiptVoucher')).toBeInTheDocument()
+
+    // الرجوع للرئيسية لا يخفي تبويب سند قبض، وحالة البحث باقية
+    await user.click(tabButton(/الرئيسية/))
+    expect(screen.getByText('المسار:/')).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: /سند قبض/ })).toBeInTheDocument()
+    // ترك نص في بحث الرئيسية حالةً للصفحة، والتبديل لا يضيّعه
+    await user.type(
+      screen.getByPlaceholderText('ابحث عن شاشة أو وحدة…'),
+      'حالة محفوظة',
+    )
+    await user.click(tabButton(/سند قبض/))
+    await user.click(tabButton(/الرئيسية/))
+    expect(screen.getByPlaceholderText('ابحث عن شاشة أو وحدة…')).toHaveValue(
+      'حالة محفوظة',
+    )
+
+    // فتح نقطة بيع بـ F1 لا يخفي سند قبض
+    await user.keyboard('{F1}')
+    expect(screen.getByText('المسار:/shortcuts/pointOfSale')).toBeInTheDocument()
+    expectThreeTabs()
+
+    // تبديل متكرر بين الثلاثة وبقاؤها كلها وحفظها محليًا
+    for (const [name, path] of [
+      [/سند قبض/, '/shortcuts/receiptVoucher'],
+      [/الرئيسية/, '/'],
+      [/نقطة بيع/, '/shortcuts/pointOfSale'],
+      [/سند قبض/, '/shortcuts/receiptVoucher'],
+      [/الرئيسية/, '/'],
+    ] as const) {
+      await user.click(tabButton(name))
+      expect(screen.getByText(`المسار:${path}`)).toBeInTheDocument()
+      expectThreeTabs()
+    }
+    expect(JSON.parse(localStorage.getItem('tm-tech-erp-open-tabs')!)).toEqual([
+      '/',
+      '/shortcuts/receiptVoucher',
+      '/shortcuts/pointOfSale',
+    ])
+    expect(screen.getByPlaceholderText('ابحث عن شاشة أو وحدة…')).toHaveValue(
+      'حالة محفوظة',
+    )
+
+    // إغلاق سند قبض بـ × يبقي الرئيسية ونقطة بيع
+    await user.click(screen.getByRole('button', { name: /إغلاق الصفحة: سند قبض/ }))
+    expect(screen.queryByRole('tab', { name: /سند قبض/ })).not.toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: /الرئيسية/ })).toBeInTheDocument()
+    expect(screen.getByRole('tab', { name: /نقطة بيع/ })).toBeInTheDocument()
+  })
 })
 
 describe('البحث الظاهر في الرئيسية', () => {
