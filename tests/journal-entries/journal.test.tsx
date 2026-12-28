@@ -13,8 +13,13 @@ import {
   copyEntry,
   correctiveEntry,
   emptyLine,
+  emptyLines,
   entryTotals,
+  isEmptyLine,
+  MIN_EDITOR_LINES,
   newEntry,
+  padEntryLines,
+  stripEmptyLines,
   reverseEntry,
   searchEntries,
   validateEntry,
@@ -47,6 +52,38 @@ describe('منطق القيود اليومية', () => {
     expect(validateEntry(entry, initialEntries, true)).toContain(
       'journal.errors.unbalanced',
     )
+  })
+
+  it('قيد جديد بعشرة أسطر فارغة، والفارغة لا تمنع الحفظ أو الترحيل ولا تُحفظ', () => {
+    const fresh = newEntry(initialEntries, 'file-general')
+    expect(fresh.lines).toHaveLength(MIN_EDITOR_LINES)
+    expect(fresh.lines.every(isEmptyLine)).toBe(true)
+
+    const entry = balancedEntry()
+    entry.lines = [...entry.lines, ...emptyLines(8)]
+    expect(entryTotals(entry)).toMatchObject({ debit: 500, credit: 500, balanced: true })
+    // لا أخطاء لحفظ المسودة ولا للترحيل رغم الأسطر الفارغة الثمانية
+    expect(validateEntry(entry, initialEntries, false)).toEqual([])
+    expect(validateEntry(entry, initialEntries, true)).toEqual([])
+    // نسخة الحفظ سطران ممتلئان فقط
+    const saved = stripEmptyLines(entry)
+    expect(saved.lines).toHaveLength(2)
+    expect(saved.lines.every((l) => !isEmptyLine(l))).toBe(true)
+    // إعادة فتح المسودة تكمّلها لعشرة أسطر في المحرر
+    expect(padEntryLines(saved).lines).toHaveLength(MIN_EDITOR_LINES)
+  })
+
+  it('سطر ممتلئ جزئيًا يبقى خاضعًا للتحقق ولا يُتجاهل كالفارغ', () => {
+    const entry = balancedEntry()
+    entry.lines = [
+      ...entry.lines,
+      { ...emptyLine(), invoiceNo: 'INV-1' },
+      ...emptyLines(7),
+    ]
+    const errors = validateEntry(entry, initialEntries, true)
+    expect(errors).toContain('journal.errors.lineAccount')
+    expect(errors).toContain('journal.errors.lineZero')
+    expect(stripEmptyLines(entry).lines).toHaveLength(3)
   })
 
   it('ضوابط: حساب أب، سطر مدين ودائن، تكرار، فترة مقفلة، رقم مكرر', () => {
@@ -143,6 +180,36 @@ describe('واجهة القيود اليومية', () => {
     expect(
       await screen.findByText('القيد غير متوازن ولا يمكن ترحيله'),
     ).toBeInTheDocument()
+  })
+
+  it('قيد جديد يفتح بعشرة أسطر فارغة وزر إضافة سطر يزيدها', async () => {
+    const user = userEvent.setup()
+    const { container } = renderPage()
+    await user.click(screen.getByRole('button', { name: /قيد جديد/ }))
+    expect(await screen.findByText('حركات القيد')).toBeInTheDocument()
+    const rows = () =>
+      container.querySelectorAll('.journal-lines-table tbody tr')
+    expect(rows()).toHaveLength(MIN_EDITOR_LINES)
+    await user.click(screen.getByRole('button', { name: /إضافة سطر/ }))
+    expect(rows()).toHaveLength(MIN_EDITOR_LINES + 1)
+  })
+
+  it('تعديل مسودة قائمة يفتح بأسطرها مكمّلة لعشرة وحفظها لا يحفظ الفارغة', async () => {
+    const user = userEvent.setup()
+    const { container } = renderPage()
+    await user.click(screen.getByText('JV-1003'))
+    expect(await screen.findByText('حركات القيد')).toBeInTheDocument()
+    expect(
+      container.querySelectorAll('.journal-lines-table tbody tr'),
+    ).toHaveLength(MIN_EDITOR_LINES)
+    await user.click(screen.getByRole('button', { name: 'حفظ كمسودة' }))
+    expect(await screen.findByText(/حُفظ القيد كمسودة/)).toBeInTheDocument()
+    // معاينة الطباعة تعرض السطرين المحفوظين فقط دون الأسطر الفارغة
+    await user.click(screen.getByRole('button', { name: /طباعة ومعاينة/ }))
+    const dialog = await screen.findByRole('dialog')
+    expect(
+      dialog.querySelectorAll('.journal-lines-table tbody tr'),
+    ).toHaveLength(2)
   })
 
   it('فتح قيد مرحّل: لا تعديل مباشر وخيارا العكسي والتصحيحي ظاهران', async () => {

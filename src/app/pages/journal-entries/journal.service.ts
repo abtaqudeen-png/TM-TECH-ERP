@@ -28,6 +28,52 @@ export function emptyLine(): JournalLine {
   }
 }
 
+// المحرر يفتح دائمًا بعشرة أسطر على الأقل حتى يملأ المحاسب دون ضغط زر كل مرة
+export const MIN_EDITOR_LINES = 10
+
+export function emptyLines(count: number): JournalLine[] {
+  return Array.from({ length: count }, () => emptyLine())
+}
+
+// السطر الفارغ تمامًا: لا حساب ولا مبلغ ولا أي تفصيل آخر؛ يُتجاهل ولا يُحفظ
+export function isEmptyLine(line: JournalLine): boolean {
+  return (
+    !line.accountId &&
+    !line.description.trim() &&
+    !line.debit &&
+    !line.credit &&
+    !line.customerId &&
+    !line.supplierId &&
+    !line.representativeId &&
+    !line.branchId &&
+    !line.costCenterId &&
+    !line.projectId &&
+    !line.invoiceNo.trim() &&
+    !line.paymentMethod &&
+    !line.reference.trim() &&
+    !line.notes.trim() &&
+    line.partyIds.length === 0
+  )
+}
+
+export function filledLines(lines: JournalLine[]): JournalLine[] {
+  return lines.filter((line) => !isEmptyLine(line))
+}
+
+// نسخة الحفظ والترحيل: الأسطر الممتلئة فقط، دون الأسطر الفارغة الجاهزة للملء
+export function stripEmptyLines(entry: JournalEntry): JournalEntry {
+  return { ...entry, lines: filledLines(entry.lines) }
+}
+
+// نسخة المحرر: الأسطر المحفوظة مضافًا إليها أسطر فارغة حتى الحد الأدنى
+export function padEntryLines(entry: JournalEntry): JournalEntry {
+  if (entry.lines.length >= MIN_EDITOR_LINES) return entry
+  return {
+    ...entry,
+    lines: [...entry.lines, ...emptyLines(MIN_EDITOR_LINES - entry.lines.length)],
+  }
+}
+
 export function todayIso(): string {
   return new Date().toISOString().slice(0, 10)
 }
@@ -51,7 +97,7 @@ export function newEntry(entries: JournalEntry[], fileId: string): JournalEntry 
     reference: '',
     attachments: [],
     status: 'draft',
-    lines: [emptyLine(), emptyLine()],
+    lines: emptyLines(MIN_EDITOR_LINES),
     audit: [
       { id: nextId('audit'), action: 'created', userKey: 'home.userName', at: new Date().toISOString() },
     ],
@@ -111,9 +157,8 @@ export function validateEntry(
   ) {
     errors.add('journal.errors.duplicateNumber')
   }
-  const filled = entry.lines.filter(
-    (l) => l.accountId || l.debit > 0 || l.credit > 0 || l.description.trim(),
-  )
+  // الأسطر الفارغة تمامًا خارج التحقق، والممتلئة جزئيًا تبقى خاضعة له
+  const filled = filledLines(entry.lines)
   if (filled.length < 2) errors.add('journal.errors.tooFewLines')
   const seen = new Set<string>()
   for (const l of filled) {
@@ -166,9 +211,9 @@ export function copyEntry(entry: JournalEntry, entries: JournalEntry[]): Journal
     reversalOf: undefined,
     correctedFrom: undefined,
     audit: [],
-    lines: entry.lines.map((l) => ({ ...l, id: nextId('line') })),
+    lines: filledLines(entry.lines).map((l) => ({ ...l, id: nextId('line') })),
   }
-  return withAudit(copy, 'copied')
+  return padEntryLines(withAudit(copy, 'copied'))
 }
 
 // القيد العكسي: مسودة جديدة بقلب المدين والدائن، تُراجع ثم تُرحَّل
@@ -183,14 +228,14 @@ export function reverseEntry(entry: JournalEntry, entries: JournalEntry[]): Jour
     reversalOf: entry.id,
     correctedFrom: undefined,
     audit: [],
-    lines: entry.lines.map((l) => ({
+    lines: filledLines(entry.lines).map((l) => ({
       ...l,
       id: nextId('line'),
       debit: l.credit,
       credit: l.debit,
     })),
   }
-  return withAudit(reversed, 'reversed')
+  return padEntryLines(withAudit(reversed, 'reversed'))
 }
 
 // القيد التصحيحي: نسخة تسوية من المرحّل تُعدَّل ثم تُرحَّل، دون لمس الأصل
@@ -205,9 +250,9 @@ export function correctiveEntry(entry: JournalEntry, entries: JournalEntry[]): J
     correctedFrom: entry.id,
     reversalOf: undefined,
     audit: [],
-    lines: entry.lines.map((l) => ({ ...l, id: nextId('line') })),
+    lines: filledLines(entry.lines).map((l) => ({ ...l, id: nextId('line') })),
   }
-  return withAudit(corrective, 'corrected')
+  return padEntryLines(withAudit(corrective, 'corrected'))
 }
 
 export interface EntrySearchContext {

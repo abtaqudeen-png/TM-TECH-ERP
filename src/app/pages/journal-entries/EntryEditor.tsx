@@ -28,7 +28,13 @@ import {
 } from './journal.mock'
 import { columnDef } from './journal.columns'
 import type { ColumnPreference, JournalColumnId } from './journal.columns'
-import { emptyLine, entryTotals, periodForDate } from './journal.service'
+import {
+  emptyLine,
+  emptyLines,
+  entryTotals,
+  MIN_EDITOR_LINES,
+  periodForDate,
+} from './journal.service'
 import { displayText, fileTitle } from './journal.helpers'
 import type { ValidationError } from './journal.service'
 import type {
@@ -78,8 +84,16 @@ function EntryEditor(props: Props) {
     })
 
   const addLine = () => patch({ lines: [...entry.lines, emptyLine()] })
-  const removeLine = (id: string) =>
-    patch({ lines: entry.lines.filter((l) => l.id !== id) })
+  const removeLine = (id: string) => {
+    const remaining = entry.lines.filter((l) => l.id !== id)
+    // المحرر لا ينقص عن عشرة أسطر؛ إفراغ الكل يعيد عشرة فارغة جاهزة
+    patch({
+      lines:
+        remaining.length >= MIN_EDITOR_LINES
+          ? remaining
+          : [...remaining, ...emptyLines(MIN_EDITOR_LINES - remaining.length)],
+    })
+  }
   const moveLine = (index: number, delta: number) => {
     const lines = [...entry.lines]
     const target = index + delta
@@ -458,7 +472,7 @@ function EntryEditor(props: Props) {
                         danger
                         aria-label={t('journal.deleteLine')}
                         icon={<DeleteOutlined />}
-                        disabled={readOnly || entry.lines.length <= 2}
+                        disabled={readOnly}
                         onClick={() => removeLine(line.id)}
                       />
                     </Space>

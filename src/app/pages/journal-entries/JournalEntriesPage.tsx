@@ -43,10 +43,13 @@ import {
   entryTotals,
   fileEntries,
   fileTotals,
+  isEmptyLine,
   newEntry,
   nextId,
+  padEntryLines,
   reverseEntry,
   searchEntries,
+  stripEmptyLines,
   validateEntry,
   withAudit,
 } from './journal.service'
@@ -128,7 +131,9 @@ function JournalEntriesPage() {
 
   const openExisting = (entry: JournalEntry) => {
     setErrors([])
-    setEditing(structuredClone(entry))
+    // المسودة تُفتح بأسطرها مضافًا إليها فارغة حتى عشرة، والمرحّل كما هو للقراءة
+    const clone = structuredClone(entry)
+    setEditing(entry.status === 'draft' ? padEntryLines(clone) : clone)
   }
 
   const saveDraft = () => {
@@ -139,9 +144,13 @@ function JournalEntriesPage() {
       setErrors(blocking)
       return
     }
-    const saved = withAudit({ ...editing, status: 'draft' }, 'updated')
+    // تُحفظ الأسطر الممتلئة فقط، ويبقى المحرر بعشرة أسطر جاهزة للإضافة
+    const saved = withAudit(
+      { ...stripEmptyLines(editing), status: 'draft' },
+      'updated',
+    )
     upsert(saved)
-    setEditing(saved)
+    setEditing(padEntryLines(saved))
     setErrors(validation)
     messageApi.success(t('journal.savedDraft'))
   }
@@ -158,7 +167,10 @@ function JournalEntriesPage() {
       setErrors(validation)
       return
     }
-    const posted = withAudit({ ...editing, status: 'posted' }, 'posted')
+    const posted = withAudit(
+      { ...stripEmptyLines(editing), status: 'posted' },
+      'posted',
+    )
     upsert(posted)
     setEditing(posted)
     setErrors([])
@@ -177,7 +189,10 @@ function JournalEntriesPage() {
       okButtonProps: { danger: true },
       cancelText: t('common.cancel'),
       onOk: () => {
-        const cancelled = withAudit({ ...entry, status: 'cancelled' }, 'cancelled')
+        const cancelled = withAudit(
+          { ...stripEmptyLines(entry), status: 'cancelled' },
+          'cancelled',
+        )
         upsert(cancelled)
         if (editing?.id === entry.id) setEditing(cancelled)
       },
@@ -191,7 +206,8 @@ function JournalEntriesPage() {
         : kind === 'reverse'
           ? reverseEntry(entry, entries)
           : correctiveEntry(entry, entries)
-    upsert(derived)
+    // المشتق يُحفظ بأسطره الممتلئة فقط ويُفتح في المحرر مكمّلًا لعشرة
+    upsert(stripEmptyLines(derived))
     setErrors([])
     setEditing(derived)
   }
@@ -755,7 +771,7 @@ function PrintPreview({
             </tr>
           </thead>
           <tbody>
-            {entry.lines.map((line) => (
+            {entry.lines.filter((line) => !isEmptyLine(line)).map((line) => (
               <tr key={line.id}>
                 <td>{line.accountId ? accountLabel(t, line.accountId) : '—'}</td>
                 <td>{displayText(t, line.description)}</td>
