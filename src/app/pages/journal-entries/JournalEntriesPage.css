@@ -150,3 +150,5 @@
 .journal-grid {
   margin-bottom: 12px;
 }
+
+.journal-form-error { color: var(--ant-color-error, #cf1322); margin: 0; }

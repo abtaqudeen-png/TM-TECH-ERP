@@ -418,6 +418,36 @@
       "duplicateLine": "存在重复行",
       "unbalanced": "凭证未平衡，不能过账",
       "duplicateNumber": "凭证号已被使用"
+    },
+    "periodFrom": "开始日期",
+    "periodTo": "结束日期",
+    "filePeriod": "文件期间",
+    "linkedAccount": "关联账户",
+    "selectLinkedAccount": "选择关联账户",
+    "accountRequired": "请选择与文件关联的账户",
+    "periodInvalid": "期间无效：开始日期晚于结束日期",
+    "outsidePeriod": "超出文件期间",
+    "editFile": "编辑文件",
+    "saveFile": "保存文件",
+    "searchFilesPlaceholder": "按文件编号、名称或关联账户搜索…",
+    "source": "来源",
+    "movementsCount": "流水数",
+    "optionalFile": "日记文件（可选）",
+    "resetDemo": "重置演示数据",
+    "resetDemoConfirmTitle": "重置演示数据？",
+    "resetDemoConfirmBody": "文件和凭证将恢复默认演示数据，您在此浏览器保存的演示录入将被删除。",
+    "demoStorageHint": "后端接入前保存在此浏览器的演示存储，不是会计数据库",
+    "fileMovementsHint": "文件汇总其凭证、发票和单据，并显示来源",
+    "sourceTypes": {
+      "journal": "日记凭证",
+      "salesInvoice": "销售发票",
+      "purchaseInvoice": "采购发票",
+      "voucher": "单据",
+      "other": "其他"
+    },
+    "mockMovements": {
+      "salesInvoiceNoor": "向 Al Noor 的赊销发票",
+      "purchaseInvoiceAtlas": "Atlas 供应商采购发票"
     }
   }
 }

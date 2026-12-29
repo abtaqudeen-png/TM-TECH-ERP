@@ -43,7 +43,55 @@ export interface JournalFile {
   title?: string
   partyType: JournalPartyType
   partyId?: string
+  // فترة نشاط الملف من تاريخ إلى تاريخ يحددها المستخدم عند الإنشاء
+  periodFrom?: string
+  periodTo?: string
+  // الحساب المرتبط بالملف من دليل الحسابات، ويجمع الملف قيوده وحركاته
+  accountId?: string
   createdAt: string
+}
+
+// مصدر حركة الملف: الملف ليس خاصًا بالقيود اليومية،
+// فعند بناء صفحة الفواتير لاحقًا تُدخل الفاتورة اسم الملف أو رقمه
+// فتظهر هنا كحركة له وعليه دون تغيير نموذج الملف
+export type FileMovementSource =
+  | 'journal'
+  | 'salesInvoice'
+  | 'purchaseInvoice'
+  | 'voucher'
+  | 'other'
+
+// حركة خارجية على ملف مصدرها شاشة أخرى (فاتورة أو سند...)،
+// بينما حركات القيود اليومية تُشتق من القيود نفسها
+export interface FileMovement {
+  id: string
+  fileId: string
+  sourceType: Exclude<FileMovementSource, 'journal'>
+  sourceNumber: string
+  date: string
+  description: string
+  reference: string
+  accountId?: string
+  debit: number
+  credit: number
+  status: JournalEntryStatus
+}
+
+// عرض موحد لحركة داخل ملف مهما كان مصدرها
+export interface LedgerMovement {
+  id: string
+  fileId: string
+  sourceType: FileMovementSource
+  sourceNumber: string
+  date: string
+  description: string
+  reference: string
+  accountId?: string
+  debit: number
+  credit: number
+  status: JournalEntryStatus
+  // القيد اليومي الأصلي إن كان المصدر قيدًا، ليُفتح ويُعدَّل من الملف نفسه
+  entry?: JournalEntry
 }
 
 export interface JournalLine {
@@ -86,7 +134,8 @@ export interface AuditRecord {
 export interface JournalEntry {
   id: string
   number: string
-  fileId: string
+  // ربط القيد بملف اختياري: يختاره المستخدم من قائمة منسدلة أو يتركه بلا ملف
+  fileId?: string
   date: string
   type: JournalEntryType
   description: string

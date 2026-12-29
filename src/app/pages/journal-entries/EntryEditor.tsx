@@ -34,6 +34,7 @@ import {
   emptyLines,
   entryTotals,
   MIN_EDITOR_LINES,
+  movementOutsidePeriod,
   periodForDate,
 } from './journal.service'
 import { displayText, fileTitle } from './journal.helpers'
@@ -260,6 +261,15 @@ function EntryEditor(props: Props) {
       {entry.status === 'cancelled' && (
         <AppAlert type="error" message={t('journal.cancelledReadOnly')} />
       )}
+      {(() => {
+        const file = files.find((f) => f.id === entry.fileId)
+        return file && movementOutsidePeriod(file, entry.date) ? (
+          <AppAlert
+            type="warning"
+            message={`${t('journal.outsidePeriod')}: ${file.periodFrom} ← ${file.periodTo}`}
+          />
+        ) : null
+      })()}
       {props.errors.length > 0 && (
         <AppAlert
           type="error"
@@ -294,16 +304,23 @@ function EntryEditor(props: Props) {
             />
           </label>
           <label>
-            {t('journal.file')}
+            {t('journal.optionalFile')}
             <AppSelect
+              aria-label={t('journal.optionalFile')}
               value={entry.fileId}
               disabled={readOnly}
+              allowClear
+              showSearch
+              optionFilterProp="label"
+              placeholder={t('journal.optional')}
               style={{ width: '100%' }}
               options={files.map((f) => ({
                 value: f.id,
                 label: `${f.code} — ${fileTitle(t, f)}`,
               }))}
-              onChange={(value) => patch({ fileId: value as string })}
+              onChange={(value) =>
+                patch({ fileId: value as string | undefined })
+              }
             />
           </label>
           <label>

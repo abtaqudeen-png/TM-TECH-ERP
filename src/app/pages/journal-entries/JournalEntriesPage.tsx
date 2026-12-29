@@ -1,6 +1,6 @@
 // شاشة القيود اليومية: قائمة قيود وملفات مستمرة ومحرر قيد متوازن
 // واجهات تفاعلية فقط ببيانات وهمية معزولة حتى ربط المحرك المحاسبي
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   DownloadOutlined,
   MoreOutlined,
@@ -24,12 +24,12 @@ import { currentContext } from '../../modules'
 import { formatNumber } from '../../../i18n/format'
 import EntryEditor from './EntryEditor'
 import { accountLabel, displayText, fileTitle } from './journal.helpers'
+import { chartAccounts, journalParties } from './journal.mock'
 import {
-  chartAccounts,
-  initialEntries,
-  initialFiles,
-  journalParties,
-} from './journal.mock'
+  loadJournalData,
+  resetJournalData,
+  saveJournalData,
+} from './journal.storage'
 import {
   loadColumnPreferences,
   saveColumnPreferences,
@@ -41,20 +41,24 @@ import {
   draftBlockingErrors,
   entriesToCsv,
   entryTotals,
-  fileEntries,
+  fileMovements,
   fileTotals,
+  movementOutsidePeriod,
   isEmptyLine,
   newEntry,
   nextId,
   padEntryLines,
   reverseEntry,
   searchEntries,
+  searchFiles,
+  validFilePeriod,
   stripEmptyLines,
   validateEntry,
   withAudit,
 } from './journal.service'
 import type { ValidationError } from './journal.service'
 import type {
+  FileMovement,
   JournalEntry,
   JournalEntryStatus,
   JournalEntryType,
@@ -68,8 +72,16 @@ type ViewTab = 'entries' | 'files'
 
 function JournalEntriesPage() {
   const { t } = useTranslation()
-  const [entries, setEntries] = useState<JournalEntry[]>(initialEntries)
-  const [files, setFiles] = useState<JournalFile[]>(initialFiles)
+  // حفظ تجريبي محلي: الملفات والقيود المدخلة تبقى بعد الإغلاق والرجوع
+  const [initialData] = useState(loadJournalData)
+  const [entries, setEntries] = useState<JournalEntry[]>(initialData.entries)
+  const [files, setFiles] = useState<JournalFile[]>(initialData.files)
+  const [movements, setMovements] = useState<FileMovement[]>(
+    initialData.movements,
+  )
+  useEffect(() => {
+    saveJournalData({ files, entries, movements })
+  }, [files, entries, movements])
   const [tab, setTab] = useState<ViewTab>('entries')
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<JournalEntryStatus | undefined>()
@@ -86,9 +98,15 @@ function JournalEntriesPage() {
   })
   const [printEntry, setPrintEntry] = useState<JournalEntry | undefined>()
   const [newFileOpen, setNewFileOpen] = useState(false)
+  const [editingFileId, setEditingFileId] = useState<string | undefined>()
   const [newFileTitle, setNewFileTitle] = useState('')
   const [newFilePartyType, setNewFilePartyType] = useState<JournalPartyType>('general')
   const [newFilePartyId, setNewFilePartyId] = useState<string | undefined>()
+  const [newFilePeriodFrom, setNewFilePeriodFrom] = useState('')
+  const [newFilePeriodTo, setNewFilePeriodTo] = useState('')
+  const [newFileAccountId, setNewFileAccountId] = useState<string | undefined>()
+  const [fileFormError, setFileFormError] = useState('')
+  const [fileQuery, setFileQuery] = useState('')
   const [isFavorite, setIsFavorite] = useState(() =>
     favoritesStore.isFavorite(currentContext.userId, 'journalEntries'),
   )
@@ -101,6 +119,20 @@ function JournalEntriesPage() {
       text: (value: string) => displayText(t, value),
     }),
     [t],
+  )
+
+  const partyLabel = (file: JournalFile) => {
+    if (file.partyType === 'account' && file.partyId) {
+      return accountLabel(t, file.partyId)
+    }
+    const party = journalParties.find((p) => p.id === file.partyId)
+    return party ? t(party.nameKey) : ''
+  }
+
+  const filteredFiles = useMemo(
+    () => searchFiles(files, fileQuery, { ...ctx, partyLabel }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [files, fileQuery, ctx, t],
   )
 
   const filtered = useMemo(() => {
@@ -126,7 +158,8 @@ function JournalEntriesPage() {
 
   const openNew = (fileId?: string) => {
     setErrors([])
-    setEditing(newEntry(entries, fileId ?? selectedFileId ?? files[0].id))
+    // ربط القيد الجديد بملف اختياري من القائمة المنسدلة في المحرر
+    setEditing(newEntry(entries, fileId ?? selectedFileId))
   }
 
   const openExisting = (entry: JournalEntry) => {
@@ -238,23 +271,107 @@ function JournalEntriesPage() {
     URL.revokeObjectURL(url)
   }
 
-  const createFile = () => {
-    const file: JournalFile = {
-      id: nextId('file'),
-      code: `F-${String(files.length + 1).padStart(3, '0')}`,
-      title: newFileTitle.trim() || undefined,
-      titleKey: newFileTitle.trim() ? undefined : 'journal.files.general',
-      partyType: newFilePartyType,
-      partyId: newFilePartyId,
-      createdAt: new Date().toISOString().slice(0, 10),
-    }
-    setFiles((prev) => [...prev, file])
-    setNewFileOpen(false)
+  const monthPeriod = () => {
+    const now = new Date()
+    const from = new Date(now.getFullYear(), now.getMonth(), 1)
+    const to = new Date(now.getFullYear(), now.getMonth() + 1, 0)
+    const iso = (d: Date) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    return { from: iso(from), to: iso(to) }
+  }
+
+  const openNewFile = () => {
+    const period = monthPeriod()
+    setEditingFileId(undefined)
     setNewFileTitle('')
     setNewFilePartyType('general')
     setNewFilePartyId(undefined)
-    setSelectedFileId(file.id)
+    setNewFilePeriodFrom(period.from)
+    setNewFilePeriodTo(period.to)
+    setNewFileAccountId(undefined)
+    setFileFormError('')
+    setNewFileOpen(true)
+  }
+
+  const openEditFile = (file: JournalFile) => {
+    setEditingFileId(file.id)
+    setNewFileTitle(file.title ?? '')
+    setNewFilePartyType(file.partyType)
+    setNewFilePartyId(file.partyId)
+    setNewFilePeriodFrom(file.periodFrom ?? monthPeriod().from)
+    setNewFilePeriodTo(file.periodTo ?? monthPeriod().to)
+    setNewFileAccountId(file.accountId)
+    setFileFormError('')
+    setNewFileOpen(true)
+  }
+
+  const saveFile = () => {
+    if (!validFilePeriod(newFilePeriodFrom, newFilePeriodTo)) {
+      setFileFormError(t('journal.periodInvalid'))
+      return
+    }
+    if (!newFileAccountId) {
+      setFileFormError(t('journal.accountRequired'))
+      return
+    }
+    if (editingFileId) {
+      setFiles((prev) =>
+        prev.map((file) =>
+          file.id === editingFileId
+            ? {
+                ...file,
+                title: newFileTitle.trim() || file.title,
+                titleKey: newFileTitle.trim() ? undefined : file.titleKey,
+                partyType: newFilePartyType,
+                partyId: newFilePartyId,
+                periodFrom: newFilePeriodFrom,
+                periodTo: newFilePeriodTo,
+                accountId: newFileAccountId,
+              }
+            : file,
+        ),
+      )
+      setSelectedFileId(editingFileId)
+    } else {
+      const maxCode = files.reduce(
+        (acc, f) => Math.max(acc, Number(f.code.replace(/\D/g, '')) || 0),
+        0,
+      )
+      const file: JournalFile = {
+        id: nextId('file'),
+        code: `F-${String(maxCode + 1).padStart(3, '0')}`,
+        title: newFileTitle.trim() || undefined,
+        titleKey: newFileTitle.trim() ? undefined : 'journal.files.general',
+        partyType: newFilePartyType,
+        partyId: newFilePartyId,
+        periodFrom: newFilePeriodFrom,
+        periodTo: newFilePeriodTo,
+        accountId: newFileAccountId,
+        createdAt: new Date().toISOString().slice(0, 10),
+      }
+      setFiles((prev) => [...prev, file])
+      setSelectedFileId(file.id)
+    }
+    setNewFileOpen(false)
     setTab('files')
+  }
+
+  const resetDemo = () => {
+    Modal.confirm({
+      title: t('journal.resetDemoConfirmTitle'),
+      content: t('journal.resetDemoConfirmBody'),
+      okText: t('journal.resetDemo'),
+      okButtonProps: { danger: true },
+      cancelText: t('common.cancel'),
+      onOk: () => {
+        const data = resetJournalData()
+        setFiles(data.files)
+        setEntries(data.entries)
+        setMovements(data.movements)
+        setSelectedFileId(undefined)
+        setEditing(undefined)
+      },
+    })
   }
 
   const statusTag = (status: JournalEntryStatus) => (
@@ -344,56 +461,65 @@ function JournalEntriesPage() {
   ]
 
   const fileColumns: AppTableColumns<JournalFile> = [
-    { title: t('journal.fileCode'), dataIndex: 'code', key: 'code' },
+    { title: t('journal.fileCode'), dataIndex: 'code', key: 'code', width: 80 },
     {
       title: t('journal.fileTitle'),
       key: 'title',
       render: (_, file) => fileTitle(t, file),
     },
     {
-      title: t('journal.partyType'),
-      key: 'partyType',
-      render: (_, file) => t(`journal.partyTypes.${file.partyType}`),
-    },
-    {
       title: t('journal.party'),
       key: 'party',
-      render: (_, file) => {
-        if (file.partyType === 'account' && file.partyId) {
-          return accountLabel(t, file.partyId)
-        }
-        const party = journalParties.find((p) => p.id === file.partyId)
-        return party ? t(party.nameKey) : '—'
-      },
+      render: (_, file) => partyLabel(file) || '—',
     },
     {
-      title: t('journal.entriesCount'),
+      title: t('journal.filePeriod'),
+      key: 'period',
+      render: (_, file) =>
+        file.periodFrom && file.periodTo
+          ? `${file.periodFrom} ← ${file.periodTo}`
+          : '—',
+    },
+    {
+      title: t('journal.linkedAccount'),
+      key: 'account',
+      render: (_, file) =>
+        file.accountId ? accountLabel(t, file.accountId) : '—',
+    },
+    {
+      title: t('journal.movementsCount'),
       key: 'count',
-      render: (_, file) => formatNumber(fileEntries(entries, file.id).length),
+      render: (_, file) =>
+        formatNumber(fileMovements(entries, movements, file.id).length),
     },
     {
       title: t('journal.totalDebit'),
       key: 'debit',
-      render: (_, file) => formatNumber(fileTotals(entries, file.id).debit),
+      render: (_, file) => formatNumber(fileTotals(entries, file.id, movements).debit),
     },
     {
       title: t('journal.totalCredit'),
       key: 'credit',
-      render: (_, file) => formatNumber(fileTotals(entries, file.id).credit),
+      render: (_, file) => formatNumber(fileTotals(entries, file.id, movements).credit),
     },
     {
       title: t('journal.lastActivity'),
       key: 'last',
       render: (_, file) =>
-        fileEntries(entries, file.id).map((e) => e.date).sort().at(-1) ?? '—',
+        fileMovements(entries, movements, file.id).map((m) => m.date).sort().at(-1) ??
+        '—',
     },
     {
       title: t('journal.actions'),
       key: 'actions',
+      width: 230,
       render: (_, file) => (
-        <Space>
+        <Space wrap>
           <AppButton size="small" onClick={() => setSelectedFileId(file.id)}>
             {t('journal.open')}
+          </AppButton>
+          <AppButton size="small" onClick={() => openEditFile(file)}>
+            {t('journal.editFile')}
           </AppButton>
           <AppButton size="small" type="primary" ghost onClick={() => openNew(file.id)}>
             {t('journal.addToFile')}
@@ -405,9 +531,7 @@ function JournalEntriesPage() {
 
   const selectedFile = files.find((f) => f.id === selectedFileId)
   const selectedHistory = selectedFile
-    ? fileEntries(entries, selectedFile.id).flatMap((entry) =>
-        entry.lines.map((line) => ({ entry, line })),
-      )
+    ? fileMovements(entries, movements, selectedFile.id)
     : []
 
   if (editing) {
@@ -500,16 +624,17 @@ function JournalEntriesPage() {
             <AppButton icon={<DownloadOutlined />} onClick={exportCsv}>
               {t('journal.export')}
             </AppButton>
-            <AppButton onClick={() => setNewFileOpen(true)}>
-              {t('journal.newFile')}
-            </AppButton>
+            <AppButton onClick={resetDemo}>{t('journal.resetDemo')}</AppButton>
+            <AppButton onClick={openNewFile}>{t('journal.newFile')}</AppButton>
             <AppButton type="primary" icon={<PlusOutlined />} onClick={() => openNew()}>
               {t('journal.newEntry')}
             </AppButton>
           </Space>
         }
       >
-        <p className="journal-hint">{t('journal.subtitle')}</p>
+        <p className="journal-hint">
+          {t('journal.subtitle')} · {t('journal.demoStorageHint')}
+        </p>
         <Segmented
           value={tab}
           options={[
@@ -588,29 +713,74 @@ function JournalEntriesPage() {
 
         {tab === 'files' && (
           <>
+            <div className="journal-filters">
+              <AppInput
+                prefix={<SearchOutlined />}
+                placeholder={t('journal.searchFilesPlaceholder')}
+                value={fileQuery}
+                allowClear
+                onChange={(e) => setFileQuery(e.target.value)}
+              />
+            </div>
+            <p className="journal-hint">{t('journal.fileMovementsHint')}</p>
             <AppTable<JournalFile>
               columns={fileColumns}
-              dataSource={files}
+              dataSource={filteredFiles}
               onRow={(file) => ({ onClick: () => setSelectedFileId(file.id) })}
             />
             {selectedFile && (
               <AppCard
                 size="small"
-                title={`${t('journal.fileHistory')} — ${fileTitle(t, selectedFile)}`}
+                title={`${t('journal.fileHistory')} — ${selectedFile.code} ${fileTitle(t, selectedFile)}`}
                 extra={
-                  <AppButton
-                    size="small"
-                    type="primary"
-                    onClick={() => openNew(selectedFile.id)}
-                  >
-                    {t('journal.addToFile')}
-                  </AppButton>
+                  <Space wrap>
+                    <AppButton size="small" onClick={() => openEditFile(selectedFile)}>
+                      {t('journal.editFile')}
+                    </AppButton>
+                    <AppButton
+                      size="small"
+                      type="primary"
+                      onClick={() => openNew(selectedFile.id)}
+                    >
+                      {t('journal.addToFile')}
+                    </AppButton>
+                  </Space>
                 }
               >
+                <Space wrap className="journal-summary">
+                  <Tag>
+                    {t('journal.filePeriod')}: {selectedFile.periodFrom ?? '—'} ←{' '}
+                    {selectedFile.periodTo ?? '—'}
+                  </Tag>
+                  <Tag>
+                    {t('journal.linkedAccount')}:{' '}
+                    {selectedFile.accountId
+                      ? accountLabel(t, selectedFile.accountId)
+                      : '—'}
+                  </Tag>
+                  {partyLabel(selectedFile) && (
+                    <Tag>
+                      {t('journal.party')}: {partyLabel(selectedFile)}
+                    </Tag>
+                  )}
+                  <Tag>
+                    {t('journal.totalDebit')}:{' '}
+                    {formatNumber(
+                      fileTotals(entries, selectedFile.id, movements).debit,
+                    )}
+                  </Tag>
+                  <Tag>
+                    {t('journal.totalCredit')}:{' '}
+                    {formatNumber(
+                      fileTotals(entries, selectedFile.id, movements).credit,
+                    )}
+                  </Tag>
+                </Space>
                 <div className="journal-table-wrap">
                   <table className="journal-lines-table">
                     <thead>
                       <tr>
+                        <th>{t('journal.source')}</th>
                         <th>{t('journal.number')}</th>
                         <th>{t('journal.date')}</th>
                         <th>{t('journal.columns.account')}</th>
@@ -618,18 +788,53 @@ function JournalEntriesPage() {
                         <th>{t('journal.columns.debit')}</th>
                         <th>{t('journal.columns.credit')}</th>
                         <th>{t('journal.status')}</th>
+                        <th>{t('journal.actions')}</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {selectedHistory.map(({ entry, line }) => (
-                        <tr key={line.id}>
-                          <td>{entry.number}</td>
-                          <td>{entry.date}</td>
-                          <td>{line.accountId ? accountLabel(t, line.accountId) : '—'}</td>
-                          <td>{displayText(t, line.description)}</td>
-                          <td>{formatNumber(line.debit)}</td>
-                          <td>{formatNumber(line.credit)}</td>
-                          <td>{statusTag(entry.status)}</td>
+                      {selectedHistory.map((movement) => (
+                        <tr key={movement.id}>
+                          <td>
+                            <Tag
+                              color={
+                                movement.sourceType === 'journal'
+                                  ? 'blue'
+                                  : 'purple'
+                              }
+                            >
+                              {t(`journal.sourceTypes.${movement.sourceType}`)}
+                            </Tag>
+                          </td>
+                          <td>{movement.sourceNumber}</td>
+                          <td>
+                            {movement.date}{' '}
+                            {movementOutsidePeriod(selectedFile, movement.date) && (
+                              <Tag color="orange">{t('journal.outsidePeriod')}</Tag>
+                            )}
+                          </td>
+                          <td>
+                            {movement.accountId
+                              ? accountLabel(t, movement.accountId)
+                              : '—'}
+                          </td>
+                          <td>{displayText(t, movement.description)}</td>
+                          <td>{formatNumber(movement.debit)}</td>
+                          <td>{formatNumber(movement.credit)}</td>
+                          <td>{statusTag(movement.status)}</td>
+                          <td>
+                            {movement.entry ? (
+                              <AppButton
+                                size="small"
+                                onClick={() => openExisting(movement.entry!)}
+                              >
+                                {movement.entry.status === 'draft'
+                                  ? t('journal.editDraft')
+                                  : t('journal.open')}
+                              </AppButton>
+                            ) : (
+                              '—'
+                            )}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -642,11 +847,11 @@ function JournalEntriesPage() {
       </AppCard>
 
       <AppModal
-        title={t('journal.newFile')}
+        title={editingFileId ? t('journal.editFile') : t('journal.newFile')}
         open={newFileOpen}
         onCancel={() => setNewFileOpen(false)}
-        onOk={createFile}
-        okText={t('journal.createFile')}
+        onOk={saveFile}
+        okText={editingFileId ? t('journal.saveFile') : t('journal.createFile')}
       >
         <Space direction="vertical" style={{ width: '100%' }}>
           <label>
@@ -654,6 +859,41 @@ function JournalEntriesPage() {
             <AppInput
               value={newFileTitle}
               onChange={(e) => setNewFileTitle(e.target.value)}
+            />
+          </label>
+          <Space wrap style={{ width: '100%' }}>
+            <label>
+              {t('journal.periodFrom')}
+              <AppInput
+                type="date"
+                value={newFilePeriodFrom}
+                onChange={(e) => setNewFilePeriodFrom(e.target.value)}
+              />
+            </label>
+            <label>
+              {t('journal.periodTo')}
+              <AppInput
+                type="date"
+                value={newFilePeriodTo}
+                onChange={(e) => setNewFilePeriodTo(e.target.value)}
+              />
+            </label>
+          </Space>
+          <label>
+            {t('journal.linkedAccount')}
+            <AppSelect
+              value={newFileAccountId}
+              style={{ width: '100%' }}
+              placeholder={t('journal.selectLinkedAccount')}
+              showSearch
+              optionFilterProp="label"
+              options={chartAccounts
+                .filter((a) => a.postable)
+                .map((a) => ({
+                  value: a.id,
+                  label: `${a.code} — ${t(a.nameKey)}`,
+                }))}
+              onChange={(v) => setNewFileAccountId(v as string | undefined)}
             />
           </label>
           <label>
@@ -693,7 +933,12 @@ function JournalEntriesPage() {
               />
             </label>
           )}
-          <p className="journal-hint">{t('journal.optionalParty')}</p>
+          {fileFormError && (
+            <p role="alert" className="journal-form-error">
+              {fileFormError}
+            </p>
+          )}
+          <p className="journal-hint">{t('journal.fileMovementsHint')}</p>
         </Space>
       </AppModal>
 

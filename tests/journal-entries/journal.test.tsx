@@ -8,10 +8,17 @@ import JournalEntriesPage from '../../src/app/pages/journal-entries/JournalEntri
 import {
   initialEntries,
   initialFiles,
+  initialMovements,
 } from '../../src/app/pages/journal-entries/journal.mock'
+import {
+  loadJournalData,
+  resetJournalData,
+  saveJournalData,
+} from '../../src/app/pages/journal-entries/journal.storage'
 import {
   copyEntry,
   correctiveEntry,
+  fileMovements,
   emptyLine,
   emptyLines,
   entryTotals,
@@ -22,6 +29,8 @@ import {
   stripEmptyLines,
   reverseEntry,
   searchEntries,
+  searchFiles,
+  validFilePeriod,
   validateEntry,
 } from '../../src/app/pages/journal-entries/journal.service'
 import {
@@ -141,6 +150,62 @@ describe('منطق القيود اليومية', () => {
     expect(loaded[0].id).toBe(reordered[0].id)
     expect(loaded.find((p) => p.id === 'customer')?.visible).toBe(false)
     expect(loaded.find((p) => p.id === 'account')?.visible).toBe(true)
+  })
+})
+
+describe('ملفات القيود المستمرة: حفظ وفترة وحساب وحركات موحدة', () => {
+  it('حفظ تجريبي محلي: ملف وقيد مدخلان يبقيان بعد إعادة التحميل من التخزين', () => {
+    window.localStorage.clear()
+    const file = {
+      id: 'file-test', code: 'F-099', title: 'ملف اختبار البقاء',
+      partyType: 'general' as const, periodFrom: '2026-12-01',
+      periodTo: '2026-12-31', accountId: 'cash', createdAt: '2026-12-30',
+    }
+    const entry = { ...balancedEntry(), fileId: 'file-test' }
+    saveJournalData({
+      files: [...initialFiles, file],
+      entries: [...initialEntries, entry],
+      movements: initialMovements,
+    })
+    const loaded = loadJournalData()
+    expect(loaded.files.find((f) => f.id === 'file-test')).toMatchObject({
+      title: 'ملف اختبار البقاء', accountId: 'cash',
+      periodFrom: '2026-12-01', periodTo: '2026-12-31',
+    })
+    expect(loaded.entries.some((e) => e.id === entry.id)).toBe(true)
+    // إعادة التعيين ترجع للافتراضي دون فقدانه
+    const reset = resetJournalData()
+    expect(reset.files).toHaveLength(initialFiles.length)
+    expect(loadJournalData().files).toHaveLength(initialFiles.length)
+  })
+
+  it('فترة الملف: المعكوسة مرفوضة والصحيحة مقبولة', () => {
+    expect(validFilePeriod('2026-12-31', '2026-12-01')).toBe(false)
+    expect(validFilePeriod('2026-12-01', '2026-12-31')).toBe(true)
+    expect(validFilePeriod('2026-12-15', '2026-12-15')).toBe(true)
+    expect(validFilePeriod(undefined, '2026-12-31')).toBe(false)
+  })
+
+  it('حركات الملف موحدة: قيد يومي وفاتورة مبيعات بمصدرهما، وبحث بالحساب المرتبط', () => {
+    const movements = fileMovements(initialEntries, initialMovements, 'file-noor')
+    expect(movements.some((m) => m.sourceType === 'journal')).toBe(true)
+    const invoice = movements.find((m) => m.sourceType === 'salesInvoice')
+    expect(invoice).toMatchObject({ sourceNumber: 'INV-502', debit: 5750 })
+    const ctx = {
+      fileTitle: (f: (typeof initialFiles)[number]) =>
+        f.titleKey ? i18n.t(f.titleKey) : (f.title ?? ''),
+      accountLabel: (id: string) => id,
+      text: (v: string) => v,
+      partyLabel: () => '',
+    }
+    expect(searchFiles(initialFiles, 'F-002', ctx)).toHaveLength(1)
+    expect(searchFiles(initialFiles, 'receivables', ctx)).toHaveLength(1)
+    expect(searchFiles(initialFiles, 'النور', ctx)).toHaveLength(1)
+  })
+
+  it('ربط القيد الجديد بملف اختياري', () => {
+    expect(newEntry(initialEntries).fileId).toBeUndefined()
+    expect(newEntry(initialEntries, 'file-noor').fileId).toBe('file-noor')
   })
 })
 
@@ -288,6 +353,79 @@ describe('واجهة القيود اليومية', () => {
     expect(
       loadColumnPreferences().find((p) => p.id === 'customer')?.visible,
     ).toBe(false)
+  })
+
+  it('إنشاء ملف بفترة وحساب مرتبط يبقى بعد إعادة إنشاء الشاشة، وفترة معكوسة تُرفض', async () => {
+    const user = userEvent.setup()
+    const first = renderPage()
+    await user.click(screen.getByRole('button', { name: 'ملف جديد' }))
+    const dialog = await screen.findByRole('dialog')
+    await user.type(
+      within(dialog).getByLabelText(/اسم الملف/),
+      'ملف بقاء تجريبي',
+    )
+    // فترة معكوسة أولًا: تُرفض ولا يُنشأ الملف
+    fireEvent.change(within(dialog).getByLabelText(/من تاريخ/), {
+      target: { value: '2026-12-31' },
+    })
+    fireEvent.change(within(dialog).getByLabelText(/إلى تاريخ/), {
+      target: { value: '2026-12-01' },
+    })
+    await user.click(within(dialog).getByRole('button', { name: 'إنشاء الملف' }))
+    expect(
+      await within(dialog).findByText(/فترة غير صحيحة/),
+    ).toBeInTheDocument()
+    // تصحيح الفترة واختيار الحساب المرتبط
+    fireEvent.change(within(dialog).getByLabelText(/من تاريخ/), {
+      target: { value: '2026-12-01' },
+    })
+    fireEvent.change(within(dialog).getByLabelText(/إلى تاريخ/), {
+      target: { value: '2026-12-31' },
+    })
+    await user.click(
+      within(dialog).getByRole('combobox', { name: /الحساب المرتبط/ }),
+    )
+    await user.click(await screen.findByText(/1010 — النقدية/))
+    await user.click(within(dialog).getByRole('button', { name: 'إنشاء الملف' }))
+    expect(await screen.findByText('ملف بقاء تجريبي')).toBeInTheDocument()
+    expect(screen.getAllByText(/2026-12-01/).length).toBeGreaterThan(0)
+    // إغلاق الشاشة والرجوع: الملف باقٍ من الحفظ التجريبي المحلي
+    first.unmount()
+    renderPage()
+    await user.click(screen.getByText('ملفات القيود المستمرة'))
+    expect(await screen.findByText('ملف بقاء تجريبي')).toBeInTheDocument()
+  })
+
+  it('تفاصيل ملف النور: حركة فاتورة مبيعات بمصدرها وتعديل قيد مسودة من الملف', async () => {
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(screen.getByText('ملفات القيود المستمرة'))
+    const row = screen.getByText('ملف شركة النور').closest('tr')!
+    await user.click(within(row).getByRole('button', { name: 'فتح' }))
+    expect(await screen.findByText('فاتورة مبيعات')).toBeInTheDocument()
+    expect(screen.getByText('INV-502')).toBeInTheDocument()
+    expect(screen.getAllByText('قيد يومي').length).toBeGreaterThan(0)
+    // تعديل قيد من داخل ملفه: مسودة أطلس من ملفها
+    const atlasRow = screen.getByText('ملف مورد أطلس').closest('tr')!
+    await user.click(within(atlasRow).getByRole('button', { name: 'فتح' }))
+    expect(await screen.findByText('فاتورة مشتريات')).toBeInTheDocument()
+    const editButtons = screen.getAllByRole('button', { name: 'تعديل المسودة' })
+    await user.click(editButtons[0])
+    expect(await screen.findByText('حركات القيد')).toBeInTheDocument()
+  })
+
+  it('قيد جديد: حقل الملف اختياري من قائمة منسدلة', async () => {
+    const user = userEvent.setup()
+    renderPage()
+    await user.click(screen.getByRole('button', { name: /قيد جديد/ }))
+    expect(await screen.findByText('حركات القيد')).toBeInTheDocument()
+    const fileSelect = screen.getByRole('combobox', {
+      name: /ملف القيد \(اختياري\)/,
+    })
+    expect(fileSelect).toBeInTheDocument()
+    await user.click(fileSelect)
+    await user.click(await screen.findByText(/F-002 — ملف شركة النور/))
+    expect(screen.getAllByText(/F-002 — ملف شركة النور/).length).toBeGreaterThan(0)
   })
 
   it('لغة أخرى: الإنجليزية تعرض الشاشة LTR بعناوينها', async () => {

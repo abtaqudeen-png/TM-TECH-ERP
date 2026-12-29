@@ -418,6 +418,36 @@
       "duplicateLine": "Yinelenen satır var",
       "unbalanced": "Kayıt dengesiz, onaylanamaz",
       "duplicateNumber": "Kayıt no kullanılıyor"
+    },
+    "periodFrom": "Başlangıç tarihi",
+    "periodTo": "Bitiş tarihi",
+    "filePeriod": "Dosya dönemi",
+    "linkedAccount": "Bağlı hesap",
+    "selectLinkedAccount": "Bağlı hesabı seçin",
+    "accountRequired": "Dosyaya bağlı bir hesap seçin",
+    "periodInvalid": "Geçersiz dönem: başlangıç bitişten sonra",
+    "outsidePeriod": "Dosya dönemi dışında",
+    "editFile": "Dosyayı düzenle",
+    "saveFile": "Dosyayı kaydet",
+    "searchFilesPlaceholder": "Dosya numarası, adı veya bağlı hesapla ara…",
+    "source": "Kaynak",
+    "movementsCount": "Hareketler",
+    "optionalFile": "Yevmiye dosyası (isteğe bağlı)",
+    "resetDemo": "Demo verilerini sıfırla",
+    "resetDemoConfirmTitle": "Demo verileri sıfırlansın mı?",
+    "resetDemoConfirmBody": "Dosyalar ve kayıtlar varsayılan demo verilerine döner ve bu tarayıcıdaki demo girişleriniz silinir.",
+    "demoStorageHint": "Backend bağlanana kadar bu tarayıcıda demo depolama, muhasebe veritabanı değildir",
+    "fileMovementsHint": "Dosya kayıtları, faturaları ve fişleri kaynağıyla toplar",
+    "sourceTypes": {
+      "journal": "Yevmiye kaydı",
+      "salesInvoice": "Satış faturası",
+      "purchaseInvoice": "Alış faturası",
+      "voucher": "Fiş",
+      "other": "Diğer"
+    },
+    "mockMovements": {
+      "salesInvoiceNoor": "Al Noor şirketine vadeli satış faturası",
+      "purchaseInvoiceAtlas": "Atlas tedarikçisinden alış faturası"
     }
   }
 }

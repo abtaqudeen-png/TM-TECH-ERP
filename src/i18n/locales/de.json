@@ -418,6 +418,36 @@
       "duplicateLine": "Doppelte Zeile",
       "unbalanced": "Nicht ausgeglichen, Buchen unmöglich",
       "duplicateNumber": "Buchungsnr. vergeben"
+    },
+    "periodFrom": "Von Datum",
+    "periodTo": "Bis Datum",
+    "filePeriod": "Dateizeitraum",
+    "linkedAccount": "Verknüpftes Konto",
+    "selectLinkedAccount": "Verknüpftes Konto wählen",
+    "accountRequired": "Wählen Sie ein mit der Datei verknüpftes Konto",
+    "periodInvalid": "Ungültiger Zeitraum: Startdatum nach Enddatum",
+    "outsidePeriod": "Außerhalb des Dateizeitraum",
+    "editFile": "Datei bearbeiten",
+    "saveFile": "Datei speichern",
+    "searchFilesPlaceholder": "Nach Dateinummer, Name oder Konto suchen…",
+    "source": "Quelle",
+    "movementsCount": "Bewegungen",
+    "optionalFile": "Journaldatei (optional)",
+    "resetDemo": "Demodaten zurücksetzen",
+    "resetDemoConfirmTitle": "Demodaten zurücksetzen?",
+    "resetDemoConfirmBody": "Dateien und Buchungen kehren zu den Standard-Demodaten zurück und Ihre in diesem Browser gespeicherten Demo-Einträge werden gelöscht.",
+    "demoStorageHint": "Demo-Speicher in diesem Browser bis zur Backend-Anbindung, keine Buchhaltungsdatenbank",
+    "fileMovementsHint": "Die Datei sammelt Buchungen, Rechnungen und Belege mit ihrer Quelle",
+    "sourceTypes": {
+      "journal": "Journalbuchung",
+      "salesInvoice": "Verkaufsrechnung",
+      "purchaseInvoice": "Einkaufsrechnung",
+      "voucher": "Beleg",
+      "other": "Sonstige"
+    },
+    "mockMovements": {
+      "salesInvoiceNoor": "Verkaufsrechnung auf Ziel an Al Noor",
+      "purchaseInvoiceAtlas": "Einkaufsrechnung von Atlas"
     }
   }
 }

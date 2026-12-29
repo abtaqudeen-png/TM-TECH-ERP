@@ -4,9 +4,11 @@
 import { chartAccounts, fiscalPeriods } from './journal.mock'
 import type {
   AuditAction,
+  FileMovement,
   JournalEntry,
   JournalFile,
   JournalLine,
+  LedgerMovement,
 } from './journal.types'
 
 let seq = 1000
@@ -86,7 +88,8 @@ export function nextEntryNumber(entries: JournalEntry[]): string {
   return `JV-${max + 1}`
 }
 
-export function newEntry(entries: JournalEntry[], fileId: string): JournalEntry {
+// ربط القيد الجديد بملف اختياري من القائمة المنسدلة
+export function newEntry(entries: JournalEntry[], fileId?: string): JournalEntry {
   return {
     id: nextId('entry'),
     number: nextEntryNumber(entries),
@@ -278,6 +281,7 @@ export function searchEntries(
       ctx.text(entry.description),
       file ? ctx.fileTitle(file) : '',
       file?.code ?? '',
+      file?.accountId ? ctx.accountLabel(file.accountId) : '',
       ...entry.lines.flatMap((l) => [
         l.accountId ? ctx.accountLabel(l.accountId) : '',
         l.reference,
@@ -295,11 +299,77 @@ export function fileEntries(entries: JournalEntry[], fileId: string): JournalEnt
   return entries.filter((e) => e.fileId === fileId)
 }
 
-export function fileTotals(entries: JournalEntry[], fileId: string): EntryTotals {
-  const lines = fileEntries(entries, fileId)
-    .filter((e) => e.status !== 'cancelled')
-    .flatMap((e) => e.lines)
+// حركات الملف موحدة مهما كان مصدرها: قيود يومية مشتقة بسطر سطر،
+// وحركات خارجية كالفواتير والسندات عند ربط شاشاتها لاحقًا
+export function fileMovements(
+  entries: JournalEntry[],
+  movements: FileMovement[],
+  fileId: string,
+): LedgerMovement[] {
+  const fromEntries: LedgerMovement[] = fileEntries(entries, fileId).flatMap(
+    (entry) =>
+      filledLines(entry.lines).map((line) => ({
+        id: `${entry.id}:${line.id}`,
+        fileId,
+        sourceType: 'journal' as const,
+        sourceNumber: entry.number,
+        date: entry.date,
+        description: line.description || entry.description,
+        reference: line.reference || entry.reference,
+        accountId: line.accountId,
+        debit: line.debit,
+        credit: line.credit,
+        status: entry.status,
+        entry,
+      })),
+  )
+  const external: LedgerMovement[] = movements
+    .filter((m) => m.fileId === fileId)
+    .map((m) => ({ ...m }))
+  return [...fromEntries, ...external].sort((a, b) => a.date.localeCompare(b.date))
+}
+
+export function fileTotals(
+  entries: JournalEntry[],
+  fileId: string,
+  movements: FileMovement[] = [],
+): EntryTotals {
+  const lines = fileMovements(entries, movements, fileId)
+    .filter((m) => m.status !== 'cancelled')
+    .map((m) => ({ debit: m.debit, credit: m.credit }) as JournalLine)
   return entryTotals({ lines })
+}
+
+// فترة الملف: من قبل إلى أو تساويه
+export function validFilePeriod(from?: string, to?: string): boolean {
+  return Boolean(from && to && from <= to)
+}
+
+// حركة خارج فترة ملفها تنبيه واجهاتي فقط، لا منع قاسٍ من الحفظ
+export function movementOutsidePeriod(file: JournalFile, date: string): boolean {
+  if (!file.periodFrom || !file.periodTo || !date) return false
+  return date < file.periodFrom || date > file.periodTo
+}
+
+// بحث الملفات برقم الملف أو اسمه أو حسابه المرتبط أو جهته
+export function searchFiles(
+  files: JournalFile[],
+  query: string,
+  ctx: EntrySearchContext & { partyLabel: (file: JournalFile) => string },
+): JournalFile[] {
+  const q = query.trim().toLowerCase()
+  if (!q) return files
+  return files.filter((file) =>
+    [
+      file.code,
+      ctx.fileTitle(file),
+      file.accountId ? ctx.accountLabel(file.accountId) : '',
+      ctx.partyLabel(file),
+    ]
+      .join(' ')
+      .toLowerCase()
+      .includes(q),
+  )
 }
 
 // تصدير CSV من المتصفح مباشرة حتى ربط الخادم

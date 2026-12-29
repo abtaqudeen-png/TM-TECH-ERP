@@ -4,6 +4,7 @@
 import type {
   ChartAccount,
   FiscalPeriod,
+  FileMovement,
   JournalEntry,
   JournalFile,
   JournalLine,
@@ -72,10 +73,27 @@ export const fiscalPeriods: FiscalPeriod[] = [
 ]
 
 export const initialFiles: JournalFile[] = [
-  { id: 'file-general', code: 'F-001', titleKey: 'journal.files.general', partyType: 'general', createdAt: '2026-12-01' },
-  { id: 'file-noor', code: 'F-002', titleKey: 'journal.files.noor', partyType: 'customer', partyId: 'cust-noor', createdAt: '2026-12-02' },
-  { id: 'file-atlas', code: 'F-003', titleKey: 'journal.files.atlas', partyType: 'supplier', partyId: 'supp-atlas', createdAt: '2026-12-03' },
-  { id: 'file-omar', code: 'F-004', titleKey: 'journal.files.omar', partyType: 'representative', partyId: 'rep-omar', createdAt: '2026-12-04' },
+  { id: 'file-general', code: 'F-001', titleKey: 'journal.files.general', partyType: 'general', periodFrom: '2026-12-01', periodTo: '2026-12-31', accountId: 'cash', createdAt: '2026-12-01' },
+  { id: 'file-noor', code: 'F-002', titleKey: 'journal.files.noor', partyType: 'customer', partyId: 'cust-noor', periodFrom: '2026-12-01', periodTo: '2026-12-31', accountId: 'receivables', createdAt: '2026-12-02' },
+  { id: 'file-atlas', code: 'F-003', titleKey: 'journal.files.atlas', partyType: 'supplier', partyId: 'supp-atlas', periodFrom: '2026-12-01', periodTo: '2026-12-31', accountId: 'payables', createdAt: '2026-12-03' },
+  { id: 'file-omar', code: 'F-004', titleKey: 'journal.files.omar', partyType: 'representative', partyId: 'rep-omar', periodFrom: '2026-12-01', periodTo: '2026-12-31', accountId: 'repCommission', createdAt: '2026-12-04' },
+]
+
+// حركات وهمية من مصادر غير القيود اليومية لإثبات شكل الملف الموحد:
+// عند بناء صفحة الفواتير تُنشأ هذه الحركات من الفاتورة عند إدخال اسم الملف أو رقمه فيها
+export const initialMovements: FileMovement[] = [
+  {
+    id: 'movement-inv-502', fileId: 'file-noor', sourceType: 'salesInvoice',
+    sourceNumber: 'INV-502', date: '2026-12-27',
+    description: 'journal.mockMovements.salesInvoiceNoor', reference: 'INV-502',
+    accountId: 'receivables', debit: 5750, credit: 0, status: 'posted',
+  },
+  {
+    id: 'movement-pinv-78', fileId: 'file-atlas', sourceType: 'purchaseInvoice',
+    sourceNumber: 'PINV-78', date: '2026-12-25',
+    description: 'journal.mockMovements.purchaseInvoiceAtlas', reference: 'PINV-78',
+    accountId: 'payables', debit: 0, credit: 4200, status: 'posted',
+  },
 ]
 
 let lineSeq = 0

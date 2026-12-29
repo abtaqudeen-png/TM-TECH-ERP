@@ -418,6 +418,36 @@
       "duplicateLine": "Ligne dupliquée",
       "unbalanced": "Écriture non équilibrée, validation impossible",
       "duplicateNumber": "N° déjà utilisé"
+    },
+    "periodFrom": "Date de début",
+    "periodTo": "Date de fin",
+    "filePeriod": "Période du dossier",
+    "linkedAccount": "Compte lié",
+    "selectLinkedAccount": "Choisir le compte lié",
+    "accountRequired": "Choisissez un compte lié au dossier",
+    "periodInvalid": "Période invalide : début après la fin",
+    "outsidePeriod": "Hors période du dossier",
+    "editFile": "Modifier le dossier",
+    "saveFile": "Enregistrer le dossier",
+    "searchFilesPlaceholder": "Rechercher par numéro, nom ou compte lié…",
+    "source": "Source",
+    "movementsCount": "Mouvements",
+    "optionalFile": "Dossier journal (optionnel)",
+    "resetDemo": "Réinitialiser les données démo",
+    "resetDemoConfirmTitle": "Réinitialiser les données démo ?",
+    "resetDemoConfirmBody": "Les dossiers et écritures reviennent aux données démo par défaut et vos saisies démo dans ce navigateur sont supprimées.",
+    "demoStorageHint": "Stockage démo dans ce navigateur jusqu’au backend, pas une base comptable",
+    "fileMovementsHint": "Le dossier rassemble écritures, factures et pièces avec leur source",
+    "sourceTypes": {
+      "journal": "Écriture journal",
+      "salesInvoice": "Facture de vente",
+      "purchaseInvoice": "Facture d’achat",
+      "voucher": "Pièce",
+      "other": "Autre"
+    },
+    "mockMovements": {
+      "salesInvoiceNoor": "Facture de vente à crédit à Al Noor",
+      "purchaseInvoiceAtlas": "Facture d’achat du fournisseur Atlas"
     }
   }
 }

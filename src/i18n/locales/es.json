@@ -418,6 +418,36 @@
       "duplicateLine": "Línea duplicada",
       "unbalanced": "No equilibrado, no se puede registrar",
       "duplicateNumber": "Número ya usado"
+    },
+    "periodFrom": "Desde",
+    "periodTo": "Hasta",
+    "filePeriod": "Periodo del archivo",
+    "linkedAccount": "Cuenta vinculada",
+    "selectLinkedAccount": "Seleccionar cuenta vinculada",
+    "accountRequired": "Seleccione una cuenta vinculada al archivo",
+    "periodInvalid": "Periodo no válido: inicio después del fin",
+    "outsidePeriod": "Fuera del periodo del archivo",
+    "editFile": "Editar archivo",
+    "saveFile": "Guardar archivo",
+    "searchFilesPlaceholder": "Buscar por número, nombre o cuenta vinculada…",
+    "source": "Origen",
+    "movementsCount": "Movimientos",
+    "optionalFile": "Archivo de diario (opcional)",
+    "resetDemo": "Restablecer datos demo",
+    "resetDemoConfirmTitle": "¿Restablecer datos demo?",
+    "resetDemoConfirmBody": "Archivos y asientos vuelven a los datos demo y se eliminan sus entradas demo guardadas en este navegador.",
+    "demoStorageHint": "Almacenamiento demo en este navegador hasta conectar el backend, no es una base contable",
+    "fileMovementsHint": "El archivo reúne asientos, facturas y comprobantes con su origen",
+    "sourceTypes": {
+      "journal": "Asiento diario",
+      "salesInvoice": "Factura de venta",
+      "purchaseInvoice": "Factura de compra",
+      "voucher": "Comprobante",
+      "other": "Otro"
+    },
+    "mockMovements": {
+      "salesInvoiceNoor": "Factura de venta a crédito a Al Noor",
+      "purchaseInvoiceAtlas": "Factura de compra del proveedor Atlas"
     }
   }
 }

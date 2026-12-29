@@ -418,6 +418,36 @@
       "duplicateLine": "डुप्लिकेट पंक्ति",
       "unbalanced": "असंतुलित, पोस्ट नहीं होगा",
       "duplicateNumber": "संख्या उपयोग में है"
+    },
+    "periodFrom": "तिथि से",
+    "periodTo": "तिथि तक",
+    "filePeriod": "फ़ाइल अवधि",
+    "linkedAccount": "लिंक खाता",
+    "selectLinkedAccount": "लिंक खाता चुनें",
+    "accountRequired": "फ़ाइल से लिंक खाता चुनें",
+    "periodInvalid": "अमान्य अवधि: आरंभ तिथि अंत के बाद है",
+    "outsidePeriod": "फ़ाइल अवधि के बाहर",
+    "editFile": "फ़ाइल संपादित करें",
+    "saveFile": "फ़ाइल सहेजें",
+    "searchFilesPlaceholder": "फ़ाइल नंबर, नाम या लिंक खाते से खोजें…",
+    "source": "स्रोत",
+    "movementsCount": "गतिविधियाँ",
+    "optionalFile": "जर्नल फ़ाइल (वैकल्पिक)",
+    "resetDemo": "डेमो डेटा रीसेट करें",
+    "resetDemoConfirmTitle": "डेमो डेटा रीसेट करें?",
+    "resetDemoConfirmBody": "फ़ाइलें और प्रविष्टियाँ डिफ़ॉल्ट डेमो डेटा पर लौटेंगी और इस ब्राउज़र में सहेजी आपकी डेमो प्रविष्टियाँ हट जाएँगी।",
+    "demoStorageHint": "बैकएंड जुड़ने तक इस ब्राउज़र में डेमो संग्रहण, लेखा डेटाबेस नहीं",
+    "fileMovementsHint": "फ़ाइल अपनी प्रविष्टियाँ, चालान और वाउचर स्रोत सहित एकत्र करती है",
+    "sourceTypes": {
+      "journal": "जर्नल प्रविष्टि",
+      "salesInvoice": "बिक्री चालान",
+      "purchaseInvoice": "खरीद चालान",
+      "voucher": "वाउचर",
+      "other": "अन्य"
+    },
+    "mockMovements": {
+      "salesInvoiceNoor": "अल नूर को उधार बिक्री चालान",
+      "purchaseInvoiceAtlas": "एटलस आपूर्तिकर्ता से खरीद चालान"
     }
   }
 }

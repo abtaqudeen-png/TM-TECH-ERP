@@ -418,6 +418,36 @@
       "duplicateLine": "Duplicate line with same account, party and amount",
       "unbalanced": "Entry is unbalanced and cannot be posted",
       "duplicateNumber": "Entry number is used by another entry"
+    },
+    "periodFrom": "From date",
+    "periodTo": "To date",
+    "filePeriod": "File period",
+    "linkedAccount": "Linked account",
+    "selectLinkedAccount": "Select linked account",
+    "accountRequired": "Select an account linked to the file",
+    "periodInvalid": "Invalid period: start date is after end date",
+    "outsidePeriod": "Outside file period",
+    "editFile": "Edit file",
+    "saveFile": "Save file",
+    "searchFilesPlaceholder": "Search by file number, name or linked account…",
+    "source": "Source",
+    "movementsCount": "Movements",
+    "optionalFile": "Journal file (optional)",
+    "resetDemo": "Reset demo data",
+    "resetDemoConfirmTitle": "Reset demo data?",
+    "resetDemoConfirmBody": "Files and entries return to the default demo data and your demo entries saved in this browser are deleted.",
+    "demoStorageHint": "Demo storage in this browser until the backend is connected, not an accounting database",
+    "fileMovementsHint": "The file gathers its entries, invoices and vouchers, each with its source",
+    "sourceTypes": {
+      "journal": "Journal entry",
+      "salesInvoice": "Sales invoice",
+      "purchaseInvoice": "Purchase invoice",
+      "voucher": "Voucher",
+      "other": "Other"
+    },
+    "mockMovements": {
+      "salesInvoiceNoor": "Credit sales invoice to Al Noor",
+      "purchaseInvoiceAtlas": "Purchase invoice from Atlas supplier"
     }
   }
 }

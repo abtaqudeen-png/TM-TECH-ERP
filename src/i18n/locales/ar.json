@@ -418,6 +418,36 @@
       "duplicateLine": "يوجد سطر مكرر بالحساب والجهة والمبلغ نفسه",
       "unbalanced": "القيد غير متوازن ولا يمكن ترحيله",
       "duplicateNumber": "رقم القيد مستخدم في قيد آخر"
+    },
+    "periodFrom": "من تاريخ",
+    "periodTo": "إلى تاريخ",
+    "filePeriod": "فترة الملف",
+    "linkedAccount": "الحساب المرتبط",
+    "selectLinkedAccount": "اختر الحساب المرتبط",
+    "accountRequired": "اختر حسابًا مرتبطًا بالملف",
+    "periodInvalid": "فترة غير صحيحة: تاريخ البداية بعد تاريخ النهاية",
+    "outsidePeriod": "خارج فترة الملف",
+    "editFile": "تعديل الملف",
+    "saveFile": "حفظ الملف",
+    "searchFilesPlaceholder": "ابحث برقم الملف أو اسمه أو الحساب المرتبط…",
+    "source": "المصدر",
+    "movementsCount": "عدد الحركات",
+    "optionalFile": "ملف القيد (اختياري)",
+    "resetDemo": "إعادة تعيين البيانات التجريبية",
+    "resetDemoConfirmTitle": "إعادة تعيين البيانات التجريبية؟",
+    "resetDemoConfirmBody": "ستعود الملفات والقيود إلى البيانات الوهمية الافتراضية وتُحذف إدخالاتك التجريبية المحفوظة في هذا المتصفح.",
+    "demoStorageHint": "حفظ تجريبي في هذا المتصفح حتى ربط الباك إند، ليس قاعدة بيانات محاسبية",
+    "fileMovementsHint": "يجمع الملف القيود والفواتير والسندات المرتبطة به، كل حركة بمصدرها",
+    "sourceTypes": {
+      "journal": "قيد يومي",
+      "salesInvoice": "فاتورة مبيعات",
+      "purchaseInvoice": "فاتورة مشتريات",
+      "voucher": "سند",
+      "other": "أخرى"
+    },
+    "mockMovements": {
+      "salesInvoiceNoor": "فاتورة مبيعات آجلة لشركة النور",
+      "purchaseInvoiceAtlas": "فاتورة مشتريات من مورد أطلس"
     }
   }
 }
