@@ -299,7 +299,7 @@
     "selectAccount": "Konto wählen",
     "optional": "Optional",
     "linesTitle": "Buchungszeilen",
-    "enterHint": "Enter geht zur nächsten Zeile; in der letzten fügt es eine hinzu",
+    "enterHint": "Tab wechselt von Zelle zu Zelle und öffnet in der letzten eine neue Zeile; Enter geht zur nächsten Zeile und fügt in der letzten eine hinzu",
     "noEntries": "Keine Buchungen",
     "summary": "Listenübersicht",
     "types": {

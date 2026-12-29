@@ -299,7 +299,7 @@
     "selectAccount": "Select account",
     "optional": "Optional",
     "linesTitle": "Entry lines",
-    "enterHint": "Enter moves to the line below; on the last line it adds a new one",
+    "enterHint": "Tab moves from cell to cell and opens a new line in the last cell; Enter moves to the line below and adds one on the last line",
     "noEntries": "No matching entries",
     "summary": "List summary",
     "types": {

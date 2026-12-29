@@ -9,6 +9,7 @@ import PurchaseInvoicesPage from '../../src/app/pages/invoices/PurchaseInvoicesP
 import SalesInvoicesPage from '../../src/app/pages/invoices/SalesInvoicesPage'
 import { initialInvoices } from '../../src/app/pages/invoices/invoice.mock'
 import {
+  invoiceColumnDefs,
   loadInvoiceColumnPreferences,
   saveInvoiceColumnPreferences,
 } from '../../src/app/pages/invoices/invoice.columns'
@@ -202,27 +203,75 @@ describe('واجهة الفواتير والكيبورد', () => {
     expect(screen.getByText('معاينة القيد المحاسبي المتولد')).toBeInTheDocument()
   })
 
-  it('Enter وTab في الجريد يفتحان سطرًا جديدًا كما في القيود', async () => {
+  it('لا زر إضافة سطر في فاتورة المبيعات وEnter وTab وحدهما يفتحان سطرًا', async () => {
     const user = userEvent.setup()
     const { container } = renderSales()
     await user.click(screen.getByRole('button', { name: /فاتورة مبيعات جديدة/ }))
     expect(await screen.findByText('أصناف الفاتورة')).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /إضافة سطر/ }),
+    ).not.toBeInTheDocument()
+    expect(screen.getByText(/Tab ينتقل من خلية لخلية/)).toBeInTheDocument()
     const rows = () => container.querySelectorAll('.app-editable-grid tbody tr')
     expect(rows()).toHaveLength(2)
     const cellInput = (row: number, col: number) =>
       container.querySelector<HTMLElement>(
         `[data-grid-row="${row}"][data-grid-col="${col}"] input`,
       )!
-    // عمود الكمية رابع عمود ظاهر
+    // Enter في قائمة منسدلة مغلقة (الحساب) ينزل لنفس العمود بالسطر التالي
+    cellInput(0, 0).focus()
+    fireEvent.keyDown(cellInput(0, 0), { key: 'Enter' })
+    expect(rows()).toHaveLength(2)
+    expect(document.activeElement).toBe(cellInput(1, 0))
+    // عمود الكمية رابع عمود ظاهر، وEnter في خلية وسطى ينزل دون فتح سطر
     cellInput(0, 3).focus()
     fireEvent.keyDown(cellInput(0, 3), { key: 'Enter' })
     expect(rows()).toHaveLength(2)
+    expect(document.activeElement).toBe(cellInput(1, 3))
+    // Enter في آخر سطر يفتح سطرًا جديدًا وينتقل إليه بنفس العمود
     fireEvent.keyDown(cellInput(1, 3), { key: 'Enter' })
     expect(rows()).toHaveLength(3)
+    expect(document.activeElement).toBe(cellInput(2, 3))
+    // Tab في آخر خلية بآخر عمود يفتح سطرًا وينتقل لأول خلية فيه
     const lastCol = container.querySelectorAll('[data-grid-row="2"]').length - 1
     cellInput(2, lastCol).focus()
     fireEvent.keyDown(cellInput(2, lastCol), { key: 'Tab' })
     expect(rows()).toHaveLength(4)
+    expect(document.activeElement).toBe(cellInput(3, 0))
+  })
+
+  it('لا زر إضافة سطر في فاتورة المشتريات والملاحظات باقية بمكانها', async () => {
+    const user = userEvent.setup()
+    // إظهار الملاحظات بالتخصيص دون نقلها من موضعها المعتمد بين المسلسل ومركز التكلفة
+    const ids = invoiceColumnDefs.map((def) => def.id)
+    expect(ids.indexOf('notes')).toBe(ids.indexOf('serial') + 1)
+    expect(ids.indexOf('notes')).toBe(ids.indexOf('costCenter') - 1)
+    saveInvoiceColumnPreferences(
+      'purchase',
+      loadInvoiceColumnPreferences('purchase').map((pref) =>
+        pref.id === 'notes' ? { ...pref, visible: true } : pref,
+      ),
+    )
+    const { container } = render(
+      <MemoryRouter>
+        <PurchaseInvoicesPage />
+      </MemoryRouter>,
+    )
+    await user.click(
+      screen.getByRole('button', { name: /فاتورة مشتريات جديدة/ }),
+    )
+    expect(await screen.findByText('أصناف الفاتورة')).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /إضافة سطر/ }),
+    ).not.toBeInTheDocument()
+    expect(container.querySelectorAll('.app-editable-grid tbody tr')).toHaveLength(2)
+    const headers = Array.from(
+      container.querySelectorAll('.app-editable-grid thead th'),
+    ).map((th) => th.textContent)
+    expect(headers.indexOf('الملاحظات')).toBeGreaterThan(
+      headers.indexOf('ملف القيد'),
+    )
+    expect(headers.indexOf('الملاحظات')).toBe(headers.length - 2)
   })
 
   it('تخصيص الأعمدة يخفي عمود ملف القيد ويحفظه', async () => {

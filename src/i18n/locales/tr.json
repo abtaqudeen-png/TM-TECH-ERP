@@ -299,7 +299,7 @@
     "selectAccount": "Hesap seçin",
     "optional": "İsteğe bağlı",
     "linesTitle": "Kayıt satırları",
-    "enterHint": "Enter alt satıra iner; son satırda yeni satır ekler",
+    "enterHint": "Tab hücreden hücreye geçer ve son hücrede yeni satır açar; Enter alt satıra iner ve son satırda yeni satır ekler",
     "noEntries": "Eşleşen kayıt yok",
     "summary": "Liste özeti",
     "types": {

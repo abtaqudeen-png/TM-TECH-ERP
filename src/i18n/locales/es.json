@@ -299,7 +299,7 @@
     "selectAccount": "Seleccionar cuenta",
     "optional": "Opcional",
     "linesTitle": "Líneas del asiento",
-    "enterHint": "Intro baja a la línea siguiente; en la última añade una nueva",
+    "enterHint": "Tab pasa de celda en celda y en la última abre una línea nueva; Intro baja a la línea siguiente y en la última añade una nueva",
     "noEntries": "Sin asientos",
     "summary": "Resumen",
     "types": {

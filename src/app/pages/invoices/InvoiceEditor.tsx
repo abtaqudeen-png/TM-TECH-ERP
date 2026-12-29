@@ -1,12 +1,11 @@
 // محرر الفاتورة: رأس بخصائصها وجريد أصناف متصل وإجماليات ومعاينة قيد
-// العمل كله بالكيبورد: Tab خلية خلية، وEnter ينزل بنفس العمود،
+// العمل كله بالكيبورد دون زر إضافة سطر: Tab خلية خلية وفي آخر خلية يفتح سطرًا، وEnter ينزل بنفس العمود،
 // وEsc يرجع للقائمة، وF9 حفظ مسودة وF10 اعتماد وترحيل.
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDownOutlined,
   ArrowUpOutlined,
   DeleteOutlined,
-  PlusOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
 import { Checkbox, Collapse, InputNumber, Segmented, Space, Tag } from 'antd'
@@ -597,11 +596,6 @@ function InvoiceEditor(props: Props) {
             </Space>
           )}
         />
-        {!readOnly && (
-          <AppButton icon={<PlusOutlined />} onClick={addLine}>
-            {t('journal.addLine')}
-          </AppButton>
-        )}
       </AppCard>
 
       <div className="invoice-bottom-grid">

@@ -12,9 +12,10 @@
 //     actions={(line, index) => <أزرار حذف وترتيب />}
 //     footer={<tr>...</tr>}
 //   />
-// سلوك الكيبورد مدمج: Enter ينزل للخلية تحتها في نفس العمود، وفي آخر
-// سطر يضيف سطرًا جديدًا عبر onAddRow وينتقل إليه، وTab في آخر خانة
-// بآخر عمود يضيف سطرًا وينتقل لأول خانة فيه. الأسطر الفارغة مسؤولية
+// سلوك الكيبورد مدمج: Tab ينتقل من خلية لخلية، وفي آخر خلية قابلة
+// للتحرير بالسطر ينتقل لبداية السطر التالي أو يضيف سطرًا جديدًا عبر
+// onAddRow إن كان الحالي آخر سطر. وEnter في أي خلية ينزل للخلية تحتها
+// في نفس العمود، وفي آخر سطر يضيف سطرًا جديدًا وينتقل إليه. الأسطر الفارغة مسؤولية
 // الشاشة المستدعية في الحفظ والتحقق.
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
@@ -98,7 +99,17 @@ function AppEditableGrid<Row>({
     const row = Number(cell.dataset.gridRow)
     const col = Number(cell.dataset.gridCol)
     const lastRow = row === rows.length - 1
-    const lastCol = col === columns.length - 1
+    // آخر خلية قابلة للتحرير فعليًا، فقد يكون آخر عمود ظاهر محسوبًا
+    // كالإجمالي أو مخفيًا بالتخصيص؛ وبداية السطر أول خلية قابلة للتحرير
+    const editableCols = columns
+      .map((_, index) => index)
+      .filter((index) =>
+        wrapRef.current?.querySelector(
+          `[data-grid-row="${row}"][data-grid-col="${index}"] ${FOCUSABLE}`,
+        ),
+      )
+    const firstEditableCol = editableCols[0] ?? 0
+    const lastEditableCol = editableCols[editableCols.length - 1]
 
     if (event.key === 'Enter') {
       event.preventDefault()
@@ -110,11 +121,16 @@ function AppEditableGrid<Row>({
         pendingFocus.current = { row: row + 1, col }
         onAddRow()
       }
-    } else if (event.key === 'Tab' && lastRow && lastCol) {
-      // Tab في آخر خانة بآخر عمود: سطر جديد وأول خانة فيه
+    } else if (event.key === 'Tab' && col === lastEditableCol) {
+      // Tab في آخر خلية بالسطر: بداية السطر التالي، وإن كان الحالي
+      // آخر سطر فُتح سطر جديد وانتقل التركيز لأول خلية قابلة للتحرير فيه
       event.preventDefault()
-      pendingFocus.current = { row: row + 1, col: 0 }
-      onAddRow()
+      if (!lastRow) {
+        focusCell(row + 1, firstEditableCol)
+      } else {
+        pendingFocus.current = { row: row + 1, col: firstEditableCol }
+        onAddRow()
+      }
     }
     // Tab العادي بين الخانات يبقى بسلوك المتصفح الطبيعي
   }

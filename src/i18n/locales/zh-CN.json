@@ -299,7 +299,7 @@
     "selectAccount": "选择科目",
     "optional": "可选",
     "linesTitle": "凭证明细",
-    "enterHint": "Enter 移到下一行；在最后一行会新增一行",
+    "enterHint": "Tab 在单元格间移动，在最后一个单元格会新增一行；Enter 移到下一行，在最后一行会新增一行",
     "noEntries": "无匹配凭证",
     "summary": "列表汇总",
     "types": {

@@ -299,7 +299,7 @@
     "selectAccount": "Choisir le compte",
     "optional": "Optionnel",
     "linesTitle": "Lignes",
-    "enterHint": "Entrée descend à la ligne suivante ; sur la dernière, elle en ajoute une",
+    "enterHint": "Tab passe de cellule en cellule et ouvre une nouvelle ligne dans la dernière ; Entrée descend à la ligne suivante et en ajoute une sur la dernière",
     "noEntries": "Aucune écriture",
     "summary": "Résumé",
     "types": {
