@@ -296,7 +296,7 @@
     "selectAccount": "Choisir le compte",
     "optional": "Optionnel",
     "linesTitle": "Lignes",
-    "enterHint": "Entrée dans la dernière cellule ajoute une ligne",
+    "enterHint": "Entrée descend à la ligne suivante ; sur la dernière, elle en ajoute une",
     "noEntries": "Aucune écriture",
     "summary": "Résumé",
     "types": {

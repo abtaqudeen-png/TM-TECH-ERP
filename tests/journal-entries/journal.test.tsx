@@ -1,5 +1,5 @@
 // اختبارات قبول شاشة القيود اليومية: منطق وواجهة
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { beforeEach, describe, expect, it } from 'vitest'
@@ -54,9 +54,10 @@ describe('منطق القيود اليومية', () => {
     )
   })
 
-  it('قيد جديد بعشرة أسطر فارغة، والفارغة لا تمنع الحفظ أو الترحيل ولا تُحفظ', () => {
+  it('قيد جديد بسطرين فارغين فقط، والفارغة لا تمنع الحفظ أو الترحيل ولا تُحفظ', () => {
     const fresh = newEntry(initialEntries, 'file-general')
-    expect(fresh.lines).toHaveLength(MIN_EDITOR_LINES)
+    expect(fresh.lines).toHaveLength(2)
+    expect(MIN_EDITOR_LINES).toBe(2)
     expect(fresh.lines.every(isEmptyLine)).toBe(true)
 
     const entry = balancedEntry()
@@ -69,8 +70,8 @@ describe('منطق القيود اليومية', () => {
     const saved = stripEmptyLines(entry)
     expect(saved.lines).toHaveLength(2)
     expect(saved.lines.every((l) => !isEmptyLine(l))).toBe(true)
-    // إعادة فتح المسودة تكمّلها لعشرة أسطر في المحرر
-    expect(padEntryLines(saved).lines).toHaveLength(MIN_EDITOR_LINES)
+    // إعادة فتح المسودة تبقيها على سطريها المحفوظين
+    expect(padEntryLines(saved).lines).toHaveLength(2)
   })
 
   it('سطر ممتلئ جزئيًا يبقى خاضعًا للتحقق ولا يُتجاهل كالفارغ', () => {
@@ -182,26 +183,61 @@ describe('واجهة القيود اليومية', () => {
     ).toBeInTheDocument()
   })
 
-  it('قيد جديد يفتح بعشرة أسطر فارغة وزر إضافة سطر يزيدها', async () => {
+  it('قيد جديد يفتح بسطرين فارغين فقط وزر إضافة سطر يزيدها', async () => {
     const user = userEvent.setup()
     const { container } = renderPage()
     await user.click(screen.getByRole('button', { name: /قيد جديد/ }))
     expect(await screen.findByText('حركات القيد')).toBeInTheDocument()
     const rows = () =>
-      container.querySelectorAll('.journal-lines-table tbody tr')
-    expect(rows()).toHaveLength(MIN_EDITOR_LINES)
+      container.querySelectorAll('.app-editable-grid tbody tr')
+    expect(rows()).toHaveLength(2)
     await user.click(screen.getByRole('button', { name: /إضافة سطر/ }))
-    expect(rows()).toHaveLength(MIN_EDITOR_LINES + 1)
+    expect(rows()).toHaveLength(3)
   })
 
-  it('تعديل مسودة قائمة يفتح بأسطرها مكمّلة لعشرة وحفظها لا يحفظ الفارغة', async () => {
+  it('Enter ينزل لنفس العمود، وفي آخر سطر يفتح سطرًا ثالثًا، وTab في آخر خانة يفتح سطرًا', async () => {
+    const user = userEvent.setup()
+    const { container } = renderPage()
+    await user.click(screen.getByRole('button', { name: /قيد جديد/ }))
+    expect(await screen.findByText('حركات القيد')).toBeInTheDocument()
+    const rows = () => container.querySelectorAll('.app-editable-grid tbody tr')
+    const cellInput = (row: number, col: number) =>
+      container.querySelector<HTMLElement>(
+        `[data-grid-row="${row}"][data-grid-col="${col}"] input`,
+      )!
+    const activeCell = () =>
+      (document.activeElement as HTMLElement).closest<HTMLElement>(
+        '[data-grid-row]',
+      )?.dataset
+
+    // عمود البيان التفصيلي هو الثاني ظاهريًا
+    cellInput(0, 1).focus()
+    fireEvent.keyDown(cellInput(0, 1), { key: 'Enter' })
+    expect(activeCell()).toMatchObject({ gridRow: '1', gridCol: '1' })
+    expect(rows()).toHaveLength(2)
+
+    // Enter ثانية في آخر سطر تفتح سطرًا ثالثًا وتنتقل إليه بنفس العمود
+    fireEvent.keyDown(cellInput(1, 1), { key: 'Enter' })
+    expect(rows()).toHaveLength(3)
+    expect(activeCell()).toMatchObject({ gridRow: '2', gridCol: '1' })
+
+    // Tab في آخر خانة بآخر عمود من آخر سطر يفتح سطرًا رابعًا وأول خانة فيه
+    const lastCol =
+      container.querySelectorAll('[data-grid-row="2"]').length - 1
+    cellInput(2, lastCol).focus()
+    fireEvent.keyDown(cellInput(2, lastCol), { key: 'Tab' })
+    expect(rows()).toHaveLength(4)
+    expect(activeCell()).toMatchObject({ gridRow: '3', gridCol: '0' })
+  })
+
+  it('تعديل مسودة قائمة يفتح بأسطرها المحفوظة وحفظها لا يحفظ الفارغة', async () => {
     const user = userEvent.setup()
     const { container } = renderPage()
     await user.click(screen.getByText('JV-1003'))
     expect(await screen.findByText('حركات القيد')).toBeInTheDocument()
     expect(
-      container.querySelectorAll('.journal-lines-table tbody tr'),
-    ).toHaveLength(MIN_EDITOR_LINES)
+      container.querySelectorAll('.app-editable-grid tbody tr'),
+    ).toHaveLength(2)
     await user.click(screen.getByRole('button', { name: 'حفظ كمسودة' }))
     expect(await screen.findByText(/حُفظ القيد كمسودة/)).toBeInTheDocument()
     // معاينة الطباعة تعرض السطرين المحفوظين فقط دون الأسطر الفارغة

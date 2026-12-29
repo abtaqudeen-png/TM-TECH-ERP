@@ -1,0 +1,114 @@
+/* جريد الإدخال المشترك: خلايا متصلة بحدود مشتركة خفيفة، صف تحت صف.
+   الألوان كلها من متغيرات هوية النظام (Ant Design) فتعمل في الوضعين. */
+.app-editable-grid-wrap {
+  overflow-x: auto;
+}
+
+.app-editable-grid {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  min-width: 760px;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--ant-color-border, #d9d9d9);
+}
+
+.app-editable-grid th,
+.app-editable-grid td {
+  border: 1px solid var(--ant-color-border-secondary, #e2e8f0);
+  padding: 0;
+  text-align: start;
+  vertical-align: middle;
+  height: 38px;
+}
+
+.app-editable-grid thead th {
+  background: var(--ant-color-fill-quaternary, #f5f7fa);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 6px 10px;
+  height: auto;
+}
+
+/* صفوف متناوبة خفيفة كجداول الأنظمة المحاسبية */
+.app-editable-grid tbody tr:nth-child(even) {
+  background: var(--ant-color-fill-quaternary, #f8fafc);
+}
+
+.app-editable-grid tbody tr:hover {
+  background: var(--ant-color-primary-bg, #eff6ff);
+}
+
+/* الصف الذي فيه التركيز مميز بلون الهوية الخفيف */
+.app-editable-grid tbody tr:focus-within {
+  background: var(--ant-color-primary-bg, #eff6ff);
+}
+
+.app-editable-grid td:focus-within {
+  box-shadow: inset 0 0 0 2px var(--ant-color-primary, #2563eb);
+}
+
+.app-editable-grid-index {
+  width: 44px;
+  text-align: center;
+  color: var(--ant-color-text-secondary, #64748b);
+  font-size: 13px;
+  background: var(--ant-color-fill-quaternary, #f5f7fa);
+}
+
+.app-editable-grid-actions {
+  width: 116px;
+  white-space: nowrap;
+  padding: 2px 6px;
+}
+
+.app-editable-grid-end {
+  text-align: end;
+}
+
+.app-editable-grid-center {
+  text-align: center;
+}
+
+/* التحرير داخل الخلية: الحقول بلا حدود ولا بطاقات، الخلية نفسها هي الإطار */
+.app-editable-grid td .ant-input,
+.app-editable-grid td .ant-input-number,
+.app-editable-grid td .ant-select,
+.app-editable-grid td .ant-select-selector {
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  min-height: 37px;
+}
+
+.app-editable-grid td .ant-input-number-input {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-editable-grid td .ant-select {
+  width: 100%;
+  min-width: 0;
+}
+
+.app-editable-grid td .ant-input,
+.app-editable-grid td .ant-input-number {
+  width: 100%;
+  min-width: 0;
+}
+
+.app-editable-grid tfoot td {
+  background: var(--ant-color-fill-quaternary, #f5f7fa);
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 6px 10px;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-editable-grid tbody tr {
+    transition: background-color 120ms ease;
+  }
+}

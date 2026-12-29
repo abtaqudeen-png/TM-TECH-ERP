@@ -131,7 +131,7 @@ function JournalEntriesPage() {
 
   const openExisting = (entry: JournalEntry) => {
     setErrors([])
-    // المسودة تُفتح بأسطرها مضافًا إليها فارغة حتى عشرة، والمرحّل كما هو للقراءة
+    // المسودة تُفتح بأسطرها المحفوظة، والمرحّل كما هو للقراءة
     const clone = structuredClone(entry)
     setEditing(entry.status === 'draft' ? padEntryLines(clone) : clone)
   }
@@ -144,7 +144,7 @@ function JournalEntriesPage() {
       setErrors(blocking)
       return
     }
-    // تُحفظ الأسطر الممتلئة فقط، ويبقى المحرر بعشرة أسطر جاهزة للإضافة
+    // تُحفظ الأسطر الممتلئة فقط ويبقى المحرر عليها
     const saved = withAudit(
       { ...stripEmptyLines(editing), status: 'draft' },
       'updated',
@@ -206,7 +206,7 @@ function JournalEntriesPage() {
         : kind === 'reverse'
           ? reverseEntry(entry, entries)
           : correctiveEntry(entry, entries)
-    // المشتق يُحفظ بأسطره الممتلئة فقط ويُفتح في المحرر مكمّلًا لعشرة
+    // المشتق يُحفظ بأسطره الممتلئة فقط ويُفتح في المحرر عليها
     upsert(stripEmptyLines(derived))
     setErrors([])
     setEditing(derived)

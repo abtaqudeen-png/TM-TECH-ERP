@@ -296,7 +296,7 @@
     "selectAccount": "Select account",
     "optional": "Optional",
     "linesTitle": "Entry lines",
-    "enterHint": "Enter in the last cell adds a new line",
+    "enterHint": "Enter moves to the line below; on the last line it adds a new one",
     "noEntries": "No matching entries",
     "summary": "List summary",
     "types": {

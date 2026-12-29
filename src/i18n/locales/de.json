@@ -296,7 +296,7 @@
     "selectAccount": "Konto wählen",
     "optional": "Optional",
     "linesTitle": "Buchungszeilen",
-    "enterHint": "Enter in letzter Zelle fügt Zeile hinzu",
+    "enterHint": "Enter geht zur nächsten Zeile; in der letzten fügt es eine hinzu",
     "noEntries": "Keine Buchungen",
     "summary": "Listenübersicht",
     "types": {

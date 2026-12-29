@@ -296,7 +296,7 @@
     "selectAccount": "Seleccionar cuenta",
     "optional": "Opcional",
     "linesTitle": "Líneas del asiento",
-    "enterHint": "Intro en la última celda añade línea",
+    "enterHint": "Intro baja a la línea siguiente; en la última añade una nueva",
     "noEntries": "Sin asientos",
     "summary": "Resumen",
     "types": {

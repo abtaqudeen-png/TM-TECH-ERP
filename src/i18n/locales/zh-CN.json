@@ -296,7 +296,7 @@
     "selectAccount": "选择科目",
     "optional": "可选",
     "linesTitle": "凭证明细",
-    "enterHint": "在最后一格按 Enter 新增行",
+    "enterHint": "Enter 移到下一行；在最后一行会新增一行",
     "noEntries": "无匹配凭证",
     "summary": "列表汇总",
     "types": {

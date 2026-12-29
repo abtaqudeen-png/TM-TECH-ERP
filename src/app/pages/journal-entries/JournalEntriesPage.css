@@ -146,3 +146,7 @@
     grid-column: span 1;
   }
 }
+
+.journal-grid {
+  margin-bottom: 12px;
+}

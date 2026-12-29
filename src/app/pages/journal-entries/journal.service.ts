@@ -28,8 +28,8 @@ export function emptyLine(): JournalLine {
   }
 }
 
-// المحرر يفتح دائمًا بعشرة أسطر على الأقل حتى يملأ المحاسب دون ضغط زر كل مرة
-export const MIN_EDITOR_LINES = 10
+// القيد الجديد يفتح بسطرين فقط، وEnter في آخر سطر يفتح سطرًا جديدًا برقم تالٍ
+export const MIN_EDITOR_LINES = 2
 
 export function emptyLines(count: number): JournalLine[] {
   return Array.from({ length: count }, () => emptyLine())
@@ -65,7 +65,7 @@ export function stripEmptyLines(entry: JournalEntry): JournalEntry {
   return { ...entry, lines: filledLines(entry.lines) }
 }
 
-// نسخة المحرر: الأسطر المحفوظة مضافًا إليها أسطر فارغة حتى الحد الأدنى
+// نسخة المحرر: الأسطر المحفوظة كما هي، مكمّلة لسطرين إن نقصت
 export function padEntryLines(entry: JournalEntry): JournalEntry {
   if (entry.lines.length >= MIN_EDITOR_LINES) return entry
   return {

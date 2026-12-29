@@ -1,5 +1,5 @@
 // محرر القيد: البيانات الرئيسية أعلى الشاشة وجدول حركات مرن الأعمدة
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import {
   ArrowDownOutlined,
   ArrowUpOutlined,
@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next'
 import AppAlert from '../../../components/feedback/AppAlert'
 import AppButton from '../../../components/ui/AppButton'
 import AppCard from '../../../components/ui/AppCard'
+import AppEditableGrid from '../../../components/data-display/AppEditableGrid'
 import AppInput from '../../../components/forms/AppInput'
 import AppModal from '../../../components/feedback/AppModal'
 import AppSelect from '../../../components/forms/AppSelect'
@@ -70,7 +71,6 @@ function EntryEditor(props: Props) {
   const { t } = useTranslation()
   const { entry, files, permissions, columns } = props
   const [customizerOpen, setCustomizerOpen] = useState(false)
-  const tableRef = useRef<HTMLDivElement>(null)
   const readOnly = entry.status !== 'draft'
   const totals = entryTotals(entry)
   const period = periodForDate(entry.date)
@@ -86,7 +86,7 @@ function EntryEditor(props: Props) {
   const addLine = () => patch({ lines: [...entry.lines, emptyLine()] })
   const removeLine = (id: string) => {
     const remaining = entry.lines.filter((l) => l.id !== id)
-    // المحرر لا ينقص عن عشرة أسطر؛ إفراغ الكل يعيد عشرة فارغة جاهزة
+    // المحرر لا ينقص عن سطرين؛ إفراغ الكل يعيدهما فارغين
     patch({
       lines:
         remaining.length >= MIN_EDITOR_LINES
@@ -100,32 +100,6 @@ function EntryEditor(props: Props) {
     if (target < 0 || target >= lines.length) return
     ;[lines[index], lines[target]] = [lines[target], lines[index]]
     patch({ lines })
-  }
-
-  // إدخال بالكيبورد: Enter ينتقل للخلية التالية، وفي آخر سطر يضيف سطرًا
-  const onTableKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key !== 'Enter' || readOnly) return
-    const target = event.target as HTMLElement
-    if (target.tagName === 'TEXTAREA') return
-    event.preventDefault()
-    const focusables = Array.from(
-      tableRef.current?.querySelectorAll<HTMLElement>(
-        'input:not([disabled]), .ant-select-selector',
-      ) ?? [],
-    )
-    const index = focusables.indexOf(target)
-    const next = focusables[index + 1]
-    if (next) {
-      next.focus()
-    } else {
-      addLine()
-      requestAnimationFrame(() => {
-        const updated = tableRef.current?.querySelectorAll<HTMLElement>(
-          'input:not([disabled]), .ant-select-selector',
-        )
-        updated?.[focusables.length]?.focus()
-      })
-    }
   }
 
   const partyOptions = (type: string) =>
@@ -424,84 +398,75 @@ function EntryEditor(props: Props) {
           </Space>
         }
       >
-        <div
-          className="journal-table-wrap"
-          ref={tableRef}
-          onKeyDown={onTableKeyDown}
-        >
-          <table className="journal-lines-table">
-            <thead>
-              <tr>
-                <th style={{ width: 44 }}>#</th>
-                {visibleColumns.map((column) => (
-                  <th key={column.id} style={{ width: column.width }}>
-                    {t(columnDef(column.id).labelKey)}
-                  </th>
-                ))}
-                <th style={{ width: 120 }}>{t('journal.actions')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {entry.lines.map((line, index) => (
-                <tr key={line.id}>
-                  <td>{index + 1}</td>
-                  {visibleColumns.map((column) => (
-                    <td key={column.id}>{renderCell(line, column.id)}</td>
-                  ))}
-                  <td>
-                    <Space size={2}>
-                      <AppButton
-                        type="text"
-                        size="small"
-                        aria-label={t('journal.moveLineUp')}
-                        icon={<ArrowUpOutlined />}
-                        disabled={readOnly || index === 0}
-                        onClick={() => moveLine(index, -1)}
-                      />
-                      <AppButton
-                        type="text"
-                        size="small"
-                        aria-label={t('journal.moveLineDown')}
-                        icon={<ArrowDownOutlined />}
-                        disabled={readOnly || index === entry.lines.length - 1}
-                        onClick={() => moveLine(index, 1)}
-                      />
-                      <AppButton
-                        type="text"
-                        size="small"
-                        danger
-                        aria-label={t('journal.deleteLine')}
-                        icon={<DeleteOutlined />}
-                        disabled={readOnly}
-                        onClick={() => removeLine(line.id)}
-                      />
-                    </Space>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr>
-                <td />
-                {visibleColumns.map((column) => (
-                  <td key={column.id} className="journal-total-cell">
-                    {column.id === 'debit' &&
-                      `${t('journal.totalDebit')}: ${formatNumber(totals.debit)}`}
-                    {column.id === 'credit' &&
-                      `${t('journal.totalCredit')}: ${formatNumber(totals.credit)}`}
-                    {column.id === 'description' &&
-                      `${t('journal.difference')}: ${formatNumber(totals.difference)}`}
-                  </td>
-                ))}
-                <td>
-                  <Tag color={totals.balanced ? 'green' : 'red'}>
-                    {totals.balanced ? t('journal.balanced') : t('journal.unbalanced')}
-                  </Tag>
+        {/* جريد الحركات المشترك: صف تحت صف، وEnter ينزل بنفس العمود */}
+        <AppEditableGrid
+          className="journal-grid"
+          ariaLabel={t('journal.linesTitle')}
+          rows={entry.lines}
+          rowKey={(line) => line.id}
+          readOnly={readOnly}
+          onAddRow={addLine}
+          columns={visibleColumns.map((column) => ({
+            id: column.id,
+            title: t(columnDef(column.id).labelKey),
+            width: column.width,
+            align:
+              column.id === 'debit' || column.id === 'credit'
+                ? ('end' as const)
+                : undefined,
+            render: (line: JournalLine) => renderCell(line, column.id),
+          }))}
+          actionsTitle={t('journal.actions')}
+          actions={(line, index) => (
+            <Space size={2}>
+              <AppButton
+                type="text"
+                size="small"
+                aria-label={t('journal.moveLineUp')}
+                icon={<ArrowUpOutlined />}
+                disabled={readOnly || index === 0}
+                onClick={() => moveLine(index, -1)}
+              />
+              <AppButton
+                type="text"
+                size="small"
+                aria-label={t('journal.moveLineDown')}
+                icon={<ArrowDownOutlined />}
+                disabled={readOnly || index === entry.lines.length - 1}
+                onClick={() => moveLine(index, 1)}
+              />
+              <AppButton
+                type="text"
+                size="small"
+                danger
+                aria-label={t('journal.deleteLine')}
+                icon={<DeleteOutlined />}
+                disabled={readOnly}
+                onClick={() => removeLine(line.id)}
+              />
+            </Space>
+          )}
+          footer={
+            <tr>
+              <td />
+              {visibleColumns.map((column) => (
+                <td key={column.id} className="journal-total-cell">
+                  {column.id === 'debit' &&
+                    `${t('journal.totalDebit')}: ${formatNumber(totals.debit)}`}
+                  {column.id === 'credit' &&
+                    `${t('journal.totalCredit')}: ${formatNumber(totals.credit)}`}
+                  {column.id === 'description' &&
+                    `${t('journal.difference')}: ${formatNumber(totals.difference)}`}
                 </td>
-              </tr>
-            </tfoot>
-          </table>
-        </div>
+              ))}
+              <td>
+                <Tag color={totals.balanced ? 'green' : 'red'}>
+                  {totals.balanced ? t('journal.balanced') : t('journal.unbalanced')}
+                </Tag>
+              </td>
+            </tr>
+          }
+        />
         {!readOnly && (
           <AppButton icon={<PlusOutlined />} onClick={addLine}>
             {t('journal.addLine')}
