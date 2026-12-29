@@ -147,7 +147,10 @@
       "fullscreen": "Tam ekran",
       "help": "Kısayol yardımı",
       "quickSearch": "Genel arama ve hızlı geçiş",
-      "print": "Belgeyi yazdır"
+      "print": "Belgeyi yazdır",
+      "newDocument": "Ekranda yeni belge veya fatura",
+      "focusSearch": "Ekran aramasına odaklan",
+      "postDocument": "Belgeyi onayla ve kaydet"
     }
   },
   "modules": {
@@ -351,7 +354,8 @@
       "rentExpense": "Kira gideri",
       "salariesExpense": "Maaş gideri",
       "transportExpense": "Nakliye gideri",
-      "repCommission": "Temsilci komisyonları"
+      "repCommission": "Temsilci komisyonları",
+      "vatReceivable": "İndirilecek KDV"
     },
     "parties": {
       "custNoor": "Al-Noor Trading",
@@ -448,6 +452,113 @@
     "mockMovements": {
       "salesInvoiceNoor": "Al Noor şirketine vadeli satış faturası",
       "purchaseInvoiceAtlas": "Atlas tedarikçisinden alış faturası"
+    }
+  },
+  "invoices": {
+    "salesTitle": "Satış Faturaları",
+    "purchaseTitle": "Alış Faturaları",
+    "salesSubtitle": "Satış faturalarını arayın, oluşturun ve düzenleyin",
+    "purchaseSubtitle": "Alış faturalarını arayın, oluşturun ve düzenleyin",
+    "newSales": "Yeni satış faturası",
+    "newPurchase": "Yeni alış faturası",
+    "searchPlaceholder": "Fatura no, taraf, ürün veya referansla arayın…",
+    "allParties": "Tüm taraflar",
+    "dateFrom": "Başlangıç tarihi",
+    "dateTo": "Bitiş tarihi",
+    "number": "Fatura numarası",
+    "date": "Fatura tarihi",
+    "partyCustomer": "Müşteri",
+    "partySupplier": "Tedarikçi",
+    "paymentType": "Ödeme türü",
+    "cash": "Nakit",
+    "credit": "Vadeli",
+    "warehouse": "Ana depo",
+    "moreOptions": "Diğer seçenekler",
+    "dueDate": "Vade tarihi",
+    "linesTitle": "Fatura ürünleri",
+    "selectItem": "Ürün seçin",
+    "selectParty": "Taraf seçin",
+    "totalsTitle": "Fatura toplamları",
+    "gross": "Ürünler toplamı",
+    "lineDiscounts": "Satır indirimleri",
+    "subtotal": "Fatura indirimi öncesi ara toplam",
+    "invoiceDiscount": "Fatura geneli indirim",
+    "defaultTax": "Varsayılan vergi oranı %",
+    "taxHint": "Fatura ve satırda düzenlenebilir demo oranı, onaylı vergi kuralı değil",
+    "taxTotal": "Vergi toplamı",
+    "net": "Net toplam",
+    "paid": "Ödenen",
+    "remaining": "Kalan",
+    "previewTitle": "Oluşan muhasebe kaydı önizlemesi",
+    "previewHint": "Yalnızca arayüz önizlemesi, deftere gerçek kayıt yok",
+    "summary": "Liste özeti",
+    "demoHint": "Arka uç bağlanana kadar bu tarayıcıda demo saklama, veritabanı değil",
+    "saved": "Fatura taslak olarak kaydedildi.",
+    "postedOk": "Fatura arayüzde kaydedildi.",
+    "cancelConfirmTitle": "Bu fatura iptal edilsin mi?",
+    "cancelConfirmBody": "Fatura iptal olarak görünür kalır, silinmez.",
+    "postedReadOnly": "Bu fatura kaydedildi, doğrudan düzenlenemez.",
+    "cancelledReadOnly": "Bu fatura iptal edildi.",
+    "noInvoices": "Eşleşen fatura yok",
+    "edit": "Düzenle",
+    "post": "Onayla ve kaydet",
+    "columns": {
+      "item": "Ürün",
+      "unit": "Birim",
+      "quantity": "Miktar",
+      "warehouse": "Satır deposu",
+      "unitPrice": "Birim fiyat",
+      "discountPercent": "İndirim %",
+      "taxPercent": "Vergi %",
+      "lineTotal": "Toplam",
+      "barcode": "Barkod",
+      "expiry": "Son kullanma tarihi",
+      "serial": "Seri numarası"
+    },
+    "units": {
+      "piece": "Adet",
+      "box": "Kutu",
+      "carton": "Koli",
+      "kg": "Kilogram"
+    },
+    "warehouses": {
+      "main": "Ana depo",
+      "east": "Doğu deposu",
+      "returns": "İade deposu"
+    },
+    "items": {
+      "rice": "Basmati pirinci",
+      "oil": "Bitkisel yağ 1,5 L",
+      "sugar": "Beyaz şeker",
+      "tea": "Siyah çay 100 poşet",
+      "milk": "Uzun ömürlü süt koli",
+      "detergent": "Çamaşır deterjanı"
+    },
+    "mock": {
+      "salesNoor": "Al-Noor’a vadeli satış",
+      "salesSafa": "Al-Safa’ya nakit satış",
+      "purchaseAtlas": "Atlas’tan stok alımı",
+      "purchaseDelta": "Delta’dan nakit alım"
+    },
+    "preview": {
+      "salesParty": "Satış faturasından müşteri alacağı / nakit",
+      "salesRevenue": "Satış geliri",
+      "salesTax": "Ödenecek KDV",
+      "purchaseInventory": "Alış faturasından stok",
+      "purchaseTax": "İndirilecek KDV",
+      "purchaseParty": "Alış faturasından tedarikçi borcu / nakit"
+    },
+    "errors": {
+      "noParty": "Müşteri veya tedarikçi gerekli",
+      "noDate": "Fatura tarihi gerekli",
+      "noLines": "Faturada en az bir dolu ürün gerekli",
+      "lineItem": "Her dolu satırda ürün gerekli",
+      "lineQuantity": "Miktar sıfırdan büyük olmalı",
+      "linePrice": "Birim fiyat negatif olamaz",
+      "lineAccountNotPostable": "Üst hesaba kayıt yapılamaz",
+      "duplicateNumber": "Bu türde fatura numarası zaten kullanılıyor",
+      "discountTooLarge": "Fatura indirimi ara toplamdan büyük",
+      "paidTooLarge": "Ödenen net toplamdan büyük"
     }
   }
 }

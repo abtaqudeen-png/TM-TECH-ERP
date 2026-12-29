@@ -64,7 +64,7 @@ function AppEditableGrid<Row>({
   const totalWidth =
     44 +
     columns.reduce((sum, c) => sum + (c.width ?? 160), 0) +
-    (actions ? 116 : 0)
+    (actions ? 140 : 0)
   const wrapRef = useRef<HTMLDivElement>(null)
   // خلية مطلوب تركيزها بعد إضافة سطر جديد وإعادة العرض
   const pendingFocus = useRef<{ row: number; col: number } | null>(null)
@@ -135,7 +135,7 @@ function AppEditableGrid<Row>({
               style={{ width: `${((column.width ?? 160) / totalWidth) * 100}%` }}
             />
           ))}
-          {actions && <col style={{ width: `${(116 / totalWidth) * 100}%` }} />}
+          {actions && <col style={{ width: `${(140 / totalWidth) * 100}%` }} />}
         </colgroup>
         <thead>
           <tr>

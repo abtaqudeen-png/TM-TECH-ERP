@@ -147,7 +147,10 @@
       "fullscreen": "Vollbild",
       "help": "Kürzelhilfe",
       "quickSearch": "Globale Suche und Schnellnavigation",
-      "print": "Dokument drucken"
+      "print": "Dokument drucken",
+      "newDocument": "Neues Dokument oder Rechnung",
+      "focusSearch": "Bildschirmsuche fokussieren",
+      "postDocument": "Dokument genehmigen und buchen"
     }
   },
   "modules": {
@@ -351,7 +354,8 @@
       "rentExpense": "Mietaufwand",
       "salariesExpense": "Gehälter",
       "transportExpense": "Transportaufwand",
-      "repCommission": "Vertreterprovisionen"
+      "repCommission": "Vertreterprovisionen",
+      "vatReceivable": "Vorsteuer"
     },
     "parties": {
       "custNoor": "Al-Noor Trading",
@@ -448,6 +452,113 @@
     "mockMovements": {
       "salesInvoiceNoor": "Verkaufsrechnung auf Ziel an Al Noor",
       "purchaseInvoiceAtlas": "Einkaufsrechnung von Atlas"
+    }
+  },
+  "invoices": {
+    "salesTitle": "Verkaufsrechnungen",
+    "purchaseTitle": "Einkaufsrechnungen",
+    "salesSubtitle": "Verkaufsrechnungen suchen, erstellen und bearbeiten",
+    "purchaseSubtitle": "Einkaufsrechnungen suchen, erstellen und bearbeiten",
+    "newSales": "Neue Verkaufsrechnung",
+    "newPurchase": "Neue Einkaufsrechnung",
+    "searchPlaceholder": "Nach Rechnungsnummer, Partei, Artikel oder Referenz suchen…",
+    "allParties": "Alle Parteien",
+    "dateFrom": "Von Datum",
+    "dateTo": "Bis Datum",
+    "number": "Rechnungsnummer",
+    "date": "Rechnungsdatum",
+    "partyCustomer": "Kunde",
+    "partySupplier": "Lieferant",
+    "paymentType": "Zahlungsart",
+    "cash": "Bar",
+    "credit": "Kredit",
+    "warehouse": "Hauptlager",
+    "moreOptions": "Weitere Optionen",
+    "dueDate": "Fälligkeitsdatum",
+    "linesTitle": "Rechnungspositionen",
+    "selectItem": "Artikel wählen",
+    "selectParty": "Partei wählen",
+    "totalsTitle": "Rechnungssummen",
+    "gross": "Positionen gesamt",
+    "lineDiscounts": "Positionsrabatte",
+    "subtotal": "Zwischensumme vor Rechnungsrabatt",
+    "invoiceDiscount": "Gesamtrechnungsrabatt",
+    "defaultTax": "Standardsteuersatz %",
+    "taxHint": "Demo-Satz, je Rechnung und Position änderbar, keine genehmigte Steuerregel",
+    "taxTotal": "Steuer gesamt",
+    "net": "Nettobetrag",
+    "paid": "Bezahlt",
+    "remaining": "Restbetrag",
+    "previewTitle": "Vorschau der Buchung",
+    "previewHint": "Nur Oberflächenvorschau, keine echte Buchung",
+    "summary": "Listenübersicht",
+    "demoHint": "Demo-Speicher in diesem Browser, keine Datenbank",
+    "saved": "Rechnung als Entwurf gespeichert.",
+    "postedOk": "Rechnung in der Oberfläche gebucht.",
+    "cancelConfirmTitle": "Diese Rechnung stornieren?",
+    "cancelConfirmBody": "Die Rechnung bleibt als storniert sichtbar.",
+    "postedReadOnly": "Diese Rechnung ist gebucht und nicht direkt änderbar.",
+    "cancelledReadOnly": "Diese Rechnung ist storniert.",
+    "noInvoices": "Keine passenden Rechnungen",
+    "edit": "Bearbeiten",
+    "post": "Genehmigen und buchen",
+    "columns": {
+      "item": "Artikel",
+      "unit": "Einheit",
+      "quantity": "Menge",
+      "warehouse": "Positionslager",
+      "unitPrice": "Einzelpreis",
+      "discountPercent": "Rabatt %",
+      "taxPercent": "Steuer %",
+      "lineTotal": "Gesamt",
+      "barcode": "Barcode",
+      "expiry": "Ablaufdatum",
+      "serial": "Seriennummer"
+    },
+    "units": {
+      "piece": "Stück",
+      "box": "Schachtel",
+      "carton": "Karton",
+      "kg": "Kilogramm"
+    },
+    "warehouses": {
+      "main": "Hauptlager",
+      "east": "Ost-Lager",
+      "returns": "Retourenlager"
+    },
+    "items": {
+      "rice": "Basmati-Reis",
+      "oil": "Pflanzenöl 1,5 L",
+      "sugar": "Weißer Zucker",
+      "tea": "Schwarzer Tee 100 Beutel",
+      "milk": "H-Milch Karton",
+      "detergent": "Waschmittel"
+    },
+    "mock": {
+      "salesNoor": "Kreditverkauf an Al-Noor",
+      "salesSafa": "Barverkauf an Al-Safa",
+      "purchaseAtlas": "Lagereinkauf von Atlas",
+      "purchaseDelta": "Bareinkauf von Delta"
+    },
+    "preview": {
+      "salesParty": "Kundenforderung / Kasse aus Verkaufsrechnung",
+      "salesRevenue": "Verkaufserlöse",
+      "salesTax": "Umsatzsteuer Verbindlichkeit",
+      "purchaseInventory": "Lager aus Einkaufsrechnung",
+      "purchaseTax": "Vorsteuer",
+      "purchaseParty": "Lieferantenverbindlichkeit / Kasse"
+    },
+    "errors": {
+      "noParty": "Kunde oder Lieferant erforderlich",
+      "noDate": "Rechnungsdatum erforderlich",
+      "noLines": "Rechnung braucht mindestens eine gefüllte Position",
+      "lineItem": "Jede gefüllte Position braucht einen Artikel",
+      "lineQuantity": "Menge muss über null sein",
+      "linePrice": "Einzelpreis darf nicht negativ sein",
+      "lineAccountNotPostable": "Keine Buchung auf Sammelkonto",
+      "duplicateNumber": "Rechnungsnummer für diese Art bereits verwendet",
+      "discountTooLarge": "Rechnungsrabatt übersteigt Zwischensumme",
+      "paidTooLarge": "Bezahlt übersteigt Nettobetrag"
     }
   }
 }

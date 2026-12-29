@@ -26,10 +26,25 @@ const ShortcutPage = lazy(() => import('../pages/shortcuts/ShortcutPage'))
 const JournalEntriesPage = lazy(
   () => import('../pages/journal-entries/JournalEntriesPage'),
 )
+// شاشتا الفواتير المنفذتان تحلان محل الصفحات المؤقتة في تبويباتهما
+const SalesInvoicesPage = lazy(
+  () => import('../pages/invoices/SalesInvoicesPage'),
+)
+const PurchaseInvoicesPage = lazy(
+  () => import('../pages/invoices/PurchaseInvoicesPage'),
+)
 
 function TabPage({ path }: { path: string }) {
   if (path === HOME_PATH) return <HomePage />
   if (path === '/modules/journalEntries') return <JournalEntriesPage />
+  if (path === '/modules/sales' || path === '/shortcuts/salesInvoices')
+    return <SalesInvoicesPage />
+  if (
+    path === '/modules/purchases' ||
+    path === '/shortcuts/purchaseInvoices' ||
+    path === '/shortcuts/purchaseInvoice'
+  )
+    return <PurchaseInvoicesPage />
   const moduleMatch = path.match(/^\/modules\/([^/]+)$/)
   if (moduleMatch) return <ModulePage moduleId={moduleMatch[1]} />
   const shortcutMatch = path.match(/^\/shortcuts\/([^/]+)$/)

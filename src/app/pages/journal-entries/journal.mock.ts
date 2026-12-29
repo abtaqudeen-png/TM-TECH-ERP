@@ -19,6 +19,7 @@ export const chartAccounts: ChartAccount[] = [
   { id: 'bank', code: '1020', nameKey: 'journal.accounts.bank', postable: true },
   { id: 'receivables', code: '1030', nameKey: 'journal.accounts.receivables', postable: true },
   { id: 'inventory', code: '1040', nameKey: 'journal.accounts.inventory', postable: true },
+  { id: 'vatReceivable', code: '1050', nameKey: 'journal.accounts.vatReceivable', postable: true },
   { id: 'liabilities', code: '2000', nameKey: 'journal.accounts.liabilities', postable: false },
   { id: 'payables', code: '2010', nameKey: 'journal.accounts.payables', postable: true },
   { id: 'vatPayable', code: '2020', nameKey: 'journal.accounts.vatPayable', postable: true },

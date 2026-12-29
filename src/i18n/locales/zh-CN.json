@@ -147,7 +147,10 @@
       "fullscreen": "全屏",
       "help": "快捷键帮助",
       "quickSearch": "全局搜索与快速导航",
-      "print": "打印单据"
+      "print": "打印单据",
+      "newDocument": "新建单据或发票",
+      "focusSearch": "聚焦屏幕搜索",
+      "postDocument": "批准并过账单据"
     }
   },
   "modules": {
@@ -351,7 +354,8 @@
       "rentExpense": "租金费用",
       "salariesExpense": "工资费用",
       "transportExpense": "运输费用",
-      "repCommission": "业务员佣金"
+      "repCommission": "业务员佣金",
+      "vatReceivable": "可抵扣增值税"
     },
     "parties": {
       "custNoor": "Al-Noor 贸易",
@@ -448,6 +452,113 @@
     "mockMovements": {
       "salesInvoiceNoor": "向 Al Noor 的赊销发票",
       "purchaseInvoiceAtlas": "Atlas 供应商采购发票"
+    }
+  },
+  "invoices": {
+    "salesTitle": "销售发票",
+    "purchaseTitle": "采购发票",
+    "salesSubtitle": "搜索、创建和编辑销售发票",
+    "purchaseSubtitle": "搜索、创建和编辑采购发票",
+    "newSales": "新建销售发票",
+    "newPurchase": "新建采购发票",
+    "searchPlaceholder": "按发票号、往来方、商品或参考搜索…",
+    "allParties": "全部往来方",
+    "dateFrom": "开始日期",
+    "dateTo": "结束日期",
+    "number": "发票号",
+    "date": "发票日期",
+    "partyCustomer": "客户",
+    "partySupplier": "供应商",
+    "paymentType": "付款类型",
+    "cash": "现金",
+    "credit": "赊账",
+    "warehouse": "主仓库",
+    "moreOptions": "更多选项",
+    "dueDate": "到期日",
+    "linesTitle": "发票明细",
+    "selectItem": "选择商品",
+    "selectParty": "选择往来方",
+    "totalsTitle": "发票合计",
+    "gross": "商品合计",
+    "lineDiscounts": "行折扣",
+    "subtotal": "发票折扣前小计",
+    "invoiceDiscount": "整单折扣",
+    "defaultTax": "默认税率 %",
+    "taxHint": "演示税率，可按发票和行修改，非已批准税务规则",
+    "taxTotal": "税额合计",
+    "net": "净额",
+    "paid": "已付",
+    "remaining": "剩余",
+    "previewTitle": "生成的会计分录预览",
+    "previewHint": "仅界面预览，未真实过账",
+    "summary": "列表汇总",
+    "demoHint": "后端连接前在此浏览器演示存储，非数据库",
+    "saved": "发票已保存为草稿。",
+    "postedOk": "发票已在界面过账。",
+    "cancelConfirmTitle": "取消此发票？",
+    "cancelConfirmBody": "发票将以已取消状态保留，不会删除。",
+    "postedReadOnly": "此发票已过账，不能直接编辑。",
+    "cancelledReadOnly": "此发票已取消。",
+    "noInvoices": "无匹配发票",
+    "edit": "编辑",
+    "post": "批准并过账",
+    "columns": {
+      "item": "商品",
+      "unit": "单位",
+      "quantity": "数量",
+      "warehouse": "行仓库",
+      "unitPrice": "单价",
+      "discountPercent": "折扣 %",
+      "taxPercent": "税 %",
+      "lineTotal": "合计",
+      "barcode": "条码",
+      "expiry": "有效期",
+      "serial": "序列号"
+    },
+    "units": {
+      "piece": "件",
+      "box": "盒",
+      "carton": "箱",
+      "kg": "千克"
+    },
+    "warehouses": {
+      "main": "主仓库",
+      "east": "东部仓库",
+      "returns": "退货仓库"
+    },
+    "items": {
+      "rice": "巴斯马蒂米",
+      "oil": "植物油 1.5升",
+      "sugar": "白糖",
+      "tea": "红茶100包",
+      "milk": "常温奶整箱",
+      "detergent": "洗衣液"
+    },
+    "mock": {
+      "salesNoor": "赊销给 Al-Noor",
+      "salesSafa": "现金销售给 Al-Safa",
+      "purchaseAtlas": "向 Atlas 采购库存",
+      "purchaseDelta": "向 Delta 现金采购"
+    },
+    "preview": {
+      "salesParty": "销售发票应收/现金",
+      "salesRevenue": "销售收入",
+      "salesTax": "应交增值税",
+      "purchaseInventory": "采购发票库存",
+      "purchaseTax": "可抵扣增值税",
+      "purchaseParty": "采购发票应付/现金"
+    },
+    "errors": {
+      "noParty": "客户或供应商必填",
+      "noDate": "发票日期必填",
+      "noLines": "发票至少需要一行已填商品",
+      "lineItem": "每行已填明细需要商品",
+      "lineQuantity": "每行数量必须大于零",
+      "linePrice": "单价不能为负",
+      "lineAccountNotPostable": "不能过账到汇总账户",
+      "duplicateNumber": "该类型发票号已被使用",
+      "discountTooLarge": "发票折扣超过小计",
+      "paidTooLarge": "已付超过发票净额"
     }
   }
 }

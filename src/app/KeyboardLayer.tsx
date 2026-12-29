@@ -71,6 +71,17 @@ function KeyboardLayer() {
       const { action } = shortcut
       if (action.type === 'shortcut') {
         navigate(shortcutPath(action.shortcutId))
+      } else if (action.type === 'path') {
+        navigate(action.path)
+      } else if (action.type === 'pageAction') {
+        // الشاشة المفتوحة تستجيب وتمنع الحدث؛ بلا مستند تنبيه صادق
+        const handled = !window.dispatchEvent(
+          new CustomEvent('tm-tech-page-action', {
+            detail: action.actionId,
+            cancelable: true,
+          }),
+        )
+        if (!handled) void messageApi.info(t('keyboard.noDocument'))
       } else if (action.type === 'search') {
         openSearch()
       } else if (action.type === 'help') {
@@ -95,8 +106,18 @@ function KeyboardLayer() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (anyModalOpen) return
-      if (isTypingTarget(event.target)) return
       const shortcut = matchKeyboardShortcut(event)
+      // أزرار الوظائف وCtrl وAlt تعمل حتى أثناء الكتابة في خانة،
+      // والحروف العادية وحدها لا تُسرق من مواضع الكتابة
+      if (
+        isTypingTarget(event.target) &&
+        shortcut &&
+        !/^F\d+$/.test(shortcut.key) &&
+        !shortcut.ctrl &&
+        !shortcut.alt
+      ) {
+        return
+      }
       if (!shortcut) return
       event.preventDefault()
       runShortcut(shortcut)

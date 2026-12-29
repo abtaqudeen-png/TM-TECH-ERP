@@ -8,6 +8,10 @@
 export type KeyboardAction =
   // فتح صفحة اختصار موجودة في سجل الاختصارات (قريبًا حتى تُبنى شاشتها)
   | { type: 'shortcut'; shortcutId: string }
+  // انتقال مباشر لمسار شاشة منفذة، كفاتورة جديدة بـ F2 وF3
+  | { type: 'path'; path: string }
+  // فعل داخل الشاشة المفتوحة نفسها: جديد، بحث، حفظ، ترحيل، طباعة
+  | { type: 'pageAction'; actionId: string }
   // بحث شامل وانتقال سريع
   | { type: 'search' }
   // نافذة مساعدة الاختصارات
@@ -22,6 +26,7 @@ export interface KeyboardShortcut {
   // المفتاح كما يصل في حدث لوحة المفاتيح
   key: string
   ctrl?: boolean
+  alt?: boolean
   shift?: boolean
   // النص المعروض للمستخدم في المساعدة والتلميحات
   displayKeys: string
@@ -47,7 +52,7 @@ export const keyboardShortcuts: KeyboardShortcut[] = [
     displayKeys: 'F2',
     scope: 'global',
     descriptionKey: 'keyboard.actions.salesInvoice',
-    action: { type: 'shortcut', shortcutId: 'salesInvoices' },
+    action: { type: 'path', path: '/modules/sales?new=1' },
   },
   {
     id: 'purchaseInvoice',
@@ -55,7 +60,7 @@ export const keyboardShortcuts: KeyboardShortcut[] = [
     displayKeys: 'F3',
     scope: 'global',
     descriptionKey: 'keyboard.actions.purchaseInvoice',
-    action: { type: 'shortcut', shortcutId: 'purchaseInvoice' },
+    action: { type: 'path', path: '/modules/purchases?new=1' },
   },
   {
     id: 'globalSearch',
@@ -103,15 +108,15 @@ export const keyboardShortcuts: KeyboardShortcut[] = [
     displayKeys: 'F9',
     scope: 'global',
     descriptionKey: 'keyboard.actions.save',
-    action: { type: 'notice', messageKey: 'keyboard.noDocument' },
+    action: { type: 'pageAction', actionId: 'saveDocument' },
   },
   {
     id: 'saveAndPrint',
     key: 'F10',
     displayKeys: 'F10',
     scope: 'global',
-    descriptionKey: 'keyboard.actions.saveAndPrint',
-    action: { type: 'notice', messageKey: 'keyboard.noDocument' },
+    descriptionKey: 'keyboard.actions.postDocument',
+    action: { type: 'pageAction', actionId: 'postDocument' },
   },
   {
     id: 'fullscreen',
@@ -153,7 +158,7 @@ export const keyboardShortcuts: KeyboardShortcut[] = [
     displayKeys: 'Ctrl+S',
     scope: 'global',
     descriptionKey: 'keyboard.actions.save',
-    action: { type: 'notice', messageKey: 'keyboard.noDocument' },
+    action: { type: 'pageAction', actionId: 'saveDocument' },
   },
   {
     id: 'printCtrl',
@@ -162,7 +167,27 @@ export const keyboardShortcuts: KeyboardShortcut[] = [
     displayKeys: 'Ctrl+P',
     scope: 'global',
     descriptionKey: 'keyboard.actions.print',
-    action: { type: 'notice', messageKey: 'keyboard.noDocument' },
+    action: { type: 'pageAction', actionId: 'printDocument' },
+  },
+  {
+    // فاتورة أو مستند جديد داخل الشاشة المفتوحة دون ماوس
+    id: 'newDocument',
+    key: 'n',
+    alt: true,
+    displayKeys: 'Alt+N',
+    scope: 'global',
+    descriptionKey: 'keyboard.actions.newDocument',
+    action: { type: 'pageAction', actionId: 'newDocument' },
+  },
+  {
+    // تركيز خانة بحث الشاشة المفتوحة
+    id: 'focusSearch',
+    key: 'f',
+    alt: true,
+    displayKeys: 'Alt+F',
+    scope: 'global',
+    descriptionKey: 'keyboard.actions.focusSearch',
+    action: { type: 'pageAction', actionId: 'focusSearch' },
   },
 ]
 
@@ -170,7 +195,7 @@ export const keyboardShortcuts: KeyboardShortcut[] = [
 export function matchKeyboardShortcut(
   event: Pick<KeyboardEvent, 'key' | 'ctrlKey' | 'metaKey' | 'shiftKey' | 'altKey'>,
 ): KeyboardShortcut | undefined {
-  if (event.altKey) return undefined
+  // Alt مسموح فقط للاختصارات المعلنة به في السجل
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key
   return keyboardShortcuts.find((shortcut) => {
     const shortcutKey =
@@ -179,6 +204,7 @@ export function matchKeyboardShortcut(
     // Ctrl على ويندوز ولينكس وCmd على ماك بالمعنى نفسه
     const wantsCtrl = shortcut.ctrl === true
     if (wantsCtrl !== (event.ctrlKey || event.metaKey)) return false
+    if ((shortcut.alt === true) !== event.altKey) return false
     // علامة الاستفهام تأتي مع Shift في أغلب التخطيطات، فلا نشترط غيابه لها
     if (shortcut.key !== '?' && shortcut.shift !== true && event.shiftKey) {
       return false
@@ -189,6 +215,10 @@ export function matchKeyboardShortcut(
 
 // زر الوظيفة المرتبط باختصار قائمة «المزيد» إن وجد، لتلميحه بجانب عنوانه
 export function functionKeyForShortcut(shortcutId: string): string | undefined {
+  // F2 وF3 يفتحان فاتورة جديدة مباشرة في شاشتي الفواتير المنفذتين
+  if (shortcutId === 'salesInvoices') return 'F2'
+  if (shortcutId === 'purchaseInvoices' || shortcutId === 'purchaseInvoice')
+    return 'F3'
   return keyboardShortcuts.find(
     (shortcut) =>
       shortcut.action.type === 'shortcut' &&

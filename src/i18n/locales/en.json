@@ -147,7 +147,10 @@
       "fullscreen": "Full screen",
       "help": "Shortcut help",
       "quickSearch": "Global search and quick navigation",
-      "print": "Print document"
+      "print": "Print document",
+      "newDocument": "New document or invoice on screen",
+      "focusSearch": "Focus screen search",
+      "postDocument": "Approve and post document"
     }
   },
   "modules": {
@@ -351,7 +354,8 @@
       "rentExpense": "Rent expense",
       "salariesExpense": "Salaries expense",
       "transportExpense": "Transport expense",
-      "repCommission": "Representative commissions"
+      "repCommission": "Representative commissions",
+      "vatReceivable": "Recoverable VAT"
     },
     "parties": {
       "custNoor": "Al-Noor Trading",
@@ -448,6 +452,113 @@
     "mockMovements": {
       "salesInvoiceNoor": "Credit sales invoice to Al Noor",
       "purchaseInvoiceAtlas": "Purchase invoice from Atlas supplier"
+    }
+  },
+  "invoices": {
+    "salesTitle": "Sales Invoices",
+    "purchaseTitle": "Purchase Invoices",
+    "salesSubtitle": "Search, create and edit sales invoices",
+    "purchaseSubtitle": "Search, create and edit purchase invoices",
+    "newSales": "New sales invoice",
+    "newPurchase": "New purchase invoice",
+    "searchPlaceholder": "Search by invoice number, party, item or reference…",
+    "allParties": "All parties",
+    "dateFrom": "From date",
+    "dateTo": "To date",
+    "number": "Invoice number",
+    "date": "Invoice date",
+    "partyCustomer": "Customer",
+    "partySupplier": "Supplier",
+    "paymentType": "Payment type",
+    "cash": "Cash",
+    "credit": "Credit",
+    "warehouse": "Main warehouse",
+    "moreOptions": "More options",
+    "dueDate": "Due date",
+    "linesTitle": "Invoice items",
+    "selectItem": "Select item",
+    "selectParty": "Select party",
+    "totalsTitle": "Invoice totals",
+    "gross": "Items total",
+    "lineDiscounts": "Line discounts",
+    "subtotal": "Subtotal before invoice discount",
+    "invoiceDiscount": "Whole-invoice discount",
+    "defaultTax": "Default tax rate %",
+    "taxHint": "Demo rate editable per invoice and line, not an approved tax rule",
+    "taxTotal": "Tax total",
+    "net": "Net total",
+    "paid": "Paid",
+    "remaining": "Remaining",
+    "previewTitle": "Generated accounting entry preview",
+    "previewHint": "Interface preview only, no real posting to the ledger",
+    "summary": "List summary",
+    "demoHint": "Demo storage in this browser until backend connection, not a database",
+    "saved": "Invoice saved as draft.",
+    "postedOk": "Invoice posted in the interface.",
+    "cancelConfirmTitle": "Cancel this invoice?",
+    "cancelConfirmBody": "The invoice stays visible as cancelled and is not deleted.",
+    "postedReadOnly": "This invoice is posted and cannot be edited directly. Copy or cancel it.",
+    "cancelledReadOnly": "This invoice is cancelled.",
+    "noInvoices": "No matching invoices",
+    "edit": "Edit",
+    "post": "Approve and post",
+    "columns": {
+      "item": "Item",
+      "unit": "Unit",
+      "quantity": "Quantity",
+      "warehouse": "Line warehouse",
+      "unitPrice": "Unit price",
+      "discountPercent": "Discount %",
+      "taxPercent": "Tax %",
+      "lineTotal": "Total",
+      "barcode": "Barcode",
+      "expiry": "Expiry date",
+      "serial": "Serial number"
+    },
+    "units": {
+      "piece": "Piece",
+      "box": "Box",
+      "carton": "Carton",
+      "kg": "Kilogram"
+    },
+    "warehouses": {
+      "main": "Main warehouse",
+      "east": "Eastern warehouse",
+      "returns": "Returns warehouse"
+    },
+    "items": {
+      "rice": "Basmati rice",
+      "oil": "Vegetable oil 1.5L",
+      "sugar": "White sugar",
+      "tea": "Black tea 100 bags",
+      "milk": "Long-life milk carton",
+      "detergent": "Laundry detergent"
+    },
+    "mock": {
+      "salesNoor": "Credit sale to Al-Noor",
+      "salesSafa": "Cash sale to Al-Safa",
+      "purchaseAtlas": "Stock purchase from Atlas",
+      "purchaseDelta": "Cash purchase from Delta"
+    },
+    "preview": {
+      "salesParty": "Customer receivable / cash from sales invoice",
+      "salesRevenue": "Sales revenue",
+      "salesTax": "VAT payable",
+      "purchaseInventory": "Inventory from purchase invoice",
+      "purchaseTax": "Recoverable VAT",
+      "purchaseParty": "Supplier payable / cash from purchase invoice"
+    },
+    "errors": {
+      "noParty": "Customer or supplier is required",
+      "noDate": "Invoice date is required",
+      "noLines": "Invoice needs at least one filled item",
+      "lineItem": "Every filled line needs an item",
+      "lineQuantity": "Every line quantity must be above zero",
+      "linePrice": "Unit price cannot be negative",
+      "lineAccountNotPostable": "Cannot post to a parent account",
+      "duplicateNumber": "Invoice number already used for this type",
+      "discountTooLarge": "Invoice discount exceeds items subtotal",
+      "paidTooLarge": "Paid amount exceeds invoice net"
     }
   }
 }

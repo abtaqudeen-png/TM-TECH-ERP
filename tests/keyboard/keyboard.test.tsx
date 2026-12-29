@@ -101,17 +101,22 @@ describe('أساس العمل بالكيبورد', () => {
     expect(screen.getByText('المسار:/shortcuts/generalLedger')).toBeInTheDocument()
   })
 
-  it('الاختصارات لا تعمل أثناء الكتابة في حقل', async () => {
+  it('الحروف لا تُسرق أثناء الكتابة، وأزرار الوظائف وCtrl تعمل دون ماوس', async () => {
     const user = userEvent.setup()
     renderLayer()
     const input = screen.getByLabelText('حقل كتابة')
     await user.click(input)
-    await user.keyboard('{F1}')
     await user.keyboard('?')
-    await user.keyboard('{Control>}k{/Control}')
     expect(screen.getByText('المسار:/')).toBeInTheDocument()
     expect(screen.queryByText('اختصارات لوحة المفاتيح')).not.toBeInTheDocument()
-    expect(screen.queryByText('بحث شامل وانتقال سريع')).not.toBeInTheDocument()
+    // Ctrl+K يفتح البحث حتى والتركيز في حقل كتابة
+    await user.keyboard('{Control>}k{/Control}')
+    expect(await screen.findByText('بحث شامل وانتقال سريع')).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    // F1 يعمل أثناء الكتابة لينتقل المحاسب دون ماوس
+    input.focus()
+    await user.keyboard('{F1}')
+    expect(screen.getByText('المسار:/shortcuts/pointOfSale')).toBeInTheDocument()
   })
 
   it('Esc يغلق المساعدة ويرجع التركيز لزر الفتح', async () => {

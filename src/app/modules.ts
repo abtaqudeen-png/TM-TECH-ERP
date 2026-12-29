@@ -33,8 +33,8 @@ export interface SystemModule {
 export const systemModules: SystemModule[] = [
   { id: 'accounting', group: 'main', order: 1, visible: true, implemented: false },
   { id: 'journalEntries', group: 'main', order: 2, visible: true, implemented: true },
-  { id: 'sales', group: 'main', order: 3, visible: true, implemented: false },
-  { id: 'purchases', group: 'main', order: 4, visible: true, implemented: false },
+  { id: 'sales', group: 'main', order: 3, visible: true, implemented: true },
+  { id: 'purchases', group: 'main', order: 4, visible: true, implemented: true },
   { id: 'inventory', group: 'main', order: 5, visible: true, implemented: false },
   { id: 'customers', group: 'main', order: 6, visible: true, implemented: false },
   { id: 'reports', group: 'main', order: 7, visible: true, implemented: false },

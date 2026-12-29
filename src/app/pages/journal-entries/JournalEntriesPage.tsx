@@ -26,10 +26,13 @@ import EntryEditor from './EntryEditor'
 import { accountLabel, displayText, fileTitle } from './journal.helpers'
 import { chartAccounts, journalParties } from './journal.mock'
 import {
+  JOURNAL_DATA_EVENT,
   loadJournalData,
   resetJournalData,
   saveJournalData,
 } from './journal.storage'
+import { loadInvoices } from '../invoices/invoice.storage'
+import { syncInvoiceMovements } from '../invoices/invoice.bridge'
 import {
   loadColumnPreferences,
   saveColumnPreferences,
@@ -82,6 +85,26 @@ function JournalEntriesPage() {
   useEffect(() => {
     saveJournalData({ files, entries, movements })
   }, [files, entries, movements])
+  // حركات الفواتير المرتبطة بملف تظهر هنا: مزامنة عند الفتح،
+  // والتقاط أي حفظ فاتورة لاحق والشاشة مفتوحة في تبويبها
+  useEffect(() => {
+    syncInvoiceMovements(loadInvoices())
+    const onJournalData = () => {
+      const loaded = loadJournalData()
+      setMovements((prev) =>
+        JSON.stringify(prev) === JSON.stringify(loaded.movements)
+          ? prev
+          : loaded.movements,
+      )
+      setFiles((prev) =>
+        JSON.stringify(prev) === JSON.stringify(loaded.files)
+          ? prev
+          : loaded.files,
+      )
+    }
+    window.addEventListener(JOURNAL_DATA_EVENT, onJournalData)
+    return () => window.removeEventListener(JOURNAL_DATA_EVENT, onJournalData)
+  }, [])
   const [tab, setTab] = useState<ViewTab>('entries')
   const [query, setQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<JournalEntryStatus | undefined>()

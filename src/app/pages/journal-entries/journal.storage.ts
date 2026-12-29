@@ -13,6 +13,10 @@ export interface JournalDemoData {
 
 const STORAGE_KEY = 'tm-tech-journal-demo-v1'
 
+// حدث داخل التطبيق يعلن تغير بيانات القيود والملفات،
+// حتى تلتقطه الشاشات المفتوحة في تبويبات أخرى كالفواتير
+export const JOURNAL_DATA_EVENT = 'tm-tech-journal-data'
+
 export function defaultJournalData(): JournalDemoData {
   return structuredClone({
     files: initialFiles,
@@ -48,6 +52,7 @@ export function loadJournalData(): JournalDemoData {
 export function saveJournalData(data: JournalDemoData): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+    window.dispatchEvent(new CustomEvent(JOURNAL_DATA_EVENT))
   } catch {
     // التخزين غير متاح: البيانات تعمل في الجلسة فقط
   }

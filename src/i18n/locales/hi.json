@@ -147,7 +147,10 @@
       "fullscreen": "पूर्ण स्क्रीन",
       "help": "शॉर्टकट सहायता",
       "quickSearch": "वैश्विक खोज और त्वरित नेविगेशन",
-      "print": "दस्तावेज़ छापें"
+      "print": "दस्तावेज़ छापें",
+      "newDocument": "स्क्रीन पर नया दस्तावेज़ या चालान",
+      "focusSearch": "स्क्रीन खोज पर ध्यान",
+      "postDocument": "दस्तावेज़ स्वीकृत और पोस्ट करें"
     }
   },
   "modules": {
@@ -351,7 +354,8 @@
       "rentExpense": "किराया व्यय",
       "salariesExpense": "वेतन व्यय",
       "transportExpense": "परिवहन व्यय",
-      "repCommission": "प्रतिनिधि कमीशन"
+      "repCommission": "प्रतिनिधि कमीशन",
+      "vatReceivable": "वसूली योग्य वैट"
     },
     "parties": {
       "custNoor": "अल-नूर ट्रेडिंग",
@@ -448,6 +452,113 @@
     "mockMovements": {
       "salesInvoiceNoor": "अल नूर को उधार बिक्री चालान",
       "purchaseInvoiceAtlas": "एटलस आपूर्तिकर्ता से खरीद चालान"
+    }
+  },
+  "invoices": {
+    "salesTitle": "बिक्री चालान",
+    "purchaseTitle": "खरीद चालान",
+    "salesSubtitle": "बिक्री चालान खोजें, बनाएं और संपादित करें",
+    "purchaseSubtitle": "खरीद चालान खोजें, बनाएं और संपादित करें",
+    "newSales": "नया बिक्री चालान",
+    "newPurchase": "नया खरीद चालान",
+    "searchPlaceholder": "चालान संख्या, पक्ष, वस्तु या संदर्भ से खोजें…",
+    "allParties": "सभी पक्ष",
+    "dateFrom": "तिथि से",
+    "dateTo": "तिथि तक",
+    "number": "चालान संख्या",
+    "date": "चालान तिथि",
+    "partyCustomer": "ग्राहक",
+    "partySupplier": "आपूर्तिकर्ता",
+    "paymentType": "भुगतान प्रकार",
+    "cash": "नकद",
+    "credit": "उधार",
+    "warehouse": "मुख्य गोदाम",
+    "moreOptions": "अधिक विकल्प",
+    "dueDate": "देय तिथि",
+    "linesTitle": "चालान वस्तुएं",
+    "selectItem": "वस्तु चुनें",
+    "selectParty": "पक्ष चुनें",
+    "totalsTitle": "चालान कुल",
+    "gross": "वस्तुओं का कुल",
+    "lineDiscounts": "पंक्ति छूट",
+    "subtotal": "चालान छूट से पहले उप-कुल",
+    "invoiceDiscount": "पूरे चालान पर छूट",
+    "defaultTax": "डिफ़ॉल्ट कर दर %",
+    "taxHint": "प्रति चालान और पंक्ति संपादन योग्य डेमो दर, अनुमोदित कर नियम नहीं",
+    "taxTotal": "कर कुल",
+    "net": "शुद्ध कुल",
+    "paid": "भुगतान किया",
+    "remaining": "शेष",
+    "previewTitle": "उत्पन्न लेखा प्रविष्टि पूर्वावलोकन",
+    "previewHint": "केवल इंटरफ़ेस पूर्वावलोकन, वास्तविक पोस्टिंग नहीं",
+    "summary": "सूची सारांश",
+    "demoHint": "बैकएंड जुड़ने तक इस ब्राउज़र में डेमो भंडारण, डेटाबेस नहीं",
+    "saved": "चालान ड्राफ्ट के रूप में सहेजा गया।",
+    "postedOk": "चालान इंटरफ़ेस में पोस्ट हुआ।",
+    "cancelConfirmTitle": "यह चालान रद्द करें?",
+    "cancelConfirmBody": "चालान रद्द के रूप में दिखेगा, हटेगा नहीं।",
+    "postedReadOnly": "यह चालान पोस्ट है, सीधे संपादित नहीं होगा।",
+    "cancelledReadOnly": "यह चालान रद्द है।",
+    "noInvoices": "कोई मेल खाता चालान नहीं",
+    "edit": "संपादित करें",
+    "post": "स्वीकृत और पोस्ट करें",
+    "columns": {
+      "item": "वस्तु",
+      "unit": "इकाई",
+      "quantity": "मात्रा",
+      "warehouse": "पंक्ति गोदाम",
+      "unitPrice": "इकाई मूल्य",
+      "discountPercent": "छूट %",
+      "taxPercent": "कर %",
+      "lineTotal": "कुल",
+      "barcode": "बारकोड",
+      "expiry": "समाप्ति तिथि",
+      "serial": "सीरियल नंबर"
+    },
+    "units": {
+      "piece": "नग",
+      "box": "डिब्बा",
+      "carton": "कार्टन",
+      "kg": "किलोग्राम"
+    },
+    "warehouses": {
+      "main": "मुख्य गोदाम",
+      "east": "पूर्वी गोदाम",
+      "returns": "रिटर्न गोदाम"
+    },
+    "items": {
+      "rice": "बासमती चावल",
+      "oil": "वनस्पति तेल 1.5 लीटर",
+      "sugar": "सफेद चीनी",
+      "tea": "काली चाय 100 बैग",
+      "milk": "लंबी अवधि दूध कार्टन",
+      "detergent": "कपड़े धोने का डिटर्जेंट"
+    },
+    "mock": {
+      "salesNoor": "अल-नूर को उधार बिक्री",
+      "salesSafa": "अल-सफा को नकद बिक्री",
+      "purchaseAtlas": "एटलस से स्टॉक खरीद",
+      "purchaseDelta": "डेल्टा से नकद खरीद"
+    },
+    "preview": {
+      "salesParty": "बिक्री चालान से ग्राहक प्राप्ति / नकद",
+      "salesRevenue": "बिक्री आय",
+      "salesTax": "देय वैट",
+      "purchaseInventory": "खरीद चालान से इन्वेंटरी",
+      "purchaseTax": "वसूली योग्य वैट",
+      "purchaseParty": "खरीद चालान से आपूर्तिकर्ता देय / नकद"
+    },
+    "errors": {
+      "noParty": "ग्राहक या आपूर्तिकर्ता आवश्यक है",
+      "noDate": "चालान तिथि आवश्यक है",
+      "noLines": "चालान में कम से कम एक भरी वस्तु चाहिए",
+      "lineItem": "हर भरी पंक्ति में वस्तु चाहिए",
+      "lineQuantity": "मात्रा शून्य से अधिक होनी चाहिए",
+      "linePrice": "इकाई मूल्य ऋणात्मक नहीं हो सकता",
+      "lineAccountNotPostable": "पैरेंट खाते में पोस्ट नहीं हो सकता",
+      "duplicateNumber": "इस प्रकार में चालान संख्या पहले से उपयोग है",
+      "discountTooLarge": "चालान छूट उप-कुल से अधिक है",
+      "paidTooLarge": "भुगतान शुद्ध कुल से अधिक है"
     }
   }
 }

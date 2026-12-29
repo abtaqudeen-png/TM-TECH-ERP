@@ -44,6 +44,43 @@ export const appRoutes: RouteObject[] = [
         },
       },
       {
+        // شاشتا فواتير المبيعات والمشتريات المنفذتان
+        path: 'modules/sales',
+        lazy: async () => {
+          const page = await import('./pages/invoices/SalesInvoicesPage')
+          return { Component: page.default }
+        },
+      },
+      {
+        path: 'modules/purchases',
+        lazy: async () => {
+          const page = await import('./pages/invoices/PurchaseInvoicesPage')
+          return { Component: page.default }
+        },
+      },
+      {
+        // اختصارا فواتير المبيعات والمشتريات يفتحان شاشتيهما نفسهما
+        path: 'shortcuts/salesInvoices',
+        lazy: async () => {
+          const page = await import('./pages/invoices/SalesInvoicesPage')
+          return { Component: page.default }
+        },
+      },
+      {
+        path: 'shortcuts/purchaseInvoices',
+        lazy: async () => {
+          const page = await import('./pages/invoices/PurchaseInvoicesPage')
+          return { Component: page.default }
+        },
+      },
+      {
+        path: 'shortcuts/purchaseInvoice',
+        lazy: async () => {
+          const page = await import('./pages/invoices/PurchaseInvoicesPage')
+          return { Component: page.default }
+        },
+      },
+      {
         // صفحة وحدة مؤقتة صادقة حتى تنفيذ شاشاتها
         path: 'modules/:moduleId',
         lazy: async () => {

@@ -61,8 +61,8 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     // المفضلة قسم مستقل فقط، لا بطاقة مكررة في شبكة الوحدات
     expect(screen.getAllByText('المفضلة')).toHaveLength(1)
     expect(screen.getByText(/لا عناصر في المفضلة/)).toBeInTheDocument()
-    // ست وحدات غير منفذة تُعرض «قريبًا» بصدق، والقيود اليومية منفذة
-    expect(screen.getAllByText('قريبًا')).toHaveLength(6)
+    // أربع وحدات غير منفذة تُعرض «قريبًا» بصدق، والقيود والمبيعات والمشتريات منفذة
+    expect(screen.getAllByText('قريبًا')).toHaveLength(4)
   })
 
   it('إضافة وحذف وترتيب واستعادة المفضلة لكل مستخدم', async () => {

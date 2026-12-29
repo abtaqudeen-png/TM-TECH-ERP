@@ -147,7 +147,10 @@
       "fullscreen": "Pantalla completa",
       "help": "Ayuda de atajos",
       "quickSearch": "Búsqueda global y navegación rápida",
-      "print": "Imprimir documento"
+      "print": "Imprimir documento",
+      "newDocument": "Nuevo documento o factura",
+      "focusSearch": "Enfocar búsqueda",
+      "postDocument": "Aprobar y contabilizar documento"
     }
   },
   "modules": {
@@ -351,7 +354,8 @@
       "rentExpense": "Gasto de alquiler",
       "salariesExpense": "Gasto de salarios",
       "transportExpense": "Gasto de transporte",
-      "repCommission": "Comisiones"
+      "repCommission": "Comisiones",
+      "vatReceivable": "IVA recuperable"
     },
     "parties": {
       "custNoor": "Al-Noor Trading",
@@ -448,6 +452,113 @@
     "mockMovements": {
       "salesInvoiceNoor": "Factura de venta a crédito a Al Noor",
       "purchaseInvoiceAtlas": "Factura de compra del proveedor Atlas"
+    }
+  },
+  "invoices": {
+    "salesTitle": "Facturas de venta",
+    "purchaseTitle": "Facturas de compra",
+    "salesSubtitle": "Buscar, crear y editar facturas de venta",
+    "purchaseSubtitle": "Buscar, crear y editar facturas de compra",
+    "newSales": "Nueva factura de venta",
+    "newPurchase": "Nueva factura de compra",
+    "searchPlaceholder": "Buscar por número, parte, artículo o referencia…",
+    "allParties": "Todas las partes",
+    "dateFrom": "Desde fecha",
+    "dateTo": "Hasta fecha",
+    "number": "Número de factura",
+    "date": "Fecha de factura",
+    "partyCustomer": "Cliente",
+    "partySupplier": "Proveedor",
+    "paymentType": "Tipo de pago",
+    "cash": "Efectivo",
+    "credit": "Crédito",
+    "warehouse": "Almacén principal",
+    "moreOptions": "Más opciones",
+    "dueDate": "Fecha de vencimiento",
+    "linesTitle": "Artículos de la factura",
+    "selectItem": "Seleccionar artículo",
+    "selectParty": "Seleccionar parte",
+    "totalsTitle": "Totales de la factura",
+    "gross": "Total de artículos",
+    "lineDiscounts": "Descuentos por línea",
+    "subtotal": "Subtotal antes del descuento",
+    "invoiceDiscount": "Descuento en toda la factura",
+    "defaultTax": "Tasa de impuesto predeterminada %",
+    "taxHint": "Tasa de demostración editable, no es una regla fiscal aprobada",
+    "taxTotal": "Total de impuestos",
+    "net": "Total neto",
+    "paid": "Pagado",
+    "remaining": "Restante",
+    "previewTitle": "Vista previa del asiento contable",
+    "previewHint": "Solo vista previa, sin contabilización real",
+    "summary": "Resumen de la lista",
+    "demoHint": "Almacenamiento de demostración en este navegador, no es una base de datos",
+    "saved": "Factura guardada como borrador.",
+    "postedOk": "Factura contabilizada en la interfaz.",
+    "cancelConfirmTitle": "¿Cancelar esta factura?",
+    "cancelConfirmBody": "La factura seguirá visible como cancelada.",
+    "postedReadOnly": "Factura contabilizada, no editable directamente.",
+    "cancelledReadOnly": "Esta factura está cancelada.",
+    "noInvoices": "Sin facturas coincidentes",
+    "edit": "Editar",
+    "post": "Aprobar y contabilizar",
+    "columns": {
+      "item": "Artículo",
+      "unit": "Unidad",
+      "quantity": "Cantidad",
+      "warehouse": "Almacén de línea",
+      "unitPrice": "Precio unitario",
+      "discountPercent": "Descuento %",
+      "taxPercent": "Impuesto %",
+      "lineTotal": "Total",
+      "barcode": "Código de barras",
+      "expiry": "Fecha de caducidad",
+      "serial": "Número de serie"
+    },
+    "units": {
+      "piece": "Pieza",
+      "box": "Caja",
+      "carton": "Cartón",
+      "kg": "Kilogramo"
+    },
+    "warehouses": {
+      "main": "Almacén principal",
+      "east": "Almacén este",
+      "returns": "Almacén de devoluciones"
+    },
+    "items": {
+      "rice": "Arroz basmati",
+      "oil": "Aceite vegetal 1,5 L",
+      "sugar": "Azúcar blanco",
+      "tea": "Té negro 100 bolsitas",
+      "milk": "Leche UHT cartón",
+      "detergent": "Detergente para ropa"
+    },
+    "mock": {
+      "salesNoor": "Venta a crédito a Al-Noor",
+      "salesSafa": "Venta en efectivo a Al-Safa",
+      "purchaseAtlas": "Compra de stock a Atlas",
+      "purchaseDelta": "Compra en efectivo a Delta"
+    },
+    "preview": {
+      "salesParty": "Cuenta por cobrar / efectivo de la factura",
+      "salesRevenue": "Ingresos por ventas",
+      "salesTax": "IVA por pagar",
+      "purchaseInventory": "Inventario de la factura de compra",
+      "purchaseTax": "IVA recuperable",
+      "purchaseParty": "Cuenta por pagar / efectivo"
+    },
+    "errors": {
+      "noParty": "Cliente o proveedor requerido",
+      "noDate": "Fecha de factura requerida",
+      "noLines": "La factura necesita al menos un artículo",
+      "lineItem": "Cada línea necesita un artículo",
+      "lineQuantity": "La cantidad debe ser mayor que cero",
+      "linePrice": "El precio unitario no puede ser negativo",
+      "lineAccountNotPostable": "No se puede contabilizar en cuenta padre",
+      "duplicateNumber": "Número ya usado para este tipo",
+      "discountTooLarge": "El descuento supera el subtotal",
+      "paidTooLarge": "Lo pagado supera el neto"
     }
   }
 }
