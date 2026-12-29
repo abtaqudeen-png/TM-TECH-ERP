@@ -25,7 +25,11 @@ import type { AppTableColumns } from '../../../components/data-display/AppTable'
 import { favoritesStore } from '../../favorites'
 import { currentContext } from '../../modules'
 import { formatNumber } from '../../../i18n/format'
-import { journalParties } from '../journal-entries/journal.mock'
+import {
+  invoicePartyLabel,
+  invoicePartyOptions,
+} from '../customers-suppliers/party.bridge'
+import { PARTIES_DATA_EVENT } from '../customers-suppliers/party.storage'
 import { displayText, fileTitle } from '../journal-entries/journal.helpers'
 import {
   JOURNAL_DATA_EVENT,
@@ -121,11 +125,15 @@ function InvoicesPage({ kind }: Props) {
     syncInvoiceMovements(next)
   }, [])
 
+  // أسماء العملاء والموردين من صفحتهما، فمن يُضاف هناك يظهر هنا
+  const [, setPartiesVersion] = useState(0)
+  useEffect(() => {
+    const onPartiesData = () => setPartiesVersion((v) => v + 1)
+    window.addEventListener(PARTIES_DATA_EVENT, onPartiesData)
+    return () => window.removeEventListener(PARTIES_DATA_EVENT, onPartiesData)
+  }, [])
   const partyLabel = useCallback(
-    (partyId: string) => {
-      const party = journalParties.find((p) => p.id === partyId)
-      return party ? t(party.nameKey) : partyId
-    },
+    (partyId: string) => invoicePartyLabel(t, partyId),
     [t],
   )
 
@@ -303,9 +311,10 @@ function InvoicesPage({ kind }: Props) {
     saveInvoiceColumnPreferences(kind, next)
   }
 
-  const partyOptions = journalParties
-    .filter((p) => p.type === (isSales ? 'customer' : 'supplier'))
-    .map((p) => ({ value: p.id, label: t(p.nameKey) }))
+  const partyOptions = invoicePartyOptions(
+    t,
+    isSales ? 'customer' : 'supplier',
+  )
 
   const tableColumns: AppTableColumns<Invoice> = [
     { title: t('invoices.number'), dataIndex: 'number', width: 130 },

@@ -33,6 +33,10 @@ const SalesInvoicesPage = lazy(
 const PurchaseInvoicesPage = lazy(
   () => import('../pages/invoices/PurchaseInvoicesPage'),
 )
+// شاشة العملاء والموردين المنفذة تحل محل الصفحة المؤقتة في تبويبها واختصاراتها
+const CustomersSuppliersPage = lazy(
+  () => import('../pages/customers-suppliers/CustomersSuppliersPage'),
+)
 
 function TabPage({ path }: { path: string }) {
   if (path === HOME_PATH) return <HomePage />
@@ -45,6 +49,15 @@ function TabPage({ path }: { path: string }) {
     path === '/shortcuts/purchaseInvoice'
   )
     return <PurchaseInvoicesPage />
+  if (path === '/modules/customers') return <CustomersSuppliersPage />
+  if (path === '/shortcuts/creditCustomers')
+    return <CustomersSuppliersPage initialTab="customer" />
+  if (path === '/shortcuts/suppliers')
+    return <CustomersSuppliersPage initialTab="supplier" />
+  if (path === '/shortcuts/addCustomer')
+    return <CustomersSuppliersPage initialNew="customer" />
+  if (path === '/shortcuts/addSupplier')
+    return <CustomersSuppliersPage initialNew="supplier" />
   const moduleMatch = path.match(/^\/modules\/([^/]+)$/)
   if (moduleMatch) return <ModulePage moduleId={moduleMatch[1]} />
   const shortcutMatch = path.match(/^\/shortcuts\/([^/]+)$/)

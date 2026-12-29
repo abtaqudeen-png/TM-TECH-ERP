@@ -150,7 +150,8 @@
       "print": "Print document",
       "newDocument": "New document or invoice on screen",
       "focusSearch": "Focus screen search",
-      "postDocument": "Approve and post document"
+      "postDocument": "Approve and post document",
+      "newSupplier": "New supplier"
     }
   },
   "modules": {
@@ -559,6 +560,98 @@
       "duplicateNumber": "Invoice number already used for this type",
       "discountTooLarge": "Invoice discount exceeds items subtotal",
       "paidTooLarge": "Paid amount exceeds invoice net"
+    }
+  },
+  "parties": {
+    "subtitle": "Search, filter, add and edit customers and suppliers",
+    "demoHint": "Demo storage in this browser until backend is connected, not a database",
+    "searchPlaceholder": "Search by code, customer or supplier name, mobile, category or city…",
+    "newCustomer": "Add customer",
+    "newSupplier": "Add supplier",
+    "edit": "Edit profile",
+    "save": "Save",
+    "suspend": "Suspend",
+    "suspendConfirmTitle": "Suspend this profile?",
+    "suspendConfirmBody": "It will be suspended and hidden from new invoices; it can be reactivated from its profile.",
+    "suspendHasMovements": "This profile has movements, so it is suspended instead of deleted to keep its movements in reports and statements.",
+    "statement": "Statement",
+    "noMovements": "No movements yet",
+    "noParties": "No matching customers or suppliers",
+    "summary": "List summary",
+    "code": "Code",
+    "name": "Name",
+    "kind": "Type",
+    "category": "Category",
+    "newCategory": "New category",
+    "addCategory": "Add",
+    "allCategories": "All categories",
+    "currency": "Currency",
+    "allCurrencies": "All currencies",
+    "currencyHint": "Currency from a demo list; currency settings and exchange rates are a later screen.",
+    "chartHint": "Linked account is optional from the current chart; chart numbering and customer/supplier parents and children will be detailed later in the full chart of accounts.",
+    "mobile": "Mobile",
+    "whatsapp": "WhatsApp",
+    "mobileWhatsapp": "Mobile / WhatsApp",
+    "city": "City",
+    "taxNumber": "Tax number",
+    "commercialRegister": "Commercial register",
+    "email": "Email",
+    "address": "Address",
+    "contactPerson": "Contact person",
+    "creditLimit": "Credit limit",
+    "paymentTermsDays": "Payment terms (days)",
+    "openingDebit": "Opening debit",
+    "openingCredit": "Opening credit",
+    "openingBalance": "Opening balance",
+    "linkedAccount": "Linked account (optional)",
+    "linkedFile": "Continuous journal file (optional)",
+    "allowCodeEdit": "Allow editing code (demo permission)",
+    "balance": "Balance",
+    "keyboardHint": "Alt+N new customer, Alt+Shift+N new supplier, F9 save, Esc back",
+    "saved": "Profile saved",
+    "resetConfirmBody": "Demo customer/supplier data returns to defaults and entries in this browser are lost.",
+    "kinds": {
+      "customer": "Customer",
+      "supplier": "Supplier"
+    },
+    "tabs": {
+      "all": "All",
+      "customers": "Customers",
+      "suppliers": "Suppliers"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "categories": {
+      "dammam": "Dammam",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "wholesale": "Wholesale",
+      "retail": "Retail",
+      "foodSuppliers": "Food suppliers",
+      "services": "Services"
+    },
+    "cities": {
+      "dammam": "Dammam",
+      "khobar": "Khobar",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah"
+    },
+    "mock": {
+      "custWaha": "Al Waha Est.",
+      "suppNajd": "Najd Services Supplier",
+      "contactNoor": "Abu Fahd"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "mobileInvalid": "Mobile format is not reasonable",
+      "whatsappInvalid": "WhatsApp format is not reasonable",
+      "taxInvalid": "Tax number must be 15 digits",
+      "emailInvalid": "Email format is invalid",
+      "duplicateName": "A profile with same name and type exists",
+      "duplicateMobile": "A profile with same mobile and type exists",
+      "duplicateCode": "Code is used by another profile"
     }
   }
 }

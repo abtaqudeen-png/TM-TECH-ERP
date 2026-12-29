@@ -150,7 +150,8 @@
       "print": "Imprimir documento",
       "newDocument": "Nuevo documento o factura",
       "focusSearch": "Enfocar búsqueda",
-      "postDocument": "Aprobar y contabilizar documento"
+      "postDocument": "Aprobar y contabilizar documento",
+      "newSupplier": "Proveedor nuevo"
     }
   },
   "modules": {
@@ -559,6 +560,98 @@
       "duplicateNumber": "Número ya usado para este tipo",
       "discountTooLarge": "El descuento supera el subtotal",
       "paidTooLarge": "Lo pagado supera el neto"
+    }
+  },
+  "parties": {
+    "subtitle": "Buscar, filtrar, añadir y editar clientes y proveedores",
+    "demoHint": "Almacenamiento demo en este navegador hasta conectar el backend, no es base de datos",
+    "searchPlaceholder": "Buscar por código, nombre, móvil, categoría o ciudad…",
+    "newCustomer": "Añadir cliente",
+    "newSupplier": "Añadir proveedor",
+    "edit": "Editar perfil",
+    "save": "Guardar",
+    "suspend": "Suspender",
+    "suspendConfirmTitle": "¿Suspender este perfil?",
+    "suspendConfirmBody": "Se suspenderá y no aparecerá en facturas nuevas; puede reactivarse desde su perfil.",
+    "suspendHasMovements": "Este perfil tiene movimientos; se suspende en vez de eliminarse.",
+    "statement": "Extracto",
+    "noMovements": "Sin movimientos aún",
+    "noParties": "Sin clientes o proveedores coincidentes",
+    "summary": "Resumen",
+    "code": "Código",
+    "name": "Nombre",
+    "kind": "Tipo",
+    "category": "Categoría",
+    "newCategory": "Nueva categoría",
+    "addCategory": "Añadir",
+    "allCategories": "Todas las categorías",
+    "currency": "Moneda",
+    "allCurrencies": "Todas las monedas",
+    "currencyHint": "Moneda de lista demo; ajustes y tipos de cambio en pantalla posterior.",
+    "chartHint": "Cuenta vinculada opcional; numeración del plan de cuentas se detallará después.",
+    "mobile": "Móvil",
+    "whatsapp": "WhatsApp",
+    "mobileWhatsapp": "Móvil / WhatsApp",
+    "city": "Ciudad",
+    "taxNumber": "Número fiscal",
+    "commercialRegister": "Registro mercantil",
+    "email": "Correo",
+    "address": "Dirección",
+    "contactPerson": "Contacto",
+    "creditLimit": "Límite de crédito",
+    "paymentTermsDays": "Plazo de pago (días)",
+    "openingDebit": "Debe inicial",
+    "openingCredit": "Haber inicial",
+    "openingBalance": "Saldo inicial",
+    "linkedAccount": "Cuenta vinculada (opcional)",
+    "linkedFile": "Archivo diario continuo (opcional)",
+    "allowCodeEdit": "Permitir editar código (demo)",
+    "balance": "Saldo",
+    "keyboardHint": "Alt+N cliente nuevo, Alt+Shift+N proveedor nuevo, F9 guardar, Esc volver",
+    "saved": "Perfil guardado",
+    "resetConfirmBody": "Los datos demo vuelven a los predeterminados.",
+    "kinds": {
+      "customer": "Customer",
+      "supplier": "Supplier"
+    },
+    "tabs": {
+      "all": "All",
+      "customers": "Customers",
+      "suppliers": "Suppliers"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "categories": {
+      "dammam": "Dammam",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "wholesale": "Wholesale",
+      "retail": "Retail",
+      "foodSuppliers": "Food suppliers",
+      "services": "Services"
+    },
+    "cities": {
+      "dammam": "Dammam",
+      "khobar": "Khobar",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah"
+    },
+    "mock": {
+      "custWaha": "Al Waha Est.",
+      "suppNajd": "Najd Services Supplier",
+      "contactNoor": "Abu Fahd"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "mobileInvalid": "Mobile format is not reasonable",
+      "whatsappInvalid": "WhatsApp format is not reasonable",
+      "taxInvalid": "Tax number must be 15 digits",
+      "emailInvalid": "Email format is invalid",
+      "duplicateName": "A profile with same name and type exists",
+      "duplicateMobile": "A profile with same mobile and type exists",
+      "duplicateCode": "Code is used by another profile"
     }
   }
 }

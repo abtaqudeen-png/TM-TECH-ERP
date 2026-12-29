@@ -150,7 +150,8 @@
       "print": "Imprimer le document",
       "newDocument": "Nouveau document ou facture",
       "focusSearch": "Focus recherche écran",
-      "postDocument": "Approuver et comptabiliser"
+      "postDocument": "Approuver et comptabiliser",
+      "newSupplier": "Nouveau fournisseur"
     }
   },
   "modules": {
@@ -559,6 +560,98 @@
       "duplicateNumber": "Numéro déjà utilisé pour ce type",
       "discountTooLarge": "La remise dépasse le sous-total",
       "paidTooLarge": "Le payé dépasse le net"
+    }
+  },
+  "parties": {
+    "subtitle": "Rechercher, filtrer, ajouter et modifier clients et fournisseurs",
+    "demoHint": "Stockage de démonstration dans ce navigateur jusqu’au backend, pas une base de données",
+    "searchPlaceholder": "Rechercher par code, nom, mobile, catégorie ou ville…",
+    "newCustomer": "Ajouter un client",
+    "newSupplier": "Ajouter un fournisseur",
+    "edit": "Modifier le profil",
+    "save": "Enregistrer",
+    "suspend": "Suspendre",
+    "suspendConfirmTitle": "Suspendre ce profil ?",
+    "suspendConfirmBody": "Il sera suspendu et masqué des nouvelles factures ; réactivable depuis son profil.",
+    "suspendHasMovements": "Ce profil a des mouvements : suspension au lieu de suppression pour les conserver.",
+    "statement": "Relevé",
+    "noMovements": "Aucun mouvement",
+    "noParties": "Aucun client ou fournisseur correspondant",
+    "summary": "Résumé",
+    "code": "Code",
+    "name": "Nom",
+    "kind": "Type",
+    "category": "Catégorie",
+    "newCategory": "Nouvelle catégorie",
+    "addCategory": "Ajouter",
+    "allCategories": "Toutes catégories",
+    "currency": "Devise",
+    "allCurrencies": "Toutes devises",
+    "currencyHint": "Devise d’une liste de démonstration ; paramètres et taux de change plus tard.",
+    "chartHint": "Compte lié facultatif ; numérotation du plan comptable détaillée plus tard.",
+    "mobile": "Mobile",
+    "whatsapp": "WhatsApp",
+    "mobileWhatsapp": "Mobile / WhatsApp",
+    "city": "Ville",
+    "taxNumber": "Numéro fiscal",
+    "commercialRegister": "Registre du commerce",
+    "email": "E-mail",
+    "address": "Adresse",
+    "contactPerson": "Contact",
+    "creditLimit": "Limite de crédit",
+    "paymentTermsDays": "Délai de paiement (jours)",
+    "openingDebit": "Débit d’ouverture",
+    "openingCredit": "Crédit d’ouverture",
+    "openingBalance": "Solde d’ouverture",
+    "linkedAccount": "Compte lié (facultatif)",
+    "linkedFile": "Fichier journal continu (facultatif)",
+    "allowCodeEdit": "Autoriser la modification du code (démo)",
+    "balance": "Solde",
+    "keyboardHint": "Alt+N nouveau client, Alt+Shift+N nouveau fournisseur, F9 enregistrer, Esc retour",
+    "saved": "Profil enregistré",
+    "resetConfirmBody": "Les données de démonstration reviennent aux valeurs par défaut.",
+    "kinds": {
+      "customer": "Customer",
+      "supplier": "Supplier"
+    },
+    "tabs": {
+      "all": "All",
+      "customers": "Customers",
+      "suppliers": "Suppliers"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "categories": {
+      "dammam": "Dammam",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "wholesale": "Wholesale",
+      "retail": "Retail",
+      "foodSuppliers": "Food suppliers",
+      "services": "Services"
+    },
+    "cities": {
+      "dammam": "Dammam",
+      "khobar": "Khobar",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah"
+    },
+    "mock": {
+      "custWaha": "Al Waha Est.",
+      "suppNajd": "Najd Services Supplier",
+      "contactNoor": "Abu Fahd"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "mobileInvalid": "Mobile format is not reasonable",
+      "whatsappInvalid": "WhatsApp format is not reasonable",
+      "taxInvalid": "Tax number must be 15 digits",
+      "emailInvalid": "Email format is invalid",
+      "duplicateName": "A profile with same name and type exists",
+      "duplicateMobile": "A profile with same mobile and type exists",
+      "duplicateCode": "Code is used by another profile"
     }
   }
 }

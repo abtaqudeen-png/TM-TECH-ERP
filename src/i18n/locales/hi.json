@@ -150,7 +150,8 @@
       "print": "दस्तावेज़ छापें",
       "newDocument": "स्क्रीन पर नया दस्तावेज़ या चालान",
       "focusSearch": "स्क्रीन खोज पर ध्यान",
-      "postDocument": "दस्तावेज़ स्वीकृत और पोस्ट करें"
+      "postDocument": "दस्तावेज़ स्वीकृत और पोस्ट करें",
+      "newSupplier": "नया आपूर्तिकर्ता"
     }
   },
   "modules": {
@@ -559,6 +560,98 @@
       "duplicateNumber": "इस प्रकार में चालान संख्या पहले से उपयोग है",
       "discountTooLarge": "चालान छूट उप-कुल से अधिक है",
       "paidTooLarge": "भुगतान शुद्ध कुल से अधिक है"
+    }
+  },
+  "parties": {
+    "subtitle": "ग्राहक और आपूर्तिकर्ता खोजें, फ़िल्टर करें, जोड़ें और बदलें",
+    "demoHint": "बैकएंड जुड़ने तक इस ब्राउज़र में डेमो भंडारण, डेटाबेस नहीं",
+    "searchPlaceholder": "कोड, नाम, मोबाइल, श्रेणी या शहर से खोजें…",
+    "newCustomer": "ग्राहक जोड़ें",
+    "newSupplier": "आपूर्तिकर्ता जोड़ें",
+    "edit": "प्रोफ़ाइल बदलें",
+    "save": "सहेजें",
+    "suspend": "निलंबित करें",
+    "suspendConfirmTitle": "यह प्रोफ़ाइल निलंबित करें?",
+    "suspendConfirmBody": "यह निलंबित होगा और नए चालानों में नहीं दिखेगा; प्रोफ़ाइल से फिर सक्रिय हो सकता है।",
+    "suspendHasMovements": "इस प्रोफ़ाइल में गतिविधियाँ हैं, इसलिए हटाने के बजाय निलंबित किया जाता है।",
+    "statement": "विवरण",
+    "noMovements": "अभी कोई गतिविधि नहीं",
+    "noParties": "कोई मेल खाता ग्राहक या आपूर्तिकर्ता नहीं",
+    "summary": "सूची सारांश",
+    "code": "कोड",
+    "name": "नाम",
+    "kind": "प्रकार",
+    "category": "श्रेणी",
+    "newCategory": "नई श्रेणी",
+    "addCategory": "जोड़ें",
+    "allCategories": "सभी श्रेणियाँ",
+    "currency": "मुद्रा",
+    "allCurrencies": "सभी मुद्राएँ",
+    "currencyHint": "डेमो सूची से मुद्रा; सेटिंग और विनिमय दर बाद की स्क्रीन।",
+    "chartHint": "लिंक खाता वैकल्पिक; खाता चार्ट क्रमांकन बाद में।",
+    "mobile": "मोबाइल",
+    "whatsapp": "WhatsApp",
+    "mobileWhatsapp": "मोबाइल / WhatsApp",
+    "city": "शहर",
+    "taxNumber": "कर संख्या",
+    "commercialRegister": "वाणिज्यिक पंजीकरण",
+    "email": "ईमेल",
+    "address": "पता",
+    "contactPerson": "संपर्क व्यक्ति",
+    "creditLimit": "ऋण सीमा",
+    "paymentTermsDays": "भुगतान अवधि (दिन)",
+    "openingDebit": "प्रारंभिक डेबिट",
+    "openingCredit": "प्रारंभिक क्रेडिट",
+    "openingBalance": "प्रारंभिक शेष",
+    "linkedAccount": "लिंक खाता (वैकल्पिक)",
+    "linkedFile": "सतत जर्नल फ़ाइल (वैकल्पिक)",
+    "allowCodeEdit": "कोड बदलने दें (डेमो)",
+    "balance": "शेष",
+    "keyboardHint": "Alt+N नया ग्राहक, Alt+Shift+N नया आपूर्तिकर्ता, F9 सहेजें, Esc वापस",
+    "saved": "प्रोफ़ाइल सहेजा गया",
+    "resetConfirmBody": "डेमो डेटा डिफ़ॉल्ट पर लौटेगा।",
+    "kinds": {
+      "customer": "Customer",
+      "supplier": "Supplier"
+    },
+    "tabs": {
+      "all": "All",
+      "customers": "Customers",
+      "suppliers": "Suppliers"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "categories": {
+      "dammam": "Dammam",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "wholesale": "Wholesale",
+      "retail": "Retail",
+      "foodSuppliers": "Food suppliers",
+      "services": "Services"
+    },
+    "cities": {
+      "dammam": "Dammam",
+      "khobar": "Khobar",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah"
+    },
+    "mock": {
+      "custWaha": "Al Waha Est.",
+      "suppNajd": "Najd Services Supplier",
+      "contactNoor": "Abu Fahd"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "mobileInvalid": "Mobile format is not reasonable",
+      "whatsappInvalid": "WhatsApp format is not reasonable",
+      "taxInvalid": "Tax number must be 15 digits",
+      "emailInvalid": "Email format is invalid",
+      "duplicateName": "A profile with same name and type exists",
+      "duplicateMobile": "A profile with same mobile and type exists",
+      "duplicateCode": "Code is used by another profile"
     }
   }
 }

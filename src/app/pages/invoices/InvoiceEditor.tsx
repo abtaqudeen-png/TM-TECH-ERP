@@ -26,6 +26,7 @@ import {
   costCenters,
   journalParties,
 } from '../journal-entries/journal.mock'
+import { invoicePartyOptions } from '../customers-suppliers/party.bridge'
 import { accountLabel, displayText, fileTitle } from '../journal-entries/journal.helpers'
 import type { JournalFile } from '../journal-entries/journal.types'
 import { invoiceItems, invoiceUnits, invoiceWarehouses } from './invoice.mock'
@@ -112,9 +113,11 @@ function InvoiceEditor(props: Props) {
     patch({ lines })
   }
 
-  const partyOptions = journalParties
-    .filter((p) => p.type === (isSales ? 'customer' : 'supplier'))
-    .map((p) => ({ value: p.id, label: t(p.nameKey) }))
+  // العملاء والموردون من صفحتهما، فمن يُضاف هناك يظهر في الفاتورة
+  const partyOptions = invoicePartyOptions(
+    t,
+    isSales ? 'customer' : 'supplier',
+  )
   const namedOptions = (items: { id: string; nameKey: string }[]) =>
     items.map((item) => ({ value: item.id, label: t(item.nameKey) }))
   const fileOptions = files.map((f) => ({

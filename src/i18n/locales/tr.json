@@ -150,7 +150,8 @@
       "print": "Belgeyi yazdır",
       "newDocument": "Ekranda yeni belge veya fatura",
       "focusSearch": "Ekran aramasına odaklan",
-      "postDocument": "Belgeyi onayla ve kaydet"
+      "postDocument": "Belgeyi onayla ve kaydet",
+      "newSupplier": "Yeni tedarikçi"
     }
   },
   "modules": {
@@ -559,6 +560,98 @@
       "duplicateNumber": "Bu türde fatura numarası zaten kullanılıyor",
       "discountTooLarge": "Fatura indirimi ara toplamdan büyük",
       "paidTooLarge": "Ödenen net toplamdan büyük"
+    }
+  },
+  "parties": {
+    "subtitle": "Müşteri ve tedarikçileri ara, filtrele, ekle ve düzenle",
+    "demoHint": "Backend bağlanana kadar bu tarayıcıda demo saklama, veritabanı değil",
+    "searchPlaceholder": "Kod, ad, cep telefonu, kategori veya şehirle ara…",
+    "newCustomer": "Müşteri ekle",
+    "newSupplier": "Tedarikçi ekle",
+    "edit": "Profili düzenle",
+    "save": "Kaydet",
+    "suspend": "Askıya al",
+    "suspendConfirmTitle": "Bu profil askıya alınsın mı?",
+    "suspendConfirmBody": "Askıya alınır ve yeni faturalarda görünmez; profilinden yeniden etkinleştirilebilir.",
+    "suspendHasMovements": "Bu profilin hareketleri var; silmek yerine askıya alınır.",
+    "statement": "Ekstre",
+    "noMovements": "Henüz hareket yok",
+    "noParties": "Eşleşen müşteri veya tedarikçi yok",
+    "summary": "Liste özeti",
+    "code": "Kod",
+    "name": "Ad",
+    "kind": "Tür",
+    "category": "Kategori",
+    "newCategory": "Yeni kategori",
+    "addCategory": "Ekle",
+    "allCategories": "Tüm kategoriler",
+    "currency": "Para birimi",
+    "allCurrencies": "Tüm para birimleri",
+    "currencyHint": "Demo listesinden para birimi; ayarlar ve kurlar sonraki ekran.",
+    "chartHint": "Bağlı hesap isteğe bağlı; hesap planı numaralandırması sonra detaylandırılacak.",
+    "mobile": "Cep telefonu",
+    "whatsapp": "WhatsApp",
+    "mobileWhatsapp": "Cep / WhatsApp",
+    "city": "Şehir",
+    "taxNumber": "Vergi numarası",
+    "commercialRegister": "Ticaret sicili",
+    "email": "E-posta",
+    "address": "Adres",
+    "contactPerson": "İlgili kişi",
+    "creditLimit": "Kredi limiti",
+    "paymentTermsDays": "Ödeme vadesi (gün)",
+    "openingDebit": "Açılış borcu",
+    "openingCredit": "Açılış alacağı",
+    "openingBalance": "Açılış bakiyesi",
+    "linkedAccount": "Bağlı hesap (isteğe bağlı)",
+    "linkedFile": "Sürekli yevmiye dosyası (isteğe bağlı)",
+    "allowCodeEdit": "Kod düzenlemeye izin ver (demo)",
+    "balance": "Bakiye",
+    "keyboardHint": "Alt+N yeni müşteri, Alt+Shift+N yeni tedarikçi, F9 kaydet, Esc geri",
+    "saved": "Profil kaydedildi",
+    "resetConfirmBody": "Demo veriler varsayılana döner.",
+    "kinds": {
+      "customer": "Customer",
+      "supplier": "Supplier"
+    },
+    "tabs": {
+      "all": "All",
+      "customers": "Customers",
+      "suppliers": "Suppliers"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "categories": {
+      "dammam": "Dammam",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "wholesale": "Wholesale",
+      "retail": "Retail",
+      "foodSuppliers": "Food suppliers",
+      "services": "Services"
+    },
+    "cities": {
+      "dammam": "Dammam",
+      "khobar": "Khobar",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah"
+    },
+    "mock": {
+      "custWaha": "Al Waha Est.",
+      "suppNajd": "Najd Services Supplier",
+      "contactNoor": "Abu Fahd"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "mobileInvalid": "Mobile format is not reasonable",
+      "whatsappInvalid": "WhatsApp format is not reasonable",
+      "taxInvalid": "Tax number must be 15 digits",
+      "emailInvalid": "Email format is invalid",
+      "duplicateName": "A profile with same name and type exists",
+      "duplicateMobile": "A profile with same mobile and type exists",
+      "duplicateCode": "Code is used by another profile"
     }
   }
 }

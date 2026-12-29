@@ -150,7 +150,8 @@
       "print": "打印单据",
       "newDocument": "新建单据或发票",
       "focusSearch": "聚焦屏幕搜索",
-      "postDocument": "批准并过账单据"
+      "postDocument": "批准并过账单据",
+      "newSupplier": "新供应商"
     }
   },
   "modules": {
@@ -559,6 +560,98 @@
       "duplicateNumber": "该类型发票号已被使用",
       "discountTooLarge": "发票折扣超过小计",
       "paidTooLarge": "已付超过发票净额"
+    }
+  },
+  "parties": {
+    "subtitle": "搜索、筛选、添加和编辑客户与供应商",
+    "demoHint": "后端连接前在此浏览器演示存储，不是数据库",
+    "searchPlaceholder": "按编号、名称、手机、类别或城市搜索…",
+    "newCustomer": "添加客户",
+    "newSupplier": "添加供应商",
+    "edit": "编辑档案",
+    "save": "保存",
+    "suspend": "停用",
+    "suspendConfirmTitle": "停用此档案？",
+    "suspendConfirmBody": "将停用且不在新发票中显示；可在档案中重新启用。",
+    "suspendHasMovements": "此档案有往来记录，因此停用而非删除以保留记录。",
+    "statement": "对账单",
+    "noMovements": "暂无往来",
+    "noParties": "无匹配的客户或供应商",
+    "summary": "列表汇总",
+    "code": "编号",
+    "name": "名称",
+    "kind": "类型",
+    "category": "类别",
+    "newCategory": "新类别",
+    "addCategory": "添加",
+    "allCategories": "所有类别",
+    "currency": "货币",
+    "allCurrencies": "所有货币",
+    "currencyHint": "货币来自演示列表；货币设置与汇率是后续页面。",
+    "chartHint": "关联账户可选；科目表编号后续细化。",
+    "mobile": "手机",
+    "whatsapp": "WhatsApp",
+    "mobileWhatsapp": "手机 / WhatsApp",
+    "city": "城市",
+    "taxNumber": "税号",
+    "commercialRegister": "商业登记",
+    "email": "邮箱",
+    "address": "地址",
+    "contactPerson": "联系人",
+    "creditLimit": "信用额度",
+    "paymentTermsDays": "付款期限（天）",
+    "openingDebit": "期初借方",
+    "openingCredit": "期初贷方",
+    "openingBalance": "期初余额",
+    "linkedAccount": "关联账户（可选）",
+    "linkedFile": "连续日记文件（可选）",
+    "allowCodeEdit": "允许修改编号（演示权限）",
+    "balance": "余额",
+    "keyboardHint": "Alt+N 新客户，Alt+Shift+N 新供应商，F9 保存，Esc 返回",
+    "saved": "档案已保存",
+    "resetConfirmBody": "演示数据将恢复默认。",
+    "kinds": {
+      "customer": "Customer",
+      "supplier": "Supplier"
+    },
+    "tabs": {
+      "all": "All",
+      "customers": "Customers",
+      "suppliers": "Suppliers"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "categories": {
+      "dammam": "Dammam",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "wholesale": "Wholesale",
+      "retail": "Retail",
+      "foodSuppliers": "Food suppliers",
+      "services": "Services"
+    },
+    "cities": {
+      "dammam": "Dammam",
+      "khobar": "Khobar",
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah"
+    },
+    "mock": {
+      "custWaha": "Al Waha Est.",
+      "suppNajd": "Najd Services Supplier",
+      "contactNoor": "Abu Fahd"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "mobileInvalid": "Mobile format is not reasonable",
+      "whatsappInvalid": "WhatsApp format is not reasonable",
+      "taxInvalid": "Tax number must be 15 digits",
+      "emailInvalid": "Email format is invalid",
+      "duplicateName": "A profile with same name and type exists",
+      "duplicateMobile": "A profile with same mobile and type exists",
+      "duplicateCode": "Code is used by another profile"
     }
   }
 }

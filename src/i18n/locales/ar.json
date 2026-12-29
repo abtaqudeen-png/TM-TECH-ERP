@@ -150,7 +150,8 @@
       "print": "طباعة المستند",
       "newDocument": "مستند أو فاتورة جديدة في الشاشة",
       "focusSearch": "تركيز بحث الشاشة",
-      "postDocument": "اعتماد وترحيل المستند"
+      "postDocument": "اعتماد وترحيل المستند",
+      "newSupplier": "مورد جديد"
     }
   },
   "modules": {
@@ -559,6 +560,98 @@
       "duplicateNumber": "رقم الفاتورة مستخدم في فاتورة أخرى من النوع نفسه",
       "discountTooLarge": "خصم الفاتورة أكبر من مجموع الأصناف",
       "paidTooLarge": "المدفوع أكبر من صافي الفاتورة"
+    }
+  },
+  "parties": {
+    "subtitle": "بحث وفرز العملاء والموردين وإضافة ملفاتهم وتعديلها",
+    "demoHint": "حفظ تجريبي في هذا المتصفح حتى ربط الباك إند، ليس قاعدة بيانات",
+    "searchPlaceholder": "ابحث برقم أو اسم عميل أو مورد أو جوال أو تصنيف أو مدينة…",
+    "newCustomer": "إضافة عميل",
+    "newSupplier": "إضافة مورد",
+    "edit": "تعديل الملف",
+    "save": "حفظ",
+    "suspend": "إيقاف",
+    "suspendConfirmTitle": "إيقاف هذا الملف؟",
+    "suspendConfirmBody": "سيُوقف ولا يظهر في فواتير جديدة، ويمكن إعادة تفعيله من ملفه.",
+    "suspendHasMovements": "لهذا الملف حركات، فيُوقف بدل حذفه حتى تبقى حركاته في التقارير وكشف الحساب.",
+    "statement": "كشف حساب",
+    "noMovements": "لا حركات بعد",
+    "noParties": "لا عملاء أو موردون مطابقون",
+    "summary": "ملخص القائمة",
+    "code": "الرقم",
+    "name": "الاسم",
+    "kind": "النوع",
+    "category": "التصنيف",
+    "newCategory": "تصنيف جديد",
+    "addCategory": "إضافة",
+    "allCategories": "كل التصنيفات",
+    "currency": "العملة",
+    "allCurrencies": "كل العملات",
+    "currencyHint": "العملة من قائمة تجريبية؛ إعدادات العملات وأسعار الصرف بينها شاشة لاحقة.",
+    "chartHint": "الحساب المرتبط اختياري من الدليل الحالي؛ ترقيم شجرة الحسابات وأب العملاء والموردين وأبنائهم يُفصَّل لاحقًا في الدليل المحاسبي المتكامل.",
+    "mobile": "الجوال",
+    "whatsapp": "واتساب",
+    "mobileWhatsapp": "الجوال / واتساب",
+    "city": "المدينة",
+    "taxNumber": "الرقم الضريبي",
+    "commercialRegister": "السجل التجاري",
+    "email": "البريد الإلكتروني",
+    "address": "العنوان",
+    "contactPerson": "شخص الاتصال",
+    "creditLimit": "حد الائتمان",
+    "paymentTermsDays": "مدة السداد (يوم)",
+    "openingDebit": "رصيد افتتاحي مدين",
+    "openingCredit": "رصيد افتتاحي دائن",
+    "openingBalance": "رصيد افتتاحي",
+    "linkedAccount": "حساب مرتبط (اختياري)",
+    "linkedFile": "ملف قيد مستمر (اختياري)",
+    "allowCodeEdit": "السماح بتعديل الرقم (صلاحية تجريبية)",
+    "balance": "الرصيد",
+    "keyboardHint": "Alt+N عميل جديد، Alt+Shift+N مورد جديد، F9 حفظ، Esc رجوع",
+    "saved": "حُفظ الملف بنجاح",
+    "resetConfirmBody": "ترجع بيانات العملاء والموردين التجريبية للافتراضية وتضيع المدخلة في هذا المتصفح.",
+    "kinds": {
+      "customer": "عميل",
+      "supplier": "مورد"
+    },
+    "tabs": {
+      "all": "الكل",
+      "customers": "عملاء",
+      "suppliers": "موردون"
+    },
+    "statuses": {
+      "active": "نشط",
+      "suspended": "موقوف"
+    },
+    "categories": {
+      "dammam": "عملاء الدمام",
+      "riyadh": "الرياض",
+      "jeddah": "جدة",
+      "wholesale": "جملة",
+      "retail": "تجزئة",
+      "foodSuppliers": "موردو أغذية",
+      "services": "خدمات"
+    },
+    "cities": {
+      "dammam": "الدمام",
+      "khobar": "الخبر",
+      "riyadh": "الرياض",
+      "jeddah": "جدة"
+    },
+    "mock": {
+      "custWaha": "مؤسسة الواحة",
+      "suppNajd": "مورد نجد للخدمات",
+      "contactNoor": "أبو فهد"
+    },
+    "errors": {
+      "nameRequired": "الاسم مطلوب",
+      "mobileInvalid": "صيغة الجوال غير معقولة",
+      "whatsappInvalid": "صيغة الواتساب غير معقولة",
+      "taxInvalid": "الرقم الضريبي يجب أن يكون 15 رقمًا",
+      "emailInvalid": "صيغة البريد غير صحيحة",
+      "duplicateName": "يوجد ملف بنفس الاسم والنوع",
+      "duplicateMobile": "يوجد ملف بنفس الجوال والنوع",
+      "duplicateCode": "الرقم مستخدم لملف آخر"
     }
   }
 }

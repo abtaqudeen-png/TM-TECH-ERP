@@ -4,7 +4,9 @@ import type { JournalFile } from './journal.types'
 
 export function displayText(t: (key: string) => string, value: string): string {
   // نصوص البيانات الوهمية مفاتيح ترجمة، ونصوص المستخدم تظهر كما كتبها
-  return value.startsWith('journal.') || value.startsWith('invoices.')
+  return value.startsWith('journal.') ||
+    value.startsWith('invoices.') ||
+    value.startsWith('parties.')
     ? t(value)
     : value
 }

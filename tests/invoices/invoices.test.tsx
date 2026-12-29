@@ -311,7 +311,8 @@ describe('واجهة الفواتير والكيبورد', () => {
     expect(await screen.findByText('أصناف الفاتورة')).toBeInTheDocument()
     // اختيار العميل بالكيبورد من القائمة المنسدلة المركزة تلقائيًا
     await user.keyboard('النور')
-    expect(await screen.findByText('شركة النور التجارية')).toBeInTheDocument()
+    // خيار العميل صار برقمه من صفحة العملاء والموردين: CUS-001 — الاسم
+    expect(await screen.findByText(/CUS-001 — شركة النور التجارية/)).toBeInTheDocument()
     await user.keyboard('{ArrowDown}')
     fireEvent.keyDown(document.activeElement!, { key: 'Enter', keyCode: 13, which: 13 })
     // اختيار صنف السطر الأول

@@ -1,0 +1,83 @@
+/* شاشة العملاء والموردين: تخطيط فقط، والألوان من هوية النظام ومتغيراته */
+.party-page,
+.party-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.party-hint {
+  color: var(--ant-color-text-secondary, #64748b);
+  font-size: 13px;
+  margin: 4px 0 12px;
+}
+
+.party-filters {
+  display: grid;
+  grid-template-columns: minmax(240px, 2fr) repeat(3, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0 12px;
+}
+
+.party-summary {
+  margin: 12px 0;
+  font-weight: 600;
+}
+
+.party-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.party-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.party-span-2 {
+  grid-column: span 2;
+}
+
+.party-checkbox {
+  justify-content: end;
+  padding-bottom: 8px;
+}
+
+.party-errors {
+  color: var(--ant-color-error, #dc2626);
+  font-weight: 600;
+}
+
+/* تركيز ظاهر واضح بلون الهوية حتى يعمل المحاسب بالكيبورد وحده */
+.party-page :focus-visible {
+  outline: 3px solid var(--color-primary, #2563eb);
+  outline-offset: 2px;
+}
+
+.party-page [data-party-row]:focus-visible {
+  outline: 3px solid var(--color-primary, #2563eb);
+  outline-offset: -3px;
+}
+
+@media (max-width: 1100px) {
+  .party-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .party-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .party-filters,
+  .party-grid {
+    grid-template-columns: 1fr;
+  }
+  .party-span-2 {
+    grid-column: span 1;
+  }
+}
