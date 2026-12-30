@@ -5,7 +5,6 @@
 // أسهم وEnter لفتح سجل، F9 حفظ، Esc رجوع.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  DownloadOutlined,
   MoreOutlined,
   PlusOutlined,
   SearchOutlined,
@@ -408,10 +407,26 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
         extra={
           !editing && (
             <Space wrap>
-              <AppButton onClick={resetDemo}>{t('journal.resetDemo')}</AppButton>
-              <AppButton icon={<DownloadOutlined />} onClick={exportCsv}>
-                {t('journal.export')}
-              </AppButton>
+              {/* الإجراءات الثانوية مجمعة في قائمة واحدة حتى تبقى الشاشة نظيفة */}
+              <Dropdown
+                trigger={['click']}
+                menu={{
+                  items: [
+                    {
+                      key: 'export',
+                      label: t('journal.export'),
+                      onClick: exportCsv,
+                    },
+                    {
+                      key: 'reset',
+                      label: t('journal.resetDemo'),
+                      onClick: resetDemo,
+                    },
+                  ],
+                }}
+              >
+                <AppButton>{t('journal.actions')}</AppButton>
+              </Dropdown>
               <AppButton type="primary" icon={<PlusOutlined />} onClick={() => openNew()}>
                 {t('parties.newParty')} (Alt+N)
               </AppButton>

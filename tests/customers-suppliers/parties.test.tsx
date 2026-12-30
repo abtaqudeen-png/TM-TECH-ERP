@@ -112,6 +112,20 @@ describe('واجهة العملاء والموردين', () => {
     expect(screen.queryByRole('button', { name: /^إضافة مورد/ })).not.toBeInTheDocument()
     expect(screen.queryByText(/حفظ تجريبي في هذا المتصفح/)).not.toBeInTheDocument()
     expect(screen.queryByText(/بحث وفرز العملاء والموردين وإضافة/)).not.toBeInTheDocument()
+    // التصدير وإعادة التعيين داخل قائمة إجراءات لا أزرار ظاهرة
+    expect(screen.queryByRole('button', { name: /تصدير CSV/ })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /إعادة تعيين البيانات التجريبية/ }),
+    ).not.toBeInTheDocument()
+    const actionsButton = screen
+      .getAllByText('إجراءات')
+      .map((element) => element.closest('button'))
+      .find((button) => button && !button.classList.contains('ant-btn-icon-only'))!
+    actionsButton.focus()
+    await user.keyboard('{Enter}')
+    expect(await screen.findByText('تصدير CSV')).toBeInTheDocument()
+    expect(screen.getByText('إعادة تعيين البيانات التجريبية')).toBeInTheDocument()
+    await user.keyboard('{Escape}')
     await user.type(
       screen.getByPlaceholderText(/ابحث برقم أو اسم/),
       'أطلس',
