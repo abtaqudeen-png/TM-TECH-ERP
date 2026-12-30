@@ -150,8 +150,7 @@
       "print": "Belgeyi yazdır",
       "newDocument": "Ekranda yeni belge veya fatura",
       "focusSearch": "Ekran aramasına odaklan",
-      "postDocument": "Belgeyi onayla ve kaydet",
-      "newSupplier": "Yeni tedarikçi"
+      "postDocument": "Belgeyi onayla ve kaydet"
     }
   },
   "modules": {
@@ -563,11 +562,8 @@
     }
   },
   "parties": {
-    "subtitle": "Müşteri ve tedarikçileri ara, filtrele, ekle ve düzenle",
-    "demoHint": "Backend bağlanana kadar bu tarayıcıda demo saklama, veritabanı değil",
     "searchPlaceholder": "Kod, ad, cep telefonu, kategori veya şehirle ara…",
-    "newCustomer": "Müşteri ekle",
-    "newSupplier": "Tedarikçi ekle",
+    "newParty": "Müşteri veya tedarikçi ekle",
     "edit": "Profili düzenle",
     "save": "Kaydet",
     "suspend": "Askıya al",
@@ -587,8 +583,6 @@
     "allCategories": "Tüm kategoriler",
     "currency": "Para birimi",
     "allCurrencies": "Tüm para birimleri",
-    "currencyHint": "Demo listesinden para birimi; ayarlar ve kurlar sonraki ekran.",
-    "chartHint": "Bağlı hesap isteğe bağlı; hesap planı numaralandırması sonra detaylandırılacak.",
     "mobile": "Cep telefonu",
     "whatsapp": "WhatsApp",
     "mobileWhatsapp": "Cep / WhatsApp",
@@ -607,7 +601,6 @@
     "linkedFile": "Sürekli yevmiye dosyası (isteğe bağlı)",
     "allowCodeEdit": "Kod düzenlemeye izin ver (demo)",
     "balance": "Bakiye",
-    "keyboardHint": "Alt+N yeni müşteri, Alt+Shift+N yeni tedarikçi, F9 kaydet, Esc geri",
     "saved": "Profil kaydedildi",
     "resetConfirmBody": "Demo veriler varsayılana döner.",
     "kinds": {

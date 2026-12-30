@@ -150,8 +150,7 @@
       "print": "Imprimer le document",
       "newDocument": "Nouveau document ou facture",
       "focusSearch": "Focus recherche écran",
-      "postDocument": "Approuver et comptabiliser",
-      "newSupplier": "Nouveau fournisseur"
+      "postDocument": "Approuver et comptabiliser"
     }
   },
   "modules": {
@@ -563,11 +562,8 @@
     }
   },
   "parties": {
-    "subtitle": "Rechercher, filtrer, ajouter et modifier clients et fournisseurs",
-    "demoHint": "Stockage de démonstration dans ce navigateur jusqu’au backend, pas une base de données",
     "searchPlaceholder": "Rechercher par code, nom, mobile, catégorie ou ville…",
-    "newCustomer": "Ajouter un client",
-    "newSupplier": "Ajouter un fournisseur",
+    "newParty": "Ajouter un client ou un fournisseur",
     "edit": "Modifier le profil",
     "save": "Enregistrer",
     "suspend": "Suspendre",
@@ -587,8 +583,6 @@
     "allCategories": "Toutes catégories",
     "currency": "Devise",
     "allCurrencies": "Toutes devises",
-    "currencyHint": "Devise d’une liste de démonstration ; paramètres et taux de change plus tard.",
-    "chartHint": "Compte lié facultatif ; numérotation du plan comptable détaillée plus tard.",
     "mobile": "Mobile",
     "whatsapp": "WhatsApp",
     "mobileWhatsapp": "Mobile / WhatsApp",
@@ -607,7 +601,6 @@
     "linkedFile": "Fichier journal continu (facultatif)",
     "allowCodeEdit": "Autoriser la modification du code (démo)",
     "balance": "Solde",
-    "keyboardHint": "Alt+N nouveau client, Alt+Shift+N nouveau fournisseur, F9 enregistrer, Esc retour",
     "saved": "Profil enregistré",
     "resetConfirmBody": "Les données de démonstration reviennent aux valeurs par défaut.",
     "kinds": {

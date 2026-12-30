@@ -102,11 +102,16 @@ describe('واجهة العملاء والموردين', () => {
     )
   }
 
-  it('بحث وفرز وزرا إضافة عميل ومورد', async () => {
+  it('بحث وفرز وزر واحد أزرق إضافة عميل أو مورد بلا نصوص تعليمية', async () => {
     const user = userEvent.setup()
     renderPage()
-    expect(screen.getByRole('button', { name: /إضافة عميل/ })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /إضافة مورد/ })).toBeInTheDocument()
+    const addButton = screen.getByRole('button', { name: /إضافة عميل أو مورد/ })
+    expect(addButton).toBeInTheDocument()
+    expect(addButton.className).toContain('ant-btn-primary')
+    expect(screen.queryByRole('button', { name: /^إضافة عميل \(Alt/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^إضافة مورد/ })).not.toBeInTheDocument()
+    expect(screen.queryByText(/حفظ تجريبي في هذا المتصفح/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/بحث وفرز العملاء والموردين وإضافة/)).not.toBeInTheDocument()
     await user.type(
       screen.getByPlaceholderText(/ابحث برقم أو اسم/),
       'أطلس',
@@ -118,7 +123,7 @@ describe('واجهة العملاء والموردين', () => {
   it('إضافة عميل برقم تلقائي وواتساب وبقاؤه بعد إعادة إنشاء الشاشة', async () => {
     const user = userEvent.setup()
     const first = renderPage()
-    await user.click(screen.getByRole('button', { name: /إضافة عميل/ }))
+    await user.click(screen.getByRole('button', { name: /إضافة عميل أو مورد/ }))
     expect(screen.getByLabelText('الرقم')).toHaveValue('CUS-004')
     await user.type(screen.getByLabelText('الاسم'), 'عميل جديد للاختبار')
     await user.type(screen.getByLabelText('واتساب'), '0509998877')
@@ -129,10 +134,16 @@ describe('واجهة العملاء والموردين', () => {
     expect(screen.getByText('عميل جديد للاختبار')).toBeInTheDocument()
   })
 
-  it('إضافة مورد وتعديل سابق وإيقاف من له حركات', async () => {
+  it('إضافة مورد من النموذج الموحد باختيار النوع وتعديل سابق وإيقاف من له حركات', async () => {
     const user = userEvent.setup()
     renderPage()
-    await user.click(screen.getByRole('button', { name: /إضافة مورد/ }))
+    await user.click(screen.getByRole('button', { name: /إضافة عميل أو مورد/ }))
+    expect(screen.getByLabelText('الرقم')).toHaveValue('CUS-004')
+    expect(screen.queryByRole('button', { name: 'كشف حساب' })).not.toBeInTheDocument()
+    expect(screen.queryByText(/العملة من قائمة تجريبية/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/ترقيم شجرة الحسابات/)).not.toBeInTheDocument()
+    await user.click(screen.getByLabelText('النوع'))
+    await user.click(await screen.findByText('مورد', { selector: '.ant-select-item-option-content' }))
     expect(screen.getByLabelText('الرقم')).toHaveValue('SUP-004')
     await user.type(screen.getByLabelText('الاسم'), 'مورد جديد للاختبار')
     await user.click(screen.getByRole('button', { name: /حفظ/ }))
@@ -164,14 +175,13 @@ describe('واجهة العملاء والموردين', () => {
     expect(await screen.findByText(/عميل الفاتورة الجديد/)).toBeInTheDocument()
   })
 
-  it('مسار كيبورد: Alt+N عميل وAlt+Shift+N مورد وEsc رجوع', async () => {
+  it('مسار كيبورد: Alt+N يفتح النموذج الموحد وفيه النوع وEsc رجوع', async () => {
     const user = userEvent.setup()
     renderPage(true)
     await user.keyboard('{Alt>}n{/Alt}')
     expect(screen.getByLabelText('الرقم')).toHaveValue('CUS-004')
+    expect(screen.getByLabelText('النوع')).toBeInTheDocument()
     await user.keyboard('{Escape}')
     expect(screen.getByPlaceholderText(/ابحث برقم أو اسم/)).toBeInTheDocument()
-    await user.keyboard('{Alt>}{Shift>}N{/Shift}{/Alt}')
-    expect(screen.getByLabelText('الرقم')).toHaveValue('SUP-004')
   })
 })

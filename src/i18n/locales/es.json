@@ -150,8 +150,7 @@
       "print": "Imprimir documento",
       "newDocument": "Nuevo documento o factura",
       "focusSearch": "Enfocar búsqueda",
-      "postDocument": "Aprobar y contabilizar documento",
-      "newSupplier": "Proveedor nuevo"
+      "postDocument": "Aprobar y contabilizar documento"
     }
   },
   "modules": {
@@ -563,11 +562,8 @@
     }
   },
   "parties": {
-    "subtitle": "Buscar, filtrar, añadir y editar clientes y proveedores",
-    "demoHint": "Almacenamiento demo en este navegador hasta conectar el backend, no es base de datos",
     "searchPlaceholder": "Buscar por código, nombre, móvil, categoría o ciudad…",
-    "newCustomer": "Añadir cliente",
-    "newSupplier": "Añadir proveedor",
+    "newParty": "Añadir cliente o proveedor",
     "edit": "Editar perfil",
     "save": "Guardar",
     "suspend": "Suspender",
@@ -587,8 +583,6 @@
     "allCategories": "Todas las categorías",
     "currency": "Moneda",
     "allCurrencies": "Todas las monedas",
-    "currencyHint": "Moneda de lista demo; ajustes y tipos de cambio en pantalla posterior.",
-    "chartHint": "Cuenta vinculada opcional; numeración del plan de cuentas se detallará después.",
     "mobile": "Móvil",
     "whatsapp": "WhatsApp",
     "mobileWhatsapp": "Móvil / WhatsApp",
@@ -607,7 +601,6 @@
     "linkedFile": "Archivo diario continuo (opcional)",
     "allowCodeEdit": "Permitir editar código (demo)",
     "balance": "Saldo",
-    "keyboardHint": "Alt+N cliente nuevo, Alt+Shift+N proveedor nuevo, F9 guardar, Esc volver",
     "saved": "Perfil guardado",
     "resetConfirmBody": "Los datos demo vuelven a los predeterminados.",
     "kinds": {

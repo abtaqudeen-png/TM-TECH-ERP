@@ -150,8 +150,7 @@
       "print": "Dokument drucken",
       "newDocument": "Neues Dokument oder Rechnung",
       "focusSearch": "Bildschirmsuche fokussieren",
-      "postDocument": "Dokument genehmigen und buchen",
-      "newSupplier": "Neuer Lieferant"
+      "postDocument": "Dokument genehmigen und buchen"
     }
   },
   "modules": {
@@ -563,11 +562,8 @@
     }
   },
   "parties": {
-    "subtitle": "Kunden und Lieferanten suchen, filtern, anlegen und bearbeiten",
-    "demoHint": "Demo-Speicher in diesem Browser bis zum Backend, keine Datenbank",
     "searchPlaceholder": "Nach Code, Name, Mobilnummer, Kategorie oder Stadt suchen…",
-    "newCustomer": "Kunde hinzufügen",
-    "newSupplier": "Lieferant hinzufügen",
+    "newParty": "Kunde oder Lieferant hinzufügen",
     "edit": "Profil bearbeiten",
     "save": "Speichern",
     "suspend": "Sperren",
@@ -587,8 +583,6 @@
     "allCategories": "Alle Kategorien",
     "currency": "Währung",
     "allCurrencies": "Alle Währungen",
-    "currencyHint": "Währung aus Demo-Liste; Einstellungen und Kurse später.",
-    "chartHint": "Verknüpftes Konto optional; Kontenrahmen-Nummerierung später.",
     "mobile": "Mobil",
     "whatsapp": "WhatsApp",
     "mobileWhatsapp": "Mobil / WhatsApp",
@@ -607,7 +601,6 @@
     "linkedFile": "Fortlaufende Journaldatei (optional)",
     "allowCodeEdit": "Codeänderung erlauben (Demo)",
     "balance": "Saldo",
-    "keyboardHint": "Alt+N neuer Kunde, Alt+Shift+N neuer Lieferant, F9 speichern, Esc zurück",
     "saved": "Profil gespeichert",
     "resetConfirmBody": "Demo-Daten werden auf Standard zurückgesetzt.",
     "kinds": {

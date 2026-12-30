@@ -150,8 +150,7 @@
       "print": "Print document",
       "newDocument": "New document or invoice on screen",
       "focusSearch": "Focus screen search",
-      "postDocument": "Approve and post document",
-      "newSupplier": "New supplier"
+      "postDocument": "Approve and post document"
     }
   },
   "modules": {
@@ -563,11 +562,8 @@
     }
   },
   "parties": {
-    "subtitle": "Search, filter, add and edit customers and suppliers",
-    "demoHint": "Demo storage in this browser until backend is connected, not a database",
     "searchPlaceholder": "Search by code, customer or supplier name, mobile, category or city…",
-    "newCustomer": "Add customer",
-    "newSupplier": "Add supplier",
+    "newParty": "Add customer or supplier",
     "edit": "Edit profile",
     "save": "Save",
     "suspend": "Suspend",
@@ -587,8 +583,6 @@
     "allCategories": "All categories",
     "currency": "Currency",
     "allCurrencies": "All currencies",
-    "currencyHint": "Currency from a demo list; currency settings and exchange rates are a later screen.",
-    "chartHint": "Linked account is optional from the current chart; chart numbering and customer/supplier parents and children will be detailed later in the full chart of accounts.",
     "mobile": "Mobile",
     "whatsapp": "WhatsApp",
     "mobileWhatsapp": "Mobile / WhatsApp",
@@ -607,7 +601,6 @@
     "linkedFile": "Continuous journal file (optional)",
     "allowCodeEdit": "Allow editing code (demo permission)",
     "balance": "Balance",
-    "keyboardHint": "Alt+N new customer, Alt+Shift+N new supplier, F9 save, Esc back",
     "saved": "Profile saved",
     "resetConfirmBody": "Demo customer/supplier data returns to defaults and entries in this browser are lost.",
     "kinds": {

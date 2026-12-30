@@ -1,8 +1,8 @@
-// شاشة العملاء والموردين: بحث وفرز أولًا وزرا إضافة عميل ومورد،
-// ثم نموذج ملف وكشف حساب مبسط. واجهات تفاعلية فقط ببيانات وهمية
+// شاشة العملاء والموردين: بحث وفرز أولًا وزر واحد «إضافة عميل أو مورد»،
+// وداخل النموذج يختار المستخدم النوع. واجهات تفاعلية فقط ببيانات وهمية
 // وحفظ محلي تجريبي يبقى بعد إعادة التحميل حتى ربط الباك إند.
-// العمل كله بالكيبورد: Alt+N عميل جديد، Alt+Shift+N مورد جديد،
-// Alt+F بحث، أسهم وEnter لفتح سجل، F9 حفظ، Esc رجوع.
+// العمل كله بالكيبورد: Alt+N إضافة، Alt+F بحث،
+// أسهم وEnter لفتح سجل، F9 حفظ، Esc رجوع.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   DownloadOutlined,
@@ -40,6 +40,7 @@ import {
 import type { PartiesDemoData } from './party.storage'
 import {
   newParty,
+  nextPartyCode,
   partyBalance,
   partyHasMovements,
   partyStatement,
@@ -129,12 +130,12 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
   )
 
   const openNew = useCallback(
-    (kind: PartyKind) => {
+    (kind: PartyKind = tab === 'supplier' ? 'supplier' : 'customer') => {
       setErrors([])
       setAllowCodeEdit(false)
       setEditing(newParty(data.parties, kind))
     },
-    [data.parties],
+    [data.parties, tab],
   )
 
   const save = useCallback(() => {
@@ -227,10 +228,7 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
       const action = (event as CustomEvent<string>).detail
       if (action === 'newDocument') {
         event.preventDefault()
-        openNew('customer')
-      } else if (action === 'newSupplierDocument') {
-        event.preventDefault()
-        openNew('supplier')
+        openNew()
       } else if (action === 'focusSearch') {
         event.preventDefault()
         setEditing(undefined)
@@ -414,20 +412,13 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
               <AppButton icon={<DownloadOutlined />} onClick={exportCsv}>
                 {t('journal.export')}
               </AppButton>
-              <AppButton icon={<PlusOutlined />} onClick={() => openNew('supplier')}>
-                {t('parties.newSupplier')} (Alt+Shift+N)
-              </AppButton>
-              <AppButton type="primary" icon={<PlusOutlined />} onClick={() => openNew('customer')}>
-                {t('parties.newCustomer')} (Alt+N)
+              <AppButton type="primary" icon={<PlusOutlined />} onClick={() => openNew()}>
+                {t('parties.newParty')} (Alt+N)
               </AppButton>
             </Space>
           )
         }
       >
-        <p className="party-hint">
-          {t('parties.subtitle')} · {t('parties.demoHint')}
-        </p>
-
         {editing ? (
           <div className="party-editor">
             <Space wrap className="party-editor-bar">
@@ -439,10 +430,6 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
               >
                 {t('journal.backToList')}
               </AppButton>
-              <Tag color="gold">
-                {t(editing.kind === 'customer' ? 'parties.newCustomer' : 'parties.newSupplier')}
-              </Tag>
-              <span className="party-hint">{t('parties.keyboardHint')}</span>
             </Space>
 
             {errors.length > 0 && (
@@ -454,7 +441,7 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
             )}
 
             <div className="party-grid">
-              <label>
+              <label className="party-code">
                 {t('parties.code')}
                 <AppInput
                   aria-label={t('parties.code')}
@@ -483,7 +470,13 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
                     value: kind,
                     label: t(`parties.kinds.${kind}`),
                   }))}
-                  onChange={(value) => patch({ kind: value })}
+                  onChange={(value) =>
+                    patch(
+                      data.parties.some((p) => p.id === editing.id)
+                        ? { kind: value }
+                        : { kind: value, code: nextPartyCode(data.parties, value) },
+                    )
+                  }
                 />
               </label>
               <label>
@@ -552,8 +545,6 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
                 />
               </label>
             </div>
-            <p className="party-hint">{t('parties.currencyHint')}</p>
-
             <Collapse
               items={[
                 {
@@ -715,14 +706,9 @@ function CustomersSuppliersPage({ initialTab = 'all', initialNew }: Props) {
                 },
               ]}
             />
-            <p className="party-hint">{t('parties.chartHint')}</p>
-
             <Space wrap>
               <AppButton type="primary" onClick={() => save()}>
                 {t('parties.save')} (F9)
-              </AppButton>
-              <AppButton onClick={() => setStatementParty(editing)}>
-                {t('parties.statement')}
               </AppButton>
               {editing.status === 'active' &&
                 data.parties.some((p) => p.id === editing.id) && (

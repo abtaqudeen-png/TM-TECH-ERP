@@ -180,17 +180,6 @@ export const keyboardShortcuts: KeyboardShortcut[] = [
     action: { type: 'pageAction', actionId: 'newDocument' },
   },
   {
-    // مورد جديد داخل شاشة العملاء والموردين دون ماوس
-    id: 'newSupplierDocument',
-    key: 'n',
-    alt: true,
-    shift: true,
-    displayKeys: 'Alt+Shift+N',
-    scope: 'global',
-    descriptionKey: 'keyboard.actions.newSupplier',
-    action: { type: 'pageAction', actionId: 'newSupplierDocument' },
-  },
-  {
     // تركيز خانة بحث الشاشة المفتوحة
     id: 'focusSearch',
     key: 'f',
@@ -216,7 +205,7 @@ export function matchKeyboardShortcut(
     const wantsCtrl = shortcut.ctrl === true
     if (wantsCtrl !== (event.ctrlKey || event.metaKey)) return false
     if ((shortcut.alt === true) !== event.altKey) return false
-    // Shift يجب أن يطابق المعلن حتى لا يبتلع Alt+N اختصار Alt+Shift+N،
+    // Shift يجب أن يطابق المعلن حتى لا يبتلع اختصارٌ آخرَ بمعدِّلات مختلفة،
     // وعلامة الاستفهام تأتي مع Shift في أغلب التخطيطات فلا نشترط غيابه لها
     if (shortcut.key !== '?' && (shortcut.shift === true) !== event.shiftKey) {
       return false
