@@ -164,3 +164,57 @@
     grid-column: span 1;
   }
 }
+
+/* عبارة قائمة المبيعات وحدها دون وصف زائد */
+.invoice-list-phrase {
+  margin: 16px 0 0;
+  font-weight: 600;
+}
+
+.invoice-list-phrase + .invoice-filters {
+  margin-top: 12px;
+}
+
+/* فلتر التاريخ «من – إلى» يأخذ مساحة الحقلين السابقين */
+.invoice-date-range {
+  grid-column: span 2;
+  min-width: 0;
+}
+
+/* إجماليات المبيعات مختصرة في سطر واحد متى سمح العرض */
+.invoice-totals-compact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.invoice-totals-compact > div {
+  gap: 8px;
+}
+
+.invoice-totals-compact .invoice-net {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* أيقونات ومسافات متناسقة دون تزاحم */
+.invoice-editor-bar,
+.invoice-actions-bar {
+  gap: 8px;
+}
+
+.invoice-grid .ant-btn-icon-only {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+@media (max-width: 560px) {
+  .invoice-date-range {
+    grid-column: span 1;
+  }
+  .invoice-totals-compact {
+    gap: 8px 18px;
+  }
+}

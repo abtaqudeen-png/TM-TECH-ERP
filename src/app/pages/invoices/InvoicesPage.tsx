@@ -17,6 +17,7 @@ import { useSearchParams } from 'react-router'
 import AppButton from '../../../components/ui/AppButton'
 import AppCard from '../../../components/ui/AppCard'
 import AppInput from '../../../components/forms/AppInput'
+import AppDateRange from '../../../components/forms/AppDateRange'
 import AppModal from '../../../components/feedback/AppModal'
 import AppSelect from '../../../components/forms/AppSelect'
 import AppTable from '../../../components/data-display/AppTable'
@@ -162,6 +163,11 @@ function InvoicesPage({ kind }: Props) {
         .filter((i) => i.status !== 'cancelled')
         .reduce((sum, i) => sum + invoiceTotals(i).net, 0),
     [filtered],
+  )
+
+  // ملخصات قائمة المبيعات فارغة افتراضيًا ولا تظهر إلا بعد بحث أو فلترة
+  const searched = Boolean(
+    query.trim() || statusFilter || partyFilter || dateFrom || dateTo,
   )
 
   const upsert = useCallback(
@@ -492,6 +498,11 @@ function InvoicesPage({ kind }: Props) {
           />
         ) : (
           <>
+            {isSales && (
+              <p className="invoice-list-phrase">
+                {t('invoices.searchEditSales')}
+              </p>
+            )}
             {/* خانات البحث والفلاتر أول ما يظهر عند الدخول */}
             <div className="invoice-filters">
               <div ref={searchWrapRef}>
@@ -529,23 +540,40 @@ function InvoicesPage({ kind }: Props) {
                 options={partyOptions}
                 onChange={(value) => setPartyFilter(value)}
               />
-              <AppInput
-                type="date"
-                aria-label={t('invoices.dateFrom')}
-                value={dateFrom}
-                onChange={(e) => setDateFrom(e.target.value)}
-              />
-              <AppInput
-                type="date"
-                aria-label={t('invoices.dateTo')}
-                value={dateTo}
-                onChange={(e) => setDateTo(e.target.value)}
-              />
+              {isSales ? (
+                <div className="invoice-date-range">
+                  <AppDateRange
+                    from={dateFrom}
+                    to={dateTo}
+                    fromLabel={t('invoices.dateFrom')}
+                    toLabel={t('invoices.dateTo')}
+                    onFromChange={setDateFrom}
+                    onToChange={setDateTo}
+                  />
+                </div>
+              ) : (
+                <>
+                  <AppInput
+                    type="date"
+                    aria-label={t('invoices.dateFrom')}
+                    value={dateFrom}
+                    onChange={(e) => setDateFrom(e.target.value)}
+                  />
+                  <AppInput
+                    type="date"
+                    aria-label={t('invoices.dateTo')}
+                    value={dateTo}
+                    onChange={(e) => setDateTo(e.target.value)}
+                  />
+                </>
+              )}
             </div>
-            <div className="invoice-summary">
-              {t('invoices.summary')}: {formatNumber(filtered.length)} ·{' '}
-              {t('invoices.net')}: {formatNumber(summaryNet)}
-            </div>
+            {(!isSales || searched) && (
+              <div className="invoice-summary">
+                {t('invoices.summary')}: {formatNumber(filtered.length)} ·{' '}
+                {t('invoices.net')}: {formatNumber(summaryNet)}
+              </div>
+            )}
             <AppTable<Invoice>
               scroll={{ x: 1150 }}
               columns={tableColumns}

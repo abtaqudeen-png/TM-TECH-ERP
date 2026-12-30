@@ -61,7 +61,7 @@ export function modulePath(id: string): string {
 }
 
 // اختصارات الشاشة الرئيسية: سجل مركزي قابل للتوسع
-// الاختصارات الخمسة والثلاثون كلها داخل قائمة «المزيد» مجمعة بمجموعاتها،
+// الاختصارات كلها داخل قائمة «المزيد» مجمعة بمجموعاتها،
 // منها عشرون من أزرار شاشة Tocnostan الرئيسية وخمسة عشر من قوائمها العلوية،
 // ولا قسم اختصارات مستقل في الشاشة؛ نقل اختصار بين المجموعات
 // يكون بتغيير group هنا فقط.
@@ -131,6 +131,8 @@ export const homeShortcuts: HomeShortcut[] = [
   // اختصارات الأدوات
   { id: 'itemsExcelTransfer', moduleId: 'inventory', group: 'tools', order: 34 },
   { id: 'customersExcelTransfer', moduleId: 'customers', group: 'tools', order: 35 },
+  // العملات تُحدد من هنا لاحقًا: اختصار بصفحة «قريبًا» حتى تُبنى شاشتها
+  { id: 'currencies', moduleId: 'settings', group: 'tools', order: 36 },
 ]
 
 export function findShortcut(id: string | undefined): HomeShortcut | undefined {

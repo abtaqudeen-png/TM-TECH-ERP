@@ -13,6 +13,7 @@ import {
   ContainerOutlined,
   CreditCardOutlined,
   DatabaseOutlined,
+  DollarOutlined,
   FallOutlined,
   FileExcelOutlined,
   FileSearchOutlined,
@@ -101,4 +102,5 @@ export const shortcutIcons: Record<string, ReactNode> = {
   itemProfits: <LineChartOutlined />,
   itemsExcelTransfer: <FileExcelOutlined />,
   customersExcelTransfer: <FileExcelOutlined />,
+  currencies: <DollarOutlined />,
 }

@@ -362,7 +362,7 @@ function InvoiceEditor(props: Props) {
             {t('invoices.number')}
             <AppInput
               value={invoice.number}
-              disabled={readOnly}
+              disabled={readOnly || isSales}
               onChange={(e) => patch({ number: e.target.value })}
             />
           </label>
@@ -600,6 +600,65 @@ function InvoiceEditor(props: Props) {
         />
       </AppCard>
 
+      {isSales ? (
+        <AppCard title={t('invoices.totalsTitle')} size="small">
+          <dl className="invoice-totals invoice-totals-compact">
+            <div><dt>{t('invoices.gross')}</dt><dd>{formatNumber(totals.gross)}</dd></div>
+            <div>
+              <dt>
+                <label htmlFor="invoice-discount">{t('invoices.invoiceDiscount')}</label>
+              </dt>
+              <dd>
+                <InputNumber
+                  id="invoice-discount"
+                  aria-label={t('invoices.invoiceDiscount')}
+                  value={invoice.invoiceDiscount || null}
+                  disabled={readOnly}
+                  min={0}
+                  style={{ width: 110 }}
+                  onChange={(value) =>
+                    patch({ invoiceDiscount: Number(value) || 0 })
+                  }
+                />
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <label htmlFor="invoice-default-tax">{t('invoices.defaultTax')}</label>
+              </dt>
+              <dd>
+                <InputNumber
+                  id="invoice-default-tax"
+                  aria-label={t('invoices.defaultTax')}
+                  value={invoice.defaultTaxPercent}
+                  disabled={readOnly}
+                  min={0}
+                  max={100}
+                  style={{ width: 90 }}
+                  onChange={(value) => applyDefaultTax(Number(value) || 0)}
+                />
+              </dd>
+            </div>
+            <div><dt>{t('invoices.taxTotal')}</dt><dd>{formatNumber(totals.tax)}</dd></div>
+            <div className="invoice-net"><dt>{t('invoices.net')}</dt><dd>{formatNumber(totals.net)}</dd></div>
+            <div>
+              <dt><label htmlFor="invoice-paid">{t('invoices.paid')}</label></dt>
+              <dd>
+                <InputNumber
+                  id="invoice-paid"
+                  aria-label={t('invoices.paid')}
+                  value={invoice.paidAmount || null}
+                  disabled={readOnly}
+                  min={0}
+                  style={{ width: 110 }}
+                  onChange={(value) => patch({ paidAmount: Number(value) || 0 })}
+                />
+              </dd>
+            </div>
+            <div><dt>{t('invoices.remaining')}</dt><dd>{formatNumber(totals.remaining)}</dd></div>
+          </dl>
+        </AppCard>
+      ) : (
       <div className="invoice-bottom-grid">
         <AppCard title={t('invoices.totalsTitle')} size="small">
           <dl className="invoice-totals">
@@ -694,6 +753,7 @@ function InvoiceEditor(props: Props) {
           />
         </AppCard>
       </div>
+      )}
 
       <Space wrap className="invoice-actions-bar">
         {!readOnly && (

@@ -334,4 +334,46 @@ describe('واجهة الفواتير والكيبورد', () => {
     expect(await screen.findByText(/حُفظت الفاتورة كمسودة/)).toBeInTheDocument()
     expect(loadInvoices().some((i) => i.number === 'SI-1003')).toBe(true)
   })
+
+  it('قائمة المبيعات: عبارة واحدة وملخص فارغ قبل البحث ويظهر بعده وتاريخ من–إلى', async () => {
+    const user = userEvent.setup()
+    const { container } = renderSales()
+    expect(screen.getByText('بحث وتعديل فواتير المبيعات')).toBeInTheDocument()
+    // مثالان وهميان فقط وملخص فارغ قبل أي بحث
+    expect(initialInvoices.filter((i) => i.kind === 'sales')).toHaveLength(2)
+    expect(screen.queryByText(/ملخص القائمة/)).not.toBeInTheDocument()
+    // مكون التاريخ المشترك بصيغة من – إلى
+    expect(container.querySelector('.app-date-range')).not.toBeNull()
+    expect(screen.getByLabelText('من تاريخ')).toBeInTheDocument()
+    expect(screen.getByLabelText('إلى تاريخ')).toBeInTheDocument()
+    await user.type(screen.getByPlaceholderText(/ابحث برقم الفاتورة/), 'SI-1002')
+    expect(await screen.findByText(/ملخص القائمة/)).toBeInTheDocument()
+  })
+
+  it('نموذج مبيعات: رقم غير قابل للتعديل والمخزن فقط ولا معاينة قيد وملخص مختصر', async () => {
+    const user = userEvent.setup()
+    const { container } = renderSales()
+    await user.click(screen.getByRole('button', { name: /فاتورة مبيعات جديدة/ }))
+    expect(await screen.findByText('أصناف الفاتورة')).toBeInTheDocument()
+    const number = screen.getByDisplayValue('SI-1003')
+    expect(number).toBeDisabled()
+    expect(screen.queryByText('المخزن الموحد')).not.toBeInTheDocument()
+    expect(screen.queryByText('مخزن السطر')).not.toBeInTheDocument()
+    expect(screen.getAllByText('المخزن').length).toBeGreaterThan(0)
+    expect(
+      screen.queryByText('معاينة القيد المحاسبي المتولد'),
+    ).not.toBeInTheDocument()
+    // ملخص مختصر بلا تفاصيل زائدة، وحفظ واعتماد باقيان
+    expect(container.querySelector('.invoice-totals-compact')).not.toBeNull()
+    expect(screen.queryByText('خصومات الأسطر')).not.toBeInTheDocument()
+    expect(screen.queryByText('المجموع قبل خصم الفاتورة')).not.toBeInTheDocument()
+    expect(screen.getByText('الصافي')).toBeInTheDocument()
+    expect(screen.getByText('المدفوع')).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /حفظ كمسودة/ }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: /اعتماد وترحيل/ }),
+    ).toBeInTheDocument()
+  })
 })

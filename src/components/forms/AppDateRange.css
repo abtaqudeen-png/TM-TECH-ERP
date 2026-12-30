@@ -1,0 +1,17 @@
+/* فلتر تاريخ «من – إلى»: حقلان متجاوران بفاصل واحد ومسافات متناسقة */
+.app-date-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.app-date-range .ant-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-date-range-separator {
+  color: var(--ant-color-text-secondary, #64748b);
+  flex: none;
+}

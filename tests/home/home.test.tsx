@@ -120,7 +120,7 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     }
     // المجموع خمسة وثلاثون في السجل بمجموعاتها الأربع:
     // عشرون من أزرار الشاشة الرئيسية وخمسة عشر من القوائم العلوية
-    expect(homeShortcuts).toHaveLength(35)
+    expect(homeShortcuts).toHaveLength(36)
     expect(homeShortcuts.filter((s) => s.group === 'operations')).toHaveLength(8)
     expect(
       homeShortcuts.filter((s) => s.group === 'partiesInventory'),
@@ -128,9 +128,11 @@ describe('الشاشة الرئيسية والمفضلة', () => {
     expect(
       homeShortcuts.filter((s) => s.group === 'accountingReports'),
     ).toHaveLength(13)
-    expect(homeShortcuts.filter((s) => s.group === 'tools')).toHaveLength(2)
+    expect(homeShortcuts.filter((s) => s.group === 'tools')).toHaveLength(3)
+    // اختصار العملات في المزيد لتُحدد منها لاحقًا
+    expect(homeShortcuts.some((s) => s.id === 'currencies')).toBe(true)
     // لا معرف مكرر في السجل
-    expect(new Set(homeShortcuts.map((s) => s.id)).size).toBe(35)
+    expect(new Set(homeShortcuts.map((s) => s.id)).size).toBe(36)
     // كل اختصار مربوط بوحدة موجودة في السجل
     for (const shortcut of homeShortcuts) {
       expect(systemModules.some((m) => m.id === shortcut.moduleId)).toBe(true)
