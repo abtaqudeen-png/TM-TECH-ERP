@@ -453,6 +453,7 @@
   "invoices": {
     "salesTitle": "बिक्री चालान",
     "searchEditSales": "बिक्री चालान खोजें और संपादित करें",
+    "searchEditPurchase": "खरीद चालान खोजें और संपादित करें",
     "purchaseTitle": "खरीद चालान",
     "newSales": "नया बिक्री चालान",
     "newPurchase": "नया खरीद चालान",

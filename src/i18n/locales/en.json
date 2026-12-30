@@ -453,6 +453,7 @@
   "invoices": {
     "salesTitle": "Sales Invoices",
     "searchEditSales": "Search and edit sales invoices",
+    "searchEditPurchase": "Search and edit purchase invoices",
     "purchaseTitle": "Purchase Invoices",
     "newSales": "New sales invoice",
     "newPurchase": "New purchase invoice",

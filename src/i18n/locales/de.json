@@ -453,6 +453,7 @@
   "invoices": {
     "salesTitle": "Verkaufsrechnungen",
     "searchEditSales": "Verkaufsrechnungen suchen und bearbeiten",
+    "searchEditPurchase": "Einkaufsrechnungen suchen und bearbeiten",
     "purchaseTitle": "Einkaufsrechnungen",
     "newSales": "Neue Verkaufsrechnung",
     "newPurchase": "Neue Einkaufsrechnung",

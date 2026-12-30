@@ -1,4 +1,4 @@
-// محرر الفاتورة: رأس بخصائصها وجريد أصناف متصل وإجماليات ومعاينة قيد
+// محرر الفاتورة: رأس بخصائصها وجريد أصناف متصل وإجماليات مختصرة
 // العمل كله بالكيبورد دون زر إضافة سطر: Tab خلية خلية وفي آخر خلية يفتح سطرًا، وEnter ينزل بنفس العمود،
 // وEsc يرجع للقائمة، وF9 حفظ مسودة وF10 اعتماد وترحيل.
 import { useEffect, useRef, useState } from 'react'
@@ -18,7 +18,6 @@ import AppEditableGrid from '../../../components/data-display/AppEditableGrid'
 import AppInput from '../../../components/forms/AppInput'
 import AppModal from '../../../components/feedback/AppModal'
 import AppSelect from '../../../components/forms/AppSelect'
-import AppTable from '../../../components/data-display/AppTable'
 import { formatNumber } from '../../../i18n/format'
 import {
   branches,
@@ -27,7 +26,7 @@ import {
   journalParties,
 } from '../journal-entries/journal.mock'
 import { invoicePartyOptions } from '../customers-suppliers/party.bridge'
-import { accountLabel, displayText, fileTitle } from '../journal-entries/journal.helpers'
+import { displayText, fileTitle } from '../journal-entries/journal.helpers'
 import type { JournalFile } from '../journal-entries/journal.types'
 import { invoiceItems, invoiceUnits, invoiceWarehouses } from './invoice.mock'
 import { invoiceColumnDef } from './invoice.columns'
@@ -37,7 +36,6 @@ import type {
 } from './invoice.columns'
 import {
   MIN_INVOICE_LINES,
-  accountingPreview,
   emptyInvoiceLine,
   emptyInvoiceLines,
   invoiceLineAmounts,
@@ -362,7 +360,7 @@ function InvoiceEditor(props: Props) {
             {t('invoices.number')}
             <AppInput
               value={invoice.number}
-              disabled={readOnly || isSales}
+              disabled
               onChange={(e) => patch({ number: e.target.value })}
             />
           </label>
@@ -600,8 +598,7 @@ function InvoiceEditor(props: Props) {
         />
       </AppCard>
 
-      {isSales ? (
-        <AppCard title={t('invoices.totalsTitle')} size="small">
+      <AppCard title={t('invoices.totalsTitle')} size="small">
           <dl className="invoice-totals invoice-totals-compact">
             <div><dt>{t('invoices.gross')}</dt><dd>{formatNumber(totals.gross)}</dd></div>
             <div>
@@ -658,103 +655,6 @@ function InvoiceEditor(props: Props) {
             <div><dt>{t('invoices.remaining')}</dt><dd>{formatNumber(totals.remaining)}</dd></div>
           </dl>
         </AppCard>
-      ) : (
-      <div className="invoice-bottom-grid">
-        <AppCard title={t('invoices.totalsTitle')} size="small">
-          <dl className="invoice-totals">
-            <div><dt>{t('invoices.gross')}</dt><dd>{formatNumber(totals.gross)}</dd></div>
-            <div><dt>{t('invoices.lineDiscounts')}</dt><dd>{formatNumber(totals.lineDiscount)}</dd></div>
-            <div><dt>{t('invoices.subtotal')}</dt><dd>{formatNumber(totals.subtotal)}</dd></div>
-            <div>
-              <dt>
-                <label htmlFor="invoice-discount">{t('invoices.invoiceDiscount')}</label>
-              </dt>
-              <dd>
-                <InputNumber
-                  id="invoice-discount"
-                  aria-label={t('invoices.invoiceDiscount')}
-                  value={invoice.invoiceDiscount || null}
-                  disabled={readOnly}
-                  min={0}
-                  style={{ width: 140 }}
-                  onChange={(value) =>
-                    patch({ invoiceDiscount: Number(value) || 0 })
-                  }
-                />
-              </dd>
-            </div>
-            <div>
-              <dt>
-                <label htmlFor="invoice-default-tax">{t('invoices.defaultTax')}</label>
-              </dt>
-              <dd>
-                <InputNumber
-                  id="invoice-default-tax"
-                  aria-label={t('invoices.defaultTax')}
-                  value={invoice.defaultTaxPercent}
-                  disabled={readOnly}
-                  min={0}
-                  max={100}
-                  style={{ width: 140 }}
-                  onChange={(value) => applyDefaultTax(Number(value) || 0)}
-                />
-              </dd>
-            </div>
-            <div><dt>{t('invoices.taxTotal')}</dt><dd>{formatNumber(totals.tax)}</dd></div>
-            <div className="invoice-net"><dt>{t('invoices.net')}</dt><dd>{formatNumber(totals.net)}</dd></div>
-            <div>
-              <dt><label htmlFor="invoice-paid">{t('invoices.paid')}</label></dt>
-              <dd>
-                <InputNumber
-                  id="invoice-paid"
-                  aria-label={t('invoices.paid')}
-                  value={invoice.paidAmount || null}
-                  disabled={readOnly}
-                  min={0}
-                  style={{ width: 140 }}
-                  onChange={(value) => patch({ paidAmount: Number(value) || 0 })}
-                />
-              </dd>
-            </div>
-            <div><dt>{t('invoices.remaining')}</dt><dd>{formatNumber(totals.remaining)}</dd></div>
-          </dl>
-        </AppCard>
-
-        <AppCard title={t('invoices.previewTitle')} size="small">
-          <AppTable
-            size="small"
-            pagination={false}
-            rowKey="accountId"
-            dataSource={accountingPreview(invoice)}
-            columns={[
-              {
-                title: t('journal.columns.account'),
-                dataIndex: 'accountId',
-                render: (accountId: string) => accountLabel(t, accountId),
-              },
-              {
-                title: t('journal.columns.description'),
-                dataIndex: 'descriptionKey',
-                render: (key: string) => t(key),
-              },
-              {
-                title: t('journal.totalDebit'),
-                dataIndex: 'debit',
-                align: 'end' as const,
-                render: (value: number) => formatNumber(value),
-              },
-              {
-                title: t('journal.totalCredit'),
-                dataIndex: 'credit',
-                align: 'end' as const,
-                render: (value: number) => formatNumber(value),
-              },
-            ]}
-          />
-        </AppCard>
-      </div>
-      )}
-
       <Space wrap className="invoice-actions-bar">
         {!readOnly && (
           <>

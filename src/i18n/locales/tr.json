@@ -453,6 +453,7 @@
   "invoices": {
     "salesTitle": "Satış Faturaları",
     "searchEditSales": "Satış faturalarını ara ve düzenle",
+    "searchEditPurchase": "Alış faturalarını ara ve düzenle",
     "purchaseTitle": "Alış Faturaları",
     "newSales": "Yeni satış faturası",
     "newPurchase": "Yeni alış faturası",

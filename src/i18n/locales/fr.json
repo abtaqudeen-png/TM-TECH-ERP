@@ -453,6 +453,7 @@
   "invoices": {
     "salesTitle": "Factures de vente",
     "searchEditSales": "Rechercher et modifier les factures de vente",
+    "searchEditPurchase": "Rechercher et modifier les factures d'achat",
     "purchaseTitle": "Factures d’achat",
     "newSales": "Nouvelle facture de vente",
     "newPurchase": "Nouvelle facture d’achat",

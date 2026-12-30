@@ -453,6 +453,7 @@
   "invoices": {
     "salesTitle": "فواتير المبيعات",
     "searchEditSales": "بحث وتعديل فواتير المبيعات",
+    "searchEditPurchase": "بحث وتعديل فواتير المشتريات",
     "purchaseTitle": "فواتير المشتريات",
     "newSales": "فاتورة مبيعات جديدة",
     "newPurchase": "فاتورة مشتريات جديدة",

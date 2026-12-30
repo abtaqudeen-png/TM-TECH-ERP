@@ -200,7 +200,7 @@ describe('واجهة الفواتير والكيبورد', () => {
     expect(screen.getByText('PI-2001')).toBeInTheDocument()
     await user.click(screen.getByText('PI-2001'))
     expect(await screen.findByText('أصناف الفاتورة')).toBeInTheDocument()
-    expect(screen.getByText('معاينة القيد المحاسبي المتولد')).toBeInTheDocument()
+    expect(screen.queryByText('معاينة القيد المحاسبي المتولد')).not.toBeInTheDocument()
   })
 
   it('لا زر إضافة سطر في فاتورة المبيعات وEnter وTab وحدهما يفتحان سطرًا', async () => {
@@ -375,5 +375,30 @@ describe('واجهة الفواتير والكيبورد', () => {
     expect(
       screen.getByRole('button', { name: /اعتماد وترحيل/ }),
     ).toBeInTheDocument()
+  })
+
+  it('المشتريات بنفس التعديلات مع هيئتها من الموردين', async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <MemoryRouter>
+        <PurchaseInvoicesPage />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('بحث وتعديل فواتير المشتريات')).toBeInTheDocument()
+    expect(initialInvoices.filter((i) => i.kind === 'purchase')).toHaveLength(2)
+    expect(screen.queryByText(/ملخص القائمة/)).not.toBeInTheDocument()
+    expect(container.querySelector('.app-date-range')).not.toBeNull()
+    await user.type(screen.getByPlaceholderText(/ابحث برقم الفاتورة/), 'PI-2001')
+    expect(await screen.findByText(/ملخص القائمة/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /فاتورة مشتريات جديدة/ }))
+    expect(await screen.findByText('أصناف الفاتورة')).toBeInTheDocument()
+    expect(screen.getByDisplayValue('PI-2003')).toBeDisabled()
+    expect(screen.getByText('المورد')).toBeInTheDocument()
+    expect(screen.queryByText('المخزن الموحد')).not.toBeInTheDocument()
+    expect(screen.queryByText('مخزن السطر')).not.toBeInTheDocument()
+    expect(screen.queryByText('معاينة القيد المحاسبي المتولد')).not.toBeInTheDocument()
+    expect(container.querySelector('.invoice-totals-compact')).not.toBeNull()
+    expect(screen.getByRole('button', { name: /حفظ كمسودة/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /اعتماد وترحيل/ })).toBeInTheDocument()
   })
 })

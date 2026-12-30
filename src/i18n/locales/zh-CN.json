@@ -453,6 +453,7 @@
   "invoices": {
     "salesTitle": "销售发票",
     "searchEditSales": "搜索和编辑销售发票",
+    "searchEditPurchase": "搜索和编辑采购发票",
     "purchaseTitle": "采购发票",
     "newSales": "新建销售发票",
     "newPurchase": "新建采购发票",
