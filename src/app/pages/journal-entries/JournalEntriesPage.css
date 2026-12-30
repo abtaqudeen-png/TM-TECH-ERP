@@ -6,12 +6,6 @@
   gap: 16px;
 }
 
-.journal-hint {
-  color: var(--ant-color-text-secondary, #64748b);
-  font-size: 13px;
-  margin: 4px 0 12px;
-}
-
 .journal-filters {
   display: grid;
   grid-template-columns: minmax(240px, 2fr) repeat(3, minmax(150px, 1fr));

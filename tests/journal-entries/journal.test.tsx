@@ -305,25 +305,27 @@ describe('واجهة القيود اليومية', () => {
     ).toHaveLength(2)
     await user.click(screen.getByRole('button', { name: 'حفظ كمسودة' }))
     expect(await screen.findByText(/حُفظ القيد كمسودة/)).toBeInTheDocument()
-    // معاينة الطباعة تعرض السطرين المحفوظين فقط دون الأسطر الفارغة
-    await user.click(screen.getByRole('button', { name: /طباعة ومعاينة/ }))
+    // معاينة الطباعة من قائمة إجراءات تعرض السطرين المحفوظين فقط دون الفارغة
+    await user.click(screen.getByRole('button', { name: 'إجراءات' }))
+    await user.click(await screen.findByRole('menuitem', { name: /طباعة ومعاينة/ }))
     const dialog = await screen.findByRole('dialog')
     expect(
       dialog.querySelectorAll('.journal-lines-table tbody tr'),
     ).toHaveLength(2)
   })
 
-  it('فتح قيد مرحّل: لا تعديل مباشر وخيارا العكسي والتصحيحي ظاهران', async () => {
+  it('فتح قيد مرحّل: لا تعديل مباشر والعكسي والتصحيحي في قائمة إجراءات', async () => {
     const user = userEvent.setup()
     renderPage()
     await user.click(screen.getByText('JV-1001'))
     expect(
       await screen.findByText(/هذا القيد مرحّل ولا يُعدَّل مباشرة/),
     ).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'إنشاء قيد عكسي' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'قيد تصحيحي' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'حفظ كمسودة' })).not.toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'إنشاء قيد عكسي' }))
+    await user.click(screen.getByRole('button', { name: 'إجراءات' }))
+    expect(await screen.findByRole('menuitem', { name: 'إنشاء قيد عكسي' })).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', { name: 'قيد تصحيحي' })).toBeInTheDocument()
+    await user.click(screen.getByRole('menuitem', { name: 'إنشاء قيد عكسي' }))
     expect(await screen.findByText('قيد عكسي عن')).toBeInTheDocument()
     expect(screen.getAllByText('متوازن').length).toBeGreaterThan(0)
   })

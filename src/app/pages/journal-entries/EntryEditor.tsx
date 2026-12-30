@@ -8,7 +8,7 @@ import {
   PlusOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
-import { Checkbox, InputNumber, Segmented, Space, Tag, Upload } from 'antd'
+import { Checkbox, Dropdown, InputNumber, Segmented, Space, Tag, Upload } from 'antd'
 import { useTranslation } from 'react-i18next'
 
 import AppAlert from '../../../components/feedback/AppAlert'
@@ -398,14 +398,12 @@ function EntryEditor(props: Props) {
             </Space>
           </div>
         </div>
-        <p className="journal-hint">{t('journal.currencyFuture')}</p>
       </AppCard>
 
       <AppCard
         title={t('journal.linesTitle')}
         extra={
           <Space>
-            <span className="journal-hint">{t('journal.enterHint')}</span>
             <AppButton
               icon={<SettingOutlined />}
               onClick={() => setCustomizerOpen(true)}
@@ -502,21 +500,46 @@ function EntryEditor(props: Props) {
             </AppButton>
           </>
         )}
-        <AppButton onClick={props.onCopy}>{t('journal.copy')}</AppButton>
-        {entry.status === 'posted' && (
-          <>
-            <AppButton onClick={props.onReverse}>{t('journal.reverse')}</AppButton>
-            <AppButton onClick={props.onCorrective}>
-              {t('journal.corrective')}
-            </AppButton>
-          </>
-        )}
-        <AppButton onClick={props.onPrint}>{t('journal.printPreview')}</AppButton>
-        {entry.status !== 'cancelled' && (
-          <AppButton danger onClick={props.onCancelEntry}>
-            {t('journal.cancelEntry')}
-          </AppButton>
-        )}
+        {/* الثانوي في قائمة واحدة: نسخ وعكسي وتصحيحي وطباعة وإلغاء */}
+        <Dropdown
+          trigger={['click']}
+          menu={{
+            items: [
+              { key: 'copy', label: t('journal.copy'), onClick: props.onCopy },
+              ...(entry.status === 'posted'
+                ? [
+                    {
+                      key: 'reverse',
+                      label: t('journal.reverse'),
+                      onClick: props.onReverse,
+                    },
+                    {
+                      key: 'corrective',
+                      label: t('journal.corrective'),
+                      onClick: props.onCorrective,
+                    },
+                  ]
+                : []),
+              {
+                key: 'print',
+                label: t('journal.printPreview'),
+                onClick: props.onPrint,
+              },
+              ...(entry.status !== 'cancelled'
+                ? [
+                    {
+                      key: 'cancel',
+                      danger: true,
+                      label: t('journal.cancelEntry'),
+                      onClick: props.onCancelEntry,
+                    },
+                  ]
+                : []),
+            ],
+          }}
+        >
+          <AppButton>{t('journal.actions')}</AppButton>
+        </Dropdown>
       </Space>
 
       <AppCard title={t('journal.auditTrail')} size="small">

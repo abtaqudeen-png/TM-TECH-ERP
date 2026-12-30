@@ -4,7 +4,6 @@
 // أسهم وEnter في القائمة، F9 حفظ مسودة، F10 اعتماد وترحيل، Esc رجوع.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  DownloadOutlined,
   MoreOutlined,
   PlusOutlined,
   SearchOutlined,
@@ -452,9 +451,20 @@ function InvoicesPage({ kind }: Props) {
         extra={
           !editing && (
             <Space wrap>
-              <AppButton icon={<DownloadOutlined />} onClick={exportCsv}>
-                {t('journal.export')}
-              </AppButton>
+              <Dropdown
+                trigger={['click']}
+                menu={{
+                  items: [
+                    {
+                      key: 'export',
+                      label: t('journal.export'),
+                      onClick: exportCsv,
+                    },
+                  ],
+                }}
+              >
+                <AppButton>{t('journal.actions')}</AppButton>
+              </Dropdown>
               <AppButton type="primary" icon={<PlusOutlined />} onClick={openNew}>
                 {t(isSales ? 'invoices.newSales' : 'invoices.newPurchase')} (Alt+N)
               </AppButton>
@@ -462,12 +472,6 @@ function InvoicesPage({ kind }: Props) {
           )
         }
       >
-        <p className="invoice-hint">
-          {t(isSales ? 'invoices.salesSubtitle' : 'invoices.purchaseSubtitle')}
-          {' · '}
-          {t('invoices.demoHint')}
-        </p>
-
         {editing ? (
           <InvoiceEditor
             invoice={editing}

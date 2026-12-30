@@ -2,14 +2,13 @@
 // واجهات تفاعلية فقط ببيانات وهمية معزولة حتى ربط المحرك المحاسبي
 import { useEffect, useMemo, useState } from 'react'
 import {
-  DownloadOutlined,
   MoreOutlined,
   PlusOutlined,
   SearchOutlined,
   StarFilled,
   StarOutlined,
 } from '@ant-design/icons'
-import { Checkbox, Dropdown, Modal, Popover, Segmented, Space, Tag, message } from 'antd'
+import { Checkbox, Dropdown, Modal, Segmented, Space, Tag, message } from 'antd'
 import { useTranslation } from 'react-i18next'
 
 import AppButton from '../../../components/ui/AppButton'
@@ -120,6 +119,7 @@ function JournalEntriesPage() {
     post: true,
   })
   const [printEntry, setPrintEntry] = useState<JournalEntry | undefined>()
+  const [permissionsOpen, setPermissionsOpen] = useState(false)
   const [newFileOpen, setNewFileOpen] = useState(false)
   const [editingFileId, setEditingFileId] = useState<string | undefined>()
   const [newFileTitle, setNewFileTitle] = useState('')
@@ -593,6 +593,43 @@ function JournalEntriesPage() {
   return (
     <div className="journal-page">
       {messageContext}
+      <AppModal
+        title={t('journal.permissions')}
+        open={permissionsOpen}
+        onCancel={() => setPermissionsOpen(false)}
+        footer={
+          <AppButton autoFocus onClick={() => setPermissionsOpen(false)}>
+            {t('common.confirm')}
+          </AppButton>
+        }
+      >
+        <Space direction="vertical">
+          <Checkbox
+            checked={permissions.editNumber}
+            onChange={(e) =>
+              setPermissions({ ...permissions, editNumber: e.target.checked })
+            }
+          >
+            {t('journal.permEditNumber')}
+          </Checkbox>
+          <Checkbox
+            checked={permissions.post}
+            onChange={(e) =>
+              setPermissions({ ...permissions, post: e.target.checked })
+            }
+          >
+            {t('journal.permPost')}
+          </Checkbox>
+          <Checkbox
+            checked={permissions.cancel}
+            onChange={(e) =>
+              setPermissions({ ...permissions, cancel: e.target.checked })
+            }
+          >
+            {t('journal.permCancel')}
+          </Checkbox>
+        </Space>
+      </AppModal>
       <AppCard
         title={
           <Space>
@@ -611,43 +648,31 @@ function JournalEntriesPage() {
         }
         extra={
           <Space wrap>
-            <Popover
-              title={t('journal.permissions')}
-              content={
-                <Space direction="vertical">
-                  <Checkbox
-                    checked={permissions.editNumber}
-                    onChange={(e) =>
-                      setPermissions({ ...permissions, editNumber: e.target.checked })
-                    }
-                  >
-                    {t('journal.permEditNumber')}
-                  </Checkbox>
-                  <Checkbox
-                    checked={permissions.post}
-                    onChange={(e) =>
-                      setPermissions({ ...permissions, post: e.target.checked })
-                    }
-                  >
-                    {t('journal.permPost')}
-                  </Checkbox>
-                  <Checkbox
-                    checked={permissions.cancel}
-                    onChange={(e) =>
-                      setPermissions({ ...permissions, cancel: e.target.checked })
-                    }
-                  >
-                    {t('journal.permCancel')}
-                  </Checkbox>
-                </Space>
-              }
+            {/* الإجراءات الثانوية مجمعة في قائمة واحدة حتى تبقى الشاشة نظيفة */}
+            <Dropdown
+              trigger={['click']}
+              menu={{
+                items: [
+                  {
+                    key: 'permissions',
+                    label: t('journal.permissions'),
+                    onClick: () => setPermissionsOpen(true),
+                  },
+                  {
+                    key: 'export',
+                    label: t('journal.export'),
+                    onClick: exportCsv,
+                  },
+                  {
+                    key: 'reset',
+                    label: t('journal.resetDemo'),
+                    onClick: resetDemo,
+                  },
+                ],
+              }}
             >
-              <AppButton>{t('journal.permissions')}</AppButton>
-            </Popover>
-            <AppButton icon={<DownloadOutlined />} onClick={exportCsv}>
-              {t('journal.export')}
-            </AppButton>
-            <AppButton onClick={resetDemo}>{t('journal.resetDemo')}</AppButton>
+              <AppButton>{t('journal.actions')}</AppButton>
+            </Dropdown>
             <AppButton onClick={openNewFile}>{t('journal.newFile')}</AppButton>
             <AppButton type="primary" icon={<PlusOutlined />} onClick={() => openNew()}>
               {t('journal.newEntry')}
@@ -655,9 +680,6 @@ function JournalEntriesPage() {
           </Space>
         }
       >
-        <p className="journal-hint">
-          {t('journal.subtitle')} · {t('journal.demoStorageHint')}
-        </p>
         <Segmented
           value={tab}
           options={[
@@ -745,7 +767,6 @@ function JournalEntriesPage() {
                 onChange={(e) => setFileQuery(e.target.value)}
               />
             </div>
-            <p className="journal-hint">{t('journal.fileMovementsHint')}</p>
             <AppTable<JournalFile>
               columns={fileColumns}
               dataSource={filteredFiles}
@@ -961,7 +982,6 @@ function JournalEntriesPage() {
               {fileFormError}
             </p>
           )}
-          <p className="journal-hint">{t('journal.fileMovementsHint')}</p>
         </Space>
       </AppModal>
 

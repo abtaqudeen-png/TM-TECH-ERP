@@ -211,7 +211,7 @@ describe('واجهة الفواتير والكيبورد', () => {
     expect(
       screen.queryByRole('button', { name: /إضافة سطر/ }),
     ).not.toBeInTheDocument()
-    expect(screen.getByText(/Tab ينتقل من خلية لخلية/)).toBeInTheDocument()
+    expect(screen.queryByText(/Tab ينتقل من خلية لخلية/)).not.toBeInTheDocument()
     const rows = () => container.querySelectorAll('.app-editable-grid tbody tr')
     expect(rows()).toHaveLength(2)
     const cellInput = (row: number, col: number) =>

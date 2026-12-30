@@ -8,7 +8,7 @@ import {
   DeleteOutlined,
   SettingOutlined,
 } from '@ant-design/icons'
-import { Checkbox, Collapse, InputNumber, Segmented, Space, Tag } from 'antd'
+import { Checkbox, Collapse, Dropdown, InputNumber, Segmented, Space, Tag } from 'antd'
 import { useTranslation } from 'react-i18next'
 
 import AppAlert from '../../../components/feedback/AppAlert'
@@ -334,7 +334,6 @@ function InvoiceEditor(props: Props) {
       <Space wrap className="invoice-editor-bar">
         <AppButton onClick={props.onBack}>{t('journal.backToList')}</AppButton>
         <Tag color={statusColor}>{t(`journal.statuses.${invoice.status}`)}</Tag>
-        <span className="invoice-hint">{t('journal.enterHint')}</span>
       </Space>
 
       {invoice.status === 'posted' && (
@@ -660,7 +659,6 @@ function InvoiceEditor(props: Props) {
             </div>
             <div><dt>{t('invoices.remaining')}</dt><dd>{formatNumber(totals.remaining)}</dd></div>
           </dl>
-          <p className="invoice-hint">{t('invoices.taxHint')}</p>
         </AppCard>
 
         <AppCard title={t('invoices.previewTitle')} size="small">
@@ -694,7 +692,6 @@ function InvoiceEditor(props: Props) {
               },
             ]}
           />
-          <p className="invoice-hint">{t('invoices.previewHint')}</p>
         </AppCard>
       </div>
 
@@ -709,13 +706,32 @@ function InvoiceEditor(props: Props) {
             </AppButton>
           </>
         )}
-        <AppButton onClick={props.onCopy}>{t('journal.copy')}</AppButton>
-        <AppButton onClick={props.onPrint}>{t('journal.printPreview')}</AppButton>
-        {invoice.status !== 'cancelled' && (
-          <AppButton danger onClick={props.onCancelInvoice}>
-            {t('journal.cancelEntry')}
-          </AppButton>
-        )}
+        {/* الثانوي في قائمة واحدة: نسخ وطباعة وإلغاء */}
+        <Dropdown
+          trigger={['click']}
+          menu={{
+            items: [
+              { key: 'copy', label: t('journal.copy'), onClick: props.onCopy },
+              {
+                key: 'print',
+                label: t('journal.printPreview'),
+                onClick: props.onPrint,
+              },
+              ...(invoice.status !== 'cancelled'
+                ? [
+                    {
+                      key: 'cancel',
+                      danger: true,
+                      label: t('journal.cancelEntry'),
+                      onClick: props.onCancelInvoice,
+                    },
+                  ]
+                : []),
+            ],
+          }}
+        >
+          <AppButton>{t('journal.actions')}</AppButton>
+        </Dropdown>
       </Space>
 
       <AppModal
